@@ -24,6 +24,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.primarySoftPressed,
     required this.onPrimarySoft,
     required this.volt,
+    required this.voltHover,
+    required this.voltPressed,
     required this.onVolt,
     required this.success,
     required this.successSoft,
@@ -67,6 +69,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color primarySoftPressed;
   final Color onPrimarySoft;
   final Color volt;
+  final Color voltHover;
+  final Color voltPressed;
   final Color onVolt;
   final Color success;
   final Color successSoft;
@@ -110,6 +114,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     primarySoftPressed: Color(0xFFBFC9F4),
     onPrimarySoft: Color(0xFF1A33A8),
     volt: Color(0xFFD4F536),
+    voltHover: Color(0xFFC3E02E),
+    voltPressed: Color(0xFFB2CF27),
     onVolt: Color(0xFF1A2005),
     success: Color(0xFF157C3C),
     successSoft: Color(0xFFE7F6EC),
@@ -161,6 +167,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     primarySoftPressed: Color(0xFF2C3B7C),
     onPrimarySoft: Color(0xFFC9D3FF),
     volt: Color(0xFFD4F536),
+    voltHover: Color(0xFFC3E02E),
+    voltPressed: Color(0xFFB2CF27),
     onVolt: Color(0xFF1A2005),
     success: Color(0xFF4ADE80),
     successSoft: Color(0xFF0F2A1B),
@@ -209,6 +217,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     primarySoftPressed: Color(0xFFBFC9F4),
     onPrimarySoft: Color(0xFF121F80),
     volt: Color(0xFFD4F536),
+    voltHover: Color(0xFFC3E02E),
+    voltPressed: Color(0xFFB2CF27),
     onVolt: Color(0xFF1A2005),
     success: Color(0xFF0D5C2B),
     successSoft: Color(0xFFE7F6EC),
@@ -260,6 +270,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     primarySoftPressed: Color(0xFF2C3B7C),
     onPrimarySoft: Color(0xFFE3E8FF),
     volt: Color(0xFFD4F536),
+    voltHover: Color(0xFFC3E02E),
+    voltPressed: Color(0xFFB2CF27),
     onVolt: Color(0xFF1A2005),
     success: Color(0xFF86EFAC),
     successSoft: Color(0xFF0F2A1B),
@@ -309,6 +321,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? primarySoftPressed,
     Color? onPrimarySoft,
     Color? volt,
+    Color? voltHover,
+    Color? voltPressed,
     Color? onVolt,
     Color? success,
     Color? successSoft,
@@ -352,6 +366,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
       primarySoftPressed: primarySoftPressed ?? this.primarySoftPressed,
       onPrimarySoft: onPrimarySoft ?? this.onPrimarySoft,
       volt: volt ?? this.volt,
+      voltHover: voltHover ?? this.voltHover,
+      voltPressed: voltPressed ?? this.voltPressed,
       onVolt: onVolt ?? this.onVolt,
       success: success ?? this.success,
       successSoft: successSoft ?? this.successSoft,
@@ -400,6 +416,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
       primarySoftPressed: Color.lerp(primarySoftPressed, other.primarySoftPressed, t)!,
       onPrimarySoft: Color.lerp(onPrimarySoft, other.onPrimarySoft, t)!,
       volt: Color.lerp(volt, other.volt, t)!,
+      voltHover: Color.lerp(voltHover, other.voltHover, t)!,
+      voltPressed: Color.lerp(voltPressed, other.voltPressed, t)!,
       onVolt: Color.lerp(onVolt, other.onVolt, t)!,
       success: Color.lerp(success, other.success, t)!,
       successSoft: Color.lerp(successSoft, other.successSoft, t)!,

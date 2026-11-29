@@ -64,6 +64,8 @@ void main() {
     ('on-danger on danger-hover', c.onDanger, c.dangerHover, text),
     ('on-danger on danger-pressed', c.onDanger, c.dangerPressed, text),
     ('on-volt on volt', c.onVolt, c.volt, text),
+    ('on-volt on volt-hover', c.onVolt, c.voltHover, text),
+    ('on-volt on volt-pressed', c.onVolt, c.voltPressed, text),
     // Status colours as text on their soft grounds and on surface (C2).
     ('success on surface', c.success, c.surface, text),
     ('success on success-soft', c.success, c.successSoft, text),
@@ -254,5 +256,12 @@ void main() {
         expect(ratio(c.inkMuted, g), greaterThanOrEqualTo(4.5));
       }
     }
+  });
+
+  test('volt hover and pressed steps are visible and ordered (X3)', () {
+    final c = SprintColors.light;
+    expect(ratio(c.voltHover, c.volt), greaterThanOrEqualTo(1.15));
+    expect(ratio(c.voltPressed, c.volt), greaterThanOrEqualTo(1.35));
+    expect(ratio(c.voltPressed, c.voltHover), greaterThanOrEqualTo(1.1));
   });
 }

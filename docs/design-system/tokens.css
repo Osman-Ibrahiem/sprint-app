@@ -18,6 +18,8 @@
   --primary-soft-pressed: #bfc9f4;
   --on-primary-soft: #1a33a8;
   --volt: #d4f536;
+  --volt-hover: #c3e02e;
+  --volt-pressed: #b2cf27;
   --on-volt: #1a2005;
   --success: #157c3c;
   --success-soft: #e7f6ec;
@@ -61,6 +63,8 @@
   --primary-soft-pressed: #2c3b7c;
   --on-primary-soft: #c9d3ff;
   --volt: #d4f536;
+  --volt-hover: #c3e02e;
+  --volt-pressed: #b2cf27;
   --on-volt: #1a2005;
   --success: #4ade80;
   --success-soft: #0f2a1b;
@@ -104,6 +108,8 @@
   --primary-soft-pressed: #2c3b7c;
   --on-primary-soft: #c9d3ff;
   --volt: #d4f536;
+  --volt-hover: #c3e02e;
+  --volt-pressed: #b2cf27;
   --on-volt: #1a2005;
   --success: #4ade80;
   --success-soft: #0f2a1b;
