@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:sprint/core/widgets/toast/sprint_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sprint/app/shell/placeholders/placeholder_page.dart';
@@ -161,10 +162,12 @@ class _EmailCard extends StatelessWidget {
                 size: SprintButtonSize.sm,
                 icon: const SprintButtonIcon(Icons.copy_outlined),
                 onPressed: () async {
-                  final messenger = ScaffoldMessenger.of(context);
                   await Clipboard.setData(ClipboardData(text: code));
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(l10n.mailboxCopied)),
+                  if (!context.mounted) return;
+                  showSprintToast(
+                    context,
+                    message: l10n.mailboxCopied,
+                    tone: SprintToastTone.success,
                   );
                 },
               ),

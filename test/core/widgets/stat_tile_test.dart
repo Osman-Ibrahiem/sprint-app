@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/widgets/stat_tile/stat_tile.dart';
+import 'package:sprint/l10n/gen/app_localizations.dart';
 
 import '../../helpers/widget_harness.dart';
 
@@ -16,11 +17,11 @@ StatTile tile({StatDelta? delta, VoidCallback? onTap, String? unit}) =>
     );
 
 StatDelta delta(StatTrend t, {bool better = true}) => StatDelta(
-      trend: t,
-      text: '12%',
-      comparison: 'عن الأسبوع اللي فات',
-      higherIsBetter: better,
-    );
+  trend: t,
+  text: '12%',
+  comparison: 'عن الأسبوع اللي فات',
+  higherIsBetter: better,
+);
 
 Color deltaColor(WidgetTester tester) {
   final text = tester.widget<Text>(
@@ -96,12 +97,69 @@ void main() {
     expect(find.textContaining('Up 12%'), findsOneWidget);
   });
 
-  testWidgets('loading form is silent and keeps the keyed shape',
-      (tester) async {
+  testWidgets('loading form is silent and keeps the keyed shape', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await pumpWidgetUnder(tester, const StatTile.loading());
     expect(find.byKey(StatTile.loadingKey), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('.+')), findsNothing);
     handle.dispose();
+  });
+
+  group('states (X7)', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      for (final scale in [1.0, 2.0, 3.0]) {
+        testWidgets('empty says "no data yet", never 0%, error offers retry: '
+            '${locale.languageCode} x$scale', (tester) async {
+          var retried = 0;
+          await pumpWidgetUnderAndSettle(
+            tester,
+            Column(
+              children: [
+                const StatTile.empty(label: 'نسبة الإشغال'),
+                StatTile.error(label: 'نسبة الإشغال', onRetry: () => retried++),
+              ],
+            ),
+            locale: locale,
+            textScale: scale,
+            size: const Size(390, 1400),
+          );
+          final l10n = lookupAppLocalizations(locale);
+          expect(find.text(l10n.statEmpty), findsOneWidget);
+          expect(find.text(l10n.statError), findsOneWidget);
+          expect(find.textContaining('%'), findsNothing);
+          expect(tester.takeException(), isNull);
+          await tester.tap(find.text(l10n.statRetry));
+          expect(retried, 1);
+        });
+      }
+    }
+
+    testWidgets('the delta reads at 14 (label) and the period may be omitted', (
+      tester,
+    ) async {
+      await pumpWidgetUnderAndSettle(
+        tester,
+        const StatTile(
+          label: 'نسبة الإشغال',
+          value: '73',
+          unit: '%',
+          delta: StatDelta(
+            text: '12%',
+            comparison: 'عن الأسبوع اللي فات',
+            trend: StatTrend.up,
+            higherIsBetter: true,
+          ),
+        ),
+      );
+      final delta = tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(StatTile.deltaKey),
+          matching: find.byType(Text),
+        ),
+      );
+      expect(delta.style!.fontSize, 14);
+    });
   });
 }

@@ -175,7 +175,7 @@ abstract final class SprintExtras {
   /// The popover row's radio (Figma `Popover` 278:35507, decision K2): a 22
   /// circle; selected is a `primary` ring 6 wide (its 10 centre shows the
   /// panel through), unselected a `control-border` ring 2 wide.
-  static const double popoverRadioSize = 22;
+  static const double popoverRadioSize = choiceMarkSize;
   static const double popoverRadioSelectedRing = 6;
   static const double popoverRadioRing = 2;
 
@@ -226,4 +226,13 @@ abstract final class SprintExtras {
   static const double notificationsColumnMax = 800;
   static const double accountColumnMax = 560;
   static const double editProfileColumnMax = 440;
+
+  /// SprintToast (decision X4): it stays 4 seconds and is never wider than
+  /// 480 (the form column).
+  static const Duration toastDuration = Duration(seconds: 4);
+  static const double toastMaxWidth = 480;
+
+  /// The visible mark of a radio or checkbox (Figma, decision X16): 22 inside
+  /// a 48 target.
+  static const double choiceMarkSize = 22;
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/widgets/toast/sprint_toast.dart';
 import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -124,8 +125,11 @@ class _BookingConfirmedScreenState
           l10n.ticketCopied,
           Directionality.of(context),
         );
-        ScaffoldMessenger.maybeOf(context)
-            ?.showSnackBar(SnackBar(content: Text(l10n.ticketCopied)));
+        showSprintToast(
+          context,
+          message: l10n.ticketCopied,
+          tone: SprintToastTone.success,
+        );
       },
     );
     final receipt = paid == null ? null : _ReceiptRow(bookingId: id);

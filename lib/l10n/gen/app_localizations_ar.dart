@@ -636,6 +636,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statNoComparison => 'مفيش مقارنة';
 
   @override
+  String get statEmpty => 'لسه مفيش بيانات';
+
+  @override
+  String get statError => 'مقدرناش نجيب الرقم';
+
+  @override
+  String get statRetry => 'إعادة المحاولة';
+
+  @override
   String get logoLabel => 'سبرنت';
 
   @override

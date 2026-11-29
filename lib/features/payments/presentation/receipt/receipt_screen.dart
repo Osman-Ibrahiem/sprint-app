@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/widgets/toast/sprint_toast.dart';
 import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,9 +48,8 @@ class ReceiptScreen extends ConsumerStatefulWidget {
 class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   bool _saving = false;
 
-  void _say(String text) {
-    ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(SnackBar(content: Text(text)));
+  void _say(String text, {SprintToastTone tone = SprintToastTone.success}) {
+    showSprintToast(context, message: text, tone: tone);
     SemanticsService.sendAnnouncement(
       View.of(context),
       text,
@@ -74,7 +74,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
       } on Object {
         await sharer.copy(doc.toText());
       }
-      if (mounted) _say(l10n.receiptPdfFailed);
+      if (mounted) _say(l10n.receiptPdfFailed, tone: SprintToastTone.danger);
     }
     if (mounted) setState(() => _saving = false);
   }

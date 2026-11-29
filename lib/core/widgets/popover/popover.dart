@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
+import 'package:sprint/core/widgets/choice/sprint_choice.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -141,7 +142,7 @@ class _Row<T> extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: SprintSpacing.space3),
-                  _PopoverRadio(
+                  SprintRadioMark(
                     key: SprintPopover.radioKey(index),
                     selected: option.selected,
                   ),
@@ -149,33 +150,6 @@ class _Row<T> extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The row's radio (Figma `Popover`, decision K2): a 22 circle with no fill.
-/// Selected: a `primary` ring 6 wide, its centre showing the panel through.
-/// Unselected: a `control-border` ring 2 wide.
-class _PopoverRadio extends StatelessWidget {
-  const _PopoverRadio({required this.selected, super.key});
-
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      width: SprintExtras.popoverRadioSize,
-      height: SprintExtras.popoverRadioSize,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: selected ? colors.primary : colors.controlBorder,
-          width: selected
-              ? SprintExtras.popoverRadioSelectedRing
-              : SprintExtras.popoverRadioRing,
         ),
       ),
     );

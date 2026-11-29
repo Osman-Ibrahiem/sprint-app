@@ -635,6 +635,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statNoComparison => 'No comparison';
 
   @override
+  String get statEmpty => 'No data yet';
+
+  @override
+  String get statError => 'Couldn\'t load this figure';
+
+  @override
+  String get statRetry => 'Try again';
+
+  @override
   String get logoLabel => 'Sprint';
 
   @override

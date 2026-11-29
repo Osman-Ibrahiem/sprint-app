@@ -1158,6 +1158,24 @@ abstract class AppLocalizations {
   /// **'مفيش مقارنة'**
   String get statNoComparison;
 
+  /// No description provided for @statEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش بيانات'**
+  String get statEmpty;
+
+  /// No description provided for @statError.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نجيب الرقم'**
+  String get statError;
+
+  /// No description provided for @statRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get statRetry;
+
   /// No description provided for @logoLabel.
   ///
   /// In ar, this message translates to:

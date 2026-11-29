@@ -28,3 +28,5 @@ export 'popover/popover.dart';
 export 'segmented_control/segmented_control.dart';
 export 'settings_row/settings_row.dart';
 export 'wide_dialog/wide_dialog.dart';
+export 'toast/sprint_toast.dart';
+export 'choice/sprint_choice.dart';

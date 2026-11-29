@@ -295,6 +295,31 @@ void main() {
       }
     });
 
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('the icon is at the start, the action at the end '
+          '(${locale.languageCode}, X12)', (tester) async {
+        await pumpWidgetUnder(
+          tester,
+          SprintBanner(
+            tone: SprintBannerTone.danger,
+            text: 'الحجز اتلغى',
+            trailing: const SizedBox(key: Key('act'), width: 48, height: 48),
+          ),
+          locale: locale,
+        );
+        final icon = tester.getCenter(find.byType(Icon)).dx;
+        final text = tester.getCenter(find.text('الحجز اتلغى')).dx;
+        final action = tester.getCenter(find.byKey(const Key('act'))).dx;
+        if (locale.languageCode == 'ar') {
+          expect(icon, greaterThan(text));
+          expect(action, lessThan(text));
+        } else {
+          expect(icon, lessThan(text));
+          expect(action, greaterThan(text));
+        }
+      });
+    }
+
     testWidgets('a long text wraps at 200% without overflow', (tester) async {
       await pumpWidgetUnder(
         tester,
