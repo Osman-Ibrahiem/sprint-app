@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
@@ -229,7 +230,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       SprintTextFieldState.disabled => (
         colors.surfaceSunken,
         colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        SprintStroke.hairline,
       ),
       SprintTextFieldState.error => (
         colors.dangerSoft,
@@ -246,7 +247,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       _ => (
         search ? colors.surfaceSunken : colors.surface,
         search ? Colors.transparent : colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        SprintStroke.hairline,
       ),
     };
 
@@ -501,7 +502,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
                 borderRadius: SprintRadius.smBorder,
                 border: Border.all(
                   color: colors.line,
-                  width: SprintExtras.hairlineWidth,
+                  width: SprintStroke.hairline,
                 ),
               ),
               child: Row(

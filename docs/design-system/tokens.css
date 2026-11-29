@@ -14,8 +14,8 @@
   --primary-pressed: #172e9e;
   --on-primary: #ffffff;
   --primary-soft: #e8ecfd;
-  --primary-soft-hover: #dae0fb;
-  --primary-soft-pressed: #cbd4f9;
+  --primary-soft-hover: #d2d9f8;
+  --primary-soft-pressed: #bfc9f4;
   --on-primary-soft: #1a33a8;
   --volt: #d4f536;
   --on-volt: #1a2005;
@@ -31,6 +31,12 @@
   --focus-ring: var(--primary);
   --scrim: rgba(11, 15, 26, 0.48);
   --qr-ink: #0f1729;
+  --chart-1: #1d4ed8;
+  --chart-2: #c24e00;
+  --chart-3: #007a5a;
+  --chart-4: #8e24aa;
+  --chart-5: #475569;
+  --chart-grid: var(--line);
   --qr-ground: #ffffff;
   --shadow-card: 0 1px 2px rgba(15, 23, 41, 0.06), 0 4px 12px rgba(15, 23, 41, 0.06);
   --shadow-sheet: 0 -8px 24px rgba(15, 23, 41, 0.12);
@@ -68,6 +74,12 @@
   --focus-ring: var(--volt);
   --scrim: rgba(0, 0, 0, 0.64);
   --qr-ink: #0f1729;
+  --chart-1: #7aa2ff;
+  --chart-2: #f0c040;
+  --chart-3: #22d3ee;
+  --chart-4: #e57fb4;
+  --chart-5: #f87171;
+  --chart-grid: var(--line);
   --qr-ground: #ffffff;
   --shadow-card: none;
   --shadow-sheet: 0 -8px 24px rgba(0, 0, 0, 0.5);
@@ -105,6 +117,12 @@
   --focus-ring: var(--volt);
   --scrim: rgba(0, 0, 0, 0.64);
   --qr-ink: #0f1729;
+  --chart-1: #7aa2ff;
+  --chart-2: #f0c040;
+  --chart-3: #22d3ee;
+  --chart-4: #e57fb4;
+  --chart-5: #f87171;
+  --chart-grid: var(--line);
   --qr-ground: #ffffff;
   --shadow-card: none;
   --shadow-sheet: 0 -8px 24px rgba(0, 0, 0, 0.5);
@@ -128,6 +146,8 @@
   --radius-full: 999px;
   --control-height: 48px;
   --day-circle: 40px;
+  --slot-chip-min-height: 56px;
+  --slot-chip-min-width: 100px;
   --control-height-sm: 36px;
   --icon-sm: 16px;
   --icon-md: 20px;
@@ -140,6 +160,9 @@
   --bp-expanded: 840px;
   --bp-large: 1200px;
   --blur-bar: 10px;
+  --opacity-pressed: 0.7;
+  --opacity-ripple: 0.4;
+  --stroke-hairline: 1px;
   --font-heading: "Cairo", system-ui, sans-serif;
   --font-text: "Cairo", system-ui, sans-serif;
   --font-code: "Cairo", system-ui, sans-serif;

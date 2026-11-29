@@ -115,4 +115,144 @@ void main() {
       expect(c.dangerPressed, isNot(c.dangerHover));
     }
   });
+
+  // H1: Increase Contrast sets: text 7:1, controls and borders 4.5:1.
+  for (final (theme, colors) in [
+    ('light', SprintColors.lightHighContrast),
+    ('dark', SprintColors.darkHighContrast),
+  ]) {
+    test('high-contrast set reaches 7:1 for text and 4.5:1 for controls: '
+        '$theme', () {
+      final failures = <String>[];
+      for (final (name, fg, bg, floor) in pairs(colors)) {
+        // Fills and their labels, status text and the QR are text pairs; a
+        // control pair is a border or a focus ring.
+        final need = floor == control ? 4.5 : 7.0;
+        if (name.startsWith('qr-')) continue;
+        final r = ratio(fg, bg);
+        if (r < need) failures.add('$name ${r.toStringAsFixed(2)} < $need');
+      }
+      expect(failures, isEmpty, reason: failures.join('\n'));
+    });
+  }
+
+  // X14: the tonal steps are perceivable against the resting fill.
+  test('tonal hover and pressed steps against primary-soft (X14)', () {
+    final l = SprintColors.light;
+    expect(
+      ratio(l.primarySoftHover, l.primarySoft),
+      greaterThanOrEqualTo(1.15),
+    );
+    expect(
+      ratio(l.primarySoftPressed, l.primarySoft),
+      greaterThanOrEqualTo(1.35),
+    );
+    for (final c in [SprintColors.light, SprintColors.dark]) {
+      expect(
+        ratio(c.onPrimarySoft, c.primarySoftHover),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        ratio(c.onPrimarySoft, c.primarySoftPressed),
+        greaterThanOrEqualTo(4.5),
+      );
+    }
+  });
+
+  // X6: chart series are 3:1 on surface and stay apart for colour-blind users.
+  for (final (theme, c) in [
+    ('light', SprintColors.light),
+    ('dark', SprintColors.dark),
+  ]) {
+    test('chart series: 3:1 on surface and distinct under colour-blind '
+        'simulation: $theme', () {
+      final series = [c.chart1, c.chart2, c.chart3, c.chart4, c.chart5];
+      for (final s in series) {
+        expect(ratio(s, c.surface), greaterThanOrEqualTo(3.0));
+        expect(s, isNot(c.volt));
+      }
+      expect(c.chartGrid, c.line);
+      const matrices = {
+        'protan': [
+          0.152286,
+          1.052583,
+          -0.204868,
+          0.114503,
+          0.786281,
+          0.099216,
+          -0.003882,
+          -0.048116,
+          1.051998,
+        ],
+        'deutan': [
+          0.367322,
+          0.860646,
+          -0.227968,
+          0.280085,
+          0.672501,
+          0.047413,
+          -0.011820,
+          0.042940,
+          0.968881,
+        ],
+        'tritan': [
+          1.255528,
+          -0.076749,
+          -0.178779,
+          -0.078411,
+          0.930809,
+          0.147602,
+          0.004733,
+          0.691367,
+          0.303900,
+        ],
+      };
+      List<double> lab(List<double> rgb) {
+        final x = 0.4124 * rgb[0] + 0.3576 * rgb[1] + 0.1805 * rgb[2];
+        final y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        final z = 0.0193 * rgb[0] + 0.1192 * rgb[1] + 0.9505 * rgb[2];
+        double f(double t) =>
+            t > 0.008856 ? math.pow(t, 1 / 3).toDouble() : 7.787 * t + 16 / 116;
+        final fx = f(x / 0.95047), fy = f(y), fz = f(z / 1.08883);
+        return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+      }
+
+      List<double> lin(Color k) => [channel(k.r), channel(k.g), channel(k.b)];
+      for (final entry in [...matrices.entries.map((e) => e.value), null]) {
+        final labs = [
+          for (final s in series)
+            lab(
+              entry == null
+                  ? lin(s)
+                  : [
+                      for (var i = 0; i < 3; i++)
+                        (entry[i * 3] * lin(s)[0] +
+                                entry[i * 3 + 1] * lin(s)[1] +
+                                entry[i * 3 + 2] * lin(s)[2])
+                            .clamp(0.0, 1.0),
+                    ],
+            ),
+        ];
+        for (var a = 0; a < labs.length; a++) {
+          for (var b = a + 1; b < labs.length; b++) {
+            final d = math.sqrt(
+              math.pow(labs[a][0] - labs[b][0], 2) +
+                  math.pow(labs[a][1] - labs[b][1], 2) +
+                  math.pow(labs[a][2] - labs[b][2], 2),
+            );
+            expect(d, greaterThan(12), reason: 'series ${a + 1} and ${b + 1}');
+          }
+        }
+      }
+    });
+  }
+
+  // X5: information text on past slots and closed days is ink-muted.
+  test('ink-muted is at least 4.5:1 on every ground (X5)', () {
+    for (final c in [SprintColors.light, SprintColors.dark]) {
+      for (final g in [c.bg, c.surface, c.surfaceRaised, c.surfaceSunken]) {
+        expect(ratio(c.inkMuted, g), greaterThanOrEqualTo(4.5));
+      }
+    }
+  });
 }

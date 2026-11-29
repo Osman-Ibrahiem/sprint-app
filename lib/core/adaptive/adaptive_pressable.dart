@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_opacity.g.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/a11y/sprint_focus_ring.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -110,7 +110,7 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
                       shape: BoxShape.circle,
                       color:
                           (widget.pressedColor ?? context.colors.primaryPressed)
-                              .withValues(alpha: 0.4),
+                              .withValues(alpha: SprintOpacity.ripple),
                     ),
                     child: const SizedBox(
                       width: SprintSpacing.space16,
@@ -136,7 +136,7 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
       if (pressed && feedback == PressFeedback.fade) {
         surface = Opacity(
           key: AdaptivePressable.fadeKey,
-          opacity: SprintExtras.applePressedOpacity,
+          opacity: SprintOpacity.pressed,
           child: surface,
         );
       }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
@@ -10,7 +11,6 @@ import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/result/result.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -143,10 +143,7 @@ class _VerificationQueueScreenState
               ],
             ),
           ),
-          VerticalDivider(
-            width: SprintExtras.hairlineWidth,
-            color: colors.line,
-          ),
+          VerticalDivider(width: SprintStroke.hairline, color: colors.line),
           Expanded(
             flex: 3,
             child: KeyedSubtree(

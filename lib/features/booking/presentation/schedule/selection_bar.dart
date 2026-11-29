@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
@@ -58,10 +59,7 @@ class SelectionBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surface,
         border: Border(
-          top: BorderSide(
-            color: colors.line,
-            width: SprintExtras.hairlineWidth,
-          ),
+          top: BorderSide(color: colors.line, width: SprintStroke.hairline),
         ),
       ),
       padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),

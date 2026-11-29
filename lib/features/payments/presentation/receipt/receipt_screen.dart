@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -201,7 +202,7 @@ class _Body extends StatelessWidget {
                     ),
                   Divider(
                     height: SprintSpacing.space4,
-                    thickness: SprintExtras.hairlineWidth,
+                    thickness: SprintStroke.hairline,
                     color: colors.line,
                   ),
                   _Row(label: doc.totalLabel, value: doc.total, strong: true),

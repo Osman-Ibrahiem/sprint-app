@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -79,10 +80,7 @@ class SlotChip extends StatelessWidget {
       SlotState.available => (
         colors.surface,
         colors.ink,
-        Border.all(
-          color: colors.controlBorder,
-          width: SprintExtras.hairlineWidth,
-        ),
+        Border.all(color: colors.controlBorder, width: SprintStroke.hairline),
         remaining == null ? null : l10n.slotAvailablePlaces(remaining!),
       ),
       SlotState.selected => (
@@ -106,7 +104,7 @@ class SlotChip extends StatelessWidget {
       SlotState.past => (
         null,
         colors.inkDisabled,
-        Border.all(color: colors.line, width: SprintExtras.hairlineWidth),
+        Border.all(color: colors.line, width: SprintStroke.hairline),
         l10n.slotPast,
       ),
       // Between the two ends of a free range: tinted and named, never colour
@@ -114,10 +112,7 @@ class SlotChip extends StatelessWidget {
       SlotState.inRange => (
         colors.primarySoft,
         colors.onPrimarySoft,
-        Border.all(
-          color: colors.controlBorder,
-          width: SprintExtras.hairlineWidth,
-        ),
+        Border.all(color: colors.controlBorder, width: SprintStroke.hairline),
         l10n.slotInRange,
       ),
     };
@@ -164,8 +159,8 @@ class SlotChip extends StatelessWidget {
         key: visualKey,
         duration: duration,
         constraints: const BoxConstraints(
-          minWidth: SprintExtras.slotChipMinWidth,
-          minHeight: SprintExtras.slotChipMinHeight,
+          minWidth: SprintSize.slotChipMinWidth,
+          minHeight: SprintSize.slotChipMinHeight,
         ),
         padding: const EdgeInsetsDirectional.symmetric(
           horizontal: SprintSpacing.space3,

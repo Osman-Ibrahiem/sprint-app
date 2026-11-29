@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:sprint/core/adaptive/adaptive_loader.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/directional_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -70,10 +70,7 @@ class SprintButton extends StatelessWidget {
       SprintButtonVariant.secondary => (
         colors.surface,
         colors.ink,
-        Border.all(
-          color: colors.controlBorder,
-          width: SprintExtras.hairlineWidth,
-        ),
+        Border.all(color: colors.controlBorder, width: SprintStroke.hairline),
       ),
       SprintButtonVariant.tonal => (
         colors.primarySoft,

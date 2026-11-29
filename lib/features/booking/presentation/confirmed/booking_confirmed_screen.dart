@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -205,10 +206,7 @@ class _BookingConfirmedScreenState
           decoration: BoxDecoration(
             color: colors.surface,
             border: Border(
-              top: BorderSide(
-                color: colors.line,
-                width: SprintExtras.hairlineWidth,
-              ),
+              top: BorderSide(color: colors.line, width: SprintStroke.hairline),
             ),
           ),
           padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),

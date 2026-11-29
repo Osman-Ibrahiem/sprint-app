@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/time/cairo_time.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_chip.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_state.dart' as chip;
@@ -53,7 +53,7 @@ class SlotGrid extends StatelessWidget {
         // each stretched to share the row. The chip itself centres inside its
         // box and would otherwise take the whole row.
         const gap = SprintSpacing.space2;
-        const minWidth = SprintExtras.slotChipMinWidth;
+        const minWidth = SprintSize.slotChipMinWidth;
         final columns = math.max(
           1,
           ((constraints.maxWidth + gap) / (minWidth + gap)).floor(),

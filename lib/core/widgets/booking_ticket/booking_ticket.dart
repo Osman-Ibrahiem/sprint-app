@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
@@ -459,7 +460,7 @@ class _NotchPainter extends CustomPainter {
     canvas.drawCircle(Offset(size.width, size.height / 2), r, fill);
     final stroke = Paint()
       ..color = line
-      ..strokeWidth = SprintExtras.hairlineWidth;
+      ..strokeWidth = SprintStroke.hairline;
     const dash = SprintSpacing.space2;
     var x = r + SprintSpacing.space2;
     while (x < size.width - r - SprintSpacing.space2) {
