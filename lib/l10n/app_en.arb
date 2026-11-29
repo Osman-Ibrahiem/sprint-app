@@ -169,7 +169,7 @@
     }
   },
   "buttonDisabledSuffix": ", unavailable",
-  "buttonBusy": "Working…",
+  "buttonBusy": "Loading",
   "fieldShowPassword": "Show",
   "fieldHidePassword": "Hide",
   "codeEntryLabel": "Confirmation code",

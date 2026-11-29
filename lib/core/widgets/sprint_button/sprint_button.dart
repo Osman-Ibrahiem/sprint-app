@@ -95,28 +95,25 @@ class SprintButton extends StatelessWidget {
         ? label
         : '$label${l10n.buttonDisabledSuffix}';
 
-    final showIcon = icon != null && !busy;
-    final leading = busy
-        ? AdaptiveLoader(
-            semanticLabel: loadingLabel ?? l10n.buttonBusy,
-            size: SprintSize.iconMd,
-          )
-        : showIcon && icon!.position == SprintButtonIconPosition.start
-        ? DirectionalIcon(
-            icon!.icon,
-            mirror: icon!.mirrorInRtl,
-            size: SprintSize.iconMd,
-            color: foreground,
-          )
-        : null;
-    final trailing = showIcon && icon!.position == SprintButtonIconPosition.end
-        ? DirectionalIcon(
-            icon!.icon,
-            mirror: icon!.mirrorInRtl,
-            size: SprintSize.iconMd,
-            color: foreground,
-          )
-        : null;
+    // Loading keeps the button's own label; the loader takes the place of
+    // the icon, so the width does not change (decision X13). With no icon the
+    // loader sits over the start padding instead.
+    final loader = AdaptiveLoader(
+      semanticLabel: loadingLabel ?? l10n.buttonBusy,
+      size: SprintSize.iconSm,
+    );
+    Widget iconWidget() => DirectionalIcon(
+      icon!.icon,
+      mirror: icon!.mirrorInRtl,
+      size: SprintSize.iconMd,
+      color: foreground,
+    );
+    final atStart =
+        icon != null && icon!.position == SprintButtonIconPosition.start;
+    final atEnd =
+        icon != null && icon!.position == SprintButtonIconPosition.end;
+    final leading = atStart ? (busy ? _slot(loader) : iconWidget()) : null;
+    final trailing = atEnd ? (busy ? _slot(loader) : iconWidget()) : null;
 
     // Figma: `md` = radius-md and space-5 sides; `sm` = radius-sm and space-3
     // sides (decision 12, refactor 000).
@@ -157,25 +154,36 @@ class SprintButton extends StatelessWidget {
               horizontal: md ? SprintSpacing.space5 : SprintSpacing.space3,
               vertical: md ? SprintSpacing.space2 : SprintSpacing.space1,
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Stack(
+              fit: StackFit.passthrough,
+              alignment: AlignmentDirectional.center,
               children: [
-                if (leading != null) ...[
-                  leading,
-                  const SizedBox(width: SprintSpacing.space2),
-                ],
-                Flexible(
-                  child: Text(
-                    busy ? (loadingLabel ?? l10n.buttonBusy) : label,
-                    style: context.text.button.copyWith(color: foreground),
-                    textAlign: TextAlign.center,
+                if (busy && icon == null)
+                  PositionedDirectional(
+                    start: SprintSpacing.space1 / 2,
+                    child: loader,
                   ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (leading != null) ...[
+                      leading,
+                      const SizedBox(width: SprintSpacing.space2),
+                    ],
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: context.text.button.copyWith(color: foreground),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    if (trailing != null) ...[
+                      const SizedBox(width: SprintSpacing.space2),
+                      trailing,
+                    ],
+                  ],
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: SprintSpacing.space2),
-                  trailing,
-                ],
               ],
             ),
           ),
@@ -183,4 +191,10 @@ class SprintButton extends StatelessWidget {
       ),
     );
   }
+
+  /// The loader in the icon's 20 slot, so the label does not move.
+  static Widget _slot(Widget loader) => SizedBox.square(
+    dimension: SprintSize.iconMd,
+    child: Center(child: loader),
+  );
 }

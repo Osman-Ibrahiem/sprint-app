@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @buttonBusy.
   ///
   /// In ar, this message translates to:
-  /// **'جاري التنفيذ…'**
+  /// **'جاري التحميل'**
   String get buttonBusy;
 
   /// No description provided for @fieldShowPassword.

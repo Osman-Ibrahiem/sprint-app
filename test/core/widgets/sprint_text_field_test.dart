@@ -168,6 +168,8 @@ void main() {
     final decoration = fieldDecoration(tester);
     expect(decoration.color, colors.surfaceSunken);
     expect(decoration.borderRadius, SprintRadius.fullBorder);
+    // The pill keeps a control-border edge like every control (X11).
+    expect((decoration.border! as Border).top.color, colors.controlBorder);
     expect(find.byIcon(Icons.search), findsOneWidget);
   });
 

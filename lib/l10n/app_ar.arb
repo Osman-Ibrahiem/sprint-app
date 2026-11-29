@@ -173,7 +173,7 @@
     }
   },
   "buttonDisabledSuffix": "، غير متاح",
-  "buttonBusy": "جاري التنفيذ…",
+  "buttonBusy": "جاري التحميل",
   "fieldShowPassword": "إظهار",
   "fieldHidePassword": "إخفاء",
   "codeEntryLabel": "كود التأكيد",

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:flutter/services.dart';
@@ -238,5 +239,79 @@ void main() {
       tester.getSize(find.byKey(SlotChip.visualKey)).height,
       greaterThanOrEqualTo(SprintSize.slotChipMinHeight),
     );
+  });
+
+  testWidgets('each pressable state paints its own hover and pressed fill, '
+      'never another state\'s look (X3)', (tester) async {
+    FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.alwaysTraditional;
+    addTearDown(
+      () => FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.automatic,
+    );
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    BoxDecoration deco() =>
+        tester
+                .widget<AnimatedContainer>(find.byKey(SlotChip.visualKey))
+                .decoration!
+            as BoxDecoration;
+    final expected = {
+      SlotState.available: (colors.surfaceSunken, colors.primarySoftHover),
+      SlotState.selected: (colors.primaryHover, colors.primaryPressed),
+      SlotState.fewLeft: (colors.voltHover, colors.voltPressed),
+      SlotState.inRange: (colors.primarySoftHover, colors.primarySoftPressed),
+    };
+    for (final MapEntry(key: st, value: (hover, pressed)) in expected.entries) {
+      await pumpWidgetUnderAndSettle(
+        tester,
+        SlotChip(
+          start: start,
+          state: st,
+          remaining: 5,
+          fewLeftThreshold: 2,
+          onSelected: () {},
+        ),
+        style: AdaptiveStyle.desktop,
+      );
+      final resting = deco().color;
+      await mouse.moveTo(tester.getCenter(find.byType(SlotChip)));
+      await tester.pumpAndSettle();
+      expect(deco().color, hover, reason: '$st hover');
+      expect(deco().color, isNot(resting), reason: '$st hover differs');
+      expect(deco().color, isNot(colors.surfaceSunken.withValues(alpha: 0.5)));
+      await mouse.down(tester.getCenter(find.byType(SlotChip)));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(deco().color, pressed, reason: '$st pressed');
+      await mouse.up();
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+    }
+    // A hovered available chip has a darker edge, so it is not the full look.
+    await pumpWidgetUnderAndSettle(
+      tester,
+      SlotChip(
+        start: start,
+        state: SlotState.available,
+        remaining: 5,
+        fewLeftThreshold: 2,
+        onSelected: () {},
+      ),
+      style: AdaptiveStyle.desktop,
+    );
+    await mouse.moveTo(tester.getCenter(find.byType(SlotChip)));
+    await tester.pumpAndSettle();
+    expect((deco().border! as Border).top.color, colors.inkMuted);
+  });
+
+  testWidgets('full and past have no hover and past text is ink-muted (X5)', (
+    tester,
+  ) async {
+    for (final st in [SlotState.full, SlotState.past]) {
+      await pump(tester, state: st, remaining: 0);
+      final time = tester.widget<Text>(find.text('6:00\u00A0م'));
+      expect(time.style!.color, colors.inkMuted);
+    }
   });
 }

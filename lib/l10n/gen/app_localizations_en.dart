@@ -373,7 +373,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonDisabledSuffix => ', unavailable';
 
   @override
-  String get buttonBusy => 'Working…';
+  String get buttonBusy => 'Loading';
 
   @override
   String get fieldShowPassword => 'Show';

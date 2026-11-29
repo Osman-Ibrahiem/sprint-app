@@ -6,6 +6,7 @@ import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
+import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -70,6 +71,28 @@ class SlotChip extends StatelessWidget {
 
   static const visualKey = ValueKey<String>('slot-chip-visual');
 
+  bool _active(AdaptivePressState s) =>
+      s == AdaptivePressState.hovered || s == AdaptivePressState.pressed;
+
+  /// The fill of a pressable chip while hovered or pressed, per state.
+  Color? _fill(SprintColors c, Color? resting, AdaptivePressState s) {
+    if (!_active(s)) return resting;
+    final pressed = s == AdaptivePressState.pressed;
+    return switch (state) {
+      SlotState.available => pressed ? c.primarySoftHover : c.surfaceSunken,
+      SlotState.selected => pressed ? c.primaryPressed : c.primaryHover,
+      SlotState.fewLeft => pressed ? c.voltPressed : c.voltHover,
+      SlotState.inRange => pressed ? c.primarySoftPressed : c.primarySoftHover,
+      _ => resting,
+    };
+  }
+
+  /// An available chip darkens its edge on hover and press.
+  Border? _edge(SprintColors c, Border? resting, AdaptivePressState s) =>
+      state == SlotState.available && _active(s)
+      ? Border.all(color: c.inkMuted, width: SprintStroke.hairline)
+      : resting;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -103,7 +126,9 @@ class SlotChip extends StatelessWidget {
       ),
       SlotState.past => (
         null,
-        colors.inkDisabled,
+        // The time and the word are information: ink-muted, not
+        // ink-disabled (X5); the word and the lighter fill stay the cues.
+        colors.inkMuted,
         Border.all(color: colors.line, width: SprintStroke.hairline),
         l10n.slotPast,
       ),
@@ -152,9 +177,9 @@ class SlotChip extends StatelessWidget {
               onSelected!();
             }
           : null,
-      pressedColor: colors.primaryPressed,
-      hoverColor: colors.surfaceSunken,
       borderRadius: SprintRadius.smBorder,
+      // The chip paints its own hover and pressed fill per state (X3), so no
+      // hover ever looks like another state.
       builder: (context, pressState) => AnimatedContainer(
         key: visualKey,
         duration: duration,
@@ -167,9 +192,9 @@ class SlotChip extends StatelessWidget {
           vertical: SprintSpacing.space2,
         ),
         decoration: BoxDecoration(
-          color: background,
+          color: pressable ? _fill(colors, background, pressState) : background,
           borderRadius: SprintRadius.smBorder,
-          border: border,
+          border: pressable ? _edge(colors, border, pressState) : border,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -186,7 +211,11 @@ class SlotChip extends StatelessWidget {
                 child: Text(
                   word,
                   key: ValueKey<String>(word),
-                  style: context.text.micro.copyWith(color: foreground),
+                  // The count: 13 at weight 600 (X10).
+                  style: context.text.caption.copyWith(
+                    color: foreground,
+                    fontWeight: FontWeight.w600,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),

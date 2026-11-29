@@ -246,7 +246,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       // in `ink` (and the clear button on search).
       _ => (
         search ? colors.surfaceSunken : colors.surface,
-        search ? Colors.transparent : colors.controlBorder,
+        colors.controlBorder,
         SprintStroke.hairline,
       ),
     };

@@ -87,7 +87,10 @@ void main() {
   });
 
   Color? surfaceColor(WidgetTester tester) =>
-      (tester.widget<DecoratedBox>(find.byKey(AdaptivePressable.surfaceKey))
+      (tester
+                  .widget<DecoratedBox>(
+                    find.byKey(AdaptivePressable.surfaceKey),
+                  )
                   .decoration
               as BoxDecoration)
           .color;
@@ -96,7 +99,10 @@ void main() {
       'family (decision U1)', (tester) async {
     final expected = {
       SprintButtonVariant.primary: (colors.primaryHover, colors.primaryPressed),
-      SprintButtonVariant.secondary: (colors.surfaceSunken, colors.surfaceSunken),
+      SprintButtonVariant.secondary: (
+        colors.surfaceSunken,
+        colors.surfaceSunken,
+      ),
       SprintButtonVariant.tonal: (
         colors.primarySoftHover,
         colors.primarySoftPressed,
@@ -167,9 +173,7 @@ void main() {
     }
   });
 
-  testWidgets('labels stay whole on a 320 window at 200% text', (
-    tester,
-  ) async {
+  testWidgets('labels stay whole on a 320 window at 200% text', (tester) async {
     for (final size in SprintButtonSize.values) {
       await pumpWidgetUnderAndSettle(
         tester,
@@ -229,21 +233,63 @@ void main() {
     expect(find.byType(Transform), findsWidgets); // mirrored in Arabic
   });
 
-  testWidgets('loading shows AdaptiveLoader, the loading label and ignores '
-      'presses', (tester) async {
+  testWidgets('loading keeps its own label, the loader takes the icon\'s '
+      'place, taps do nothing, the width does not change (X13)', (
+    tester,
+  ) async {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      for (final scale in [1.0, 2.0, 3.0]) {
+        for (final withIcon in [false, true]) {
+          SprintButton button({required bool loading}) => SprintButton(
+            label: locale.languageCode == 'ar' ? 'متابعة للدفع' : 'Pay now',
+            loading: loading,
+            icon: withIcon
+                ? const SprintButtonIcon(
+                    Icons.lock_outline,
+                    position: SprintButtonIconPosition.start,
+                  )
+                : null,
+            onPressed: () => presses++,
+          );
+          await pump(
+            tester,
+            button(loading: false),
+            locale: locale,
+            textScale: scale,
+          );
+          final idle = tester.getSize(find.byKey(SprintButton.visualKey));
+          await pump(
+            tester,
+            button(loading: true),
+            locale: locale,
+            textScale: scale,
+          );
+          expect(find.byType(AdaptiveLoader), findsOneWidget);
+          expect(
+            find.text(locale.languageCode == 'ar' ? 'متابعة للدفع' : 'Pay now'),
+            findsOneWidget,
+          );
+          expect(
+            tester.getSize(find.byKey(SprintButton.visualKey)),
+            idle,
+            reason: '${locale.languageCode} x$scale icon=$withIcon',
+          );
+        }
+      }
+    }
     await pump(
       tester,
       SprintButton(
         label: 'تأكيد الحجز',
         loading: true,
-        loadingLabel: 'جاري الدفع…',
         onPressed: () => presses++,
       ),
     );
-    expect(find.byType(AdaptiveLoader), findsOneWidget);
-    expect(find.text('جاري الدفع…'), findsOneWidget);
     await tester.tap(find.byType(SprintButton), warnIfMissed: false);
     expect(presses, 0);
+    final handle = tester.ensureSemantics();
+    expect(find.bySemanticsLabel('جاري التحميل'), findsWidgets);
+    handle.dispose();
   });
 
   testWidgets('disabled keeps the label and announces it unavailable', (

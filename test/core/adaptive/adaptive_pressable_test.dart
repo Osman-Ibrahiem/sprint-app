@@ -83,6 +83,24 @@ void main() {
     await gesture.up();
   });
 
+  testWidgets('the Android ripple starts at the touch point and stays inside '
+      'the element, clipped to its corners (X8)', (tester) async {
+    await pump(tester, TargetPlatform.android);
+    final rect = tester.getRect(find.byType(AdaptivePressable));
+    final touch = rect.topLeft + const Offset(8, 8);
+    final gesture = await tester.startGesture(touch);
+    await tester.pump(const Duration(milliseconds: 100));
+    final layer = tester.renderObject(find.byKey(AdaptivePressable.rippleKey));
+    // A clip to the corners, then a circle: the ink is not a fixed disc in
+    // the middle, and it stays inside the element.
+    expect(layer, paints..circle());
+    final inkRect = tester.getRect(find.byKey(AdaptivePressable.rippleKey));
+    expect(rect.contains(inkRect.center), isTrue);
+    expect(inkRect.size, rect.size);
+    await gesture.up();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('Desktop changes colour on hover and uses the click cursor', (
     tester,
   ) async {

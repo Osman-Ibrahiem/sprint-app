@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:sprint/core/tokens/sprint_opacity.g.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/a11y/sprint_focus_ring.dart';
-import 'package:sprint/core/tokens/context_extensions.dart';
+import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
-import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 
 /// Which of the three interaction states wins. Pressed beats hovered beats
 /// focused (contracts/adaptive-additions.md).
@@ -70,6 +69,17 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
     return AdaptivePressState.resting;
   }
 
+  final GlobalKey<_InkLayerState> _inkKey = GlobalKey<_InkLayerState>();
+
+  void _startSplash(Offset global) => _inkKey.currentState?.start(
+    global,
+    widget.pressedColor,
+    widget.borderRadius,
+  );
+
+  void _endSplash({required bool confirm}) =>
+      _inkKey.currentState?.end(confirm: confirm);
+
   void _setPressed(bool value) {
     if (_pressed == value) return;
     setState(() => _pressed = value);
@@ -96,26 +106,22 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
       }
 
       Widget child = widget.builder(context, state);
-      if (pressed && feedback == PressFeedback.ripple) {
+      if (feedback == PressFeedback.ripple) {
+        // Android: a real ink ripple from the touch point, clipped to the
+        // element's corners and tinted from `primary-pressed` (X8). The ink
+        // layer sits above the content, so an opaque fill cannot hide it.
         child = Stack(
-          alignment: Alignment.center,
+          fit: StackFit.passthrough,
           children: [
             child,
             Positioned.fill(
               child: IgnorePointer(
-                child: Center(
-                  child: DecoratedBox(
+                child: ClipRRect(
+                  borderRadius: widget.borderRadius,
+                  child: Material(
                     key: AdaptivePressable.rippleKey,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color:
-                          (widget.pressedColor ?? context.colors.primaryPressed)
-                              .withValues(alpha: SprintOpacity.ripple),
-                    ),
-                    child: const SizedBox(
-                      width: SprintSpacing.space16,
-                      height: SprintSpacing.space16,
-                    ),
+                    type: MaterialType.transparency,
+                    child: _InkLayer(key: _inkKey),
                   ),
                 ),
               ),
@@ -172,9 +178,26 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
-            onTapDown: enabled ? (_) => _setPressed(true) : null,
-            onTapUp: enabled ? (_) => _setPressed(false) : null,
-            onTapCancel: enabled ? () => _setPressed(false) : null,
+            onTapDown: enabled
+                ? (d) {
+                    _setPressed(true);
+                    if (traits.pressFeedback == PressFeedback.ripple) {
+                      _startSplash(d.globalPosition);
+                    }
+                  }
+                : null,
+            onTapUp: enabled
+                ? (_) {
+                    _setPressed(false);
+                    _endSplash(confirm: true);
+                  }
+                : null,
+            onTapCancel: enabled
+                ? () {
+                    _setPressed(false);
+                    _endSplash(confirm: false);
+                  }
+                : null,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
                 minWidth: SprintSize.controlHeight,
@@ -205,4 +228,55 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
       ),
     );
   }
+}
+
+/// The ink layer of an Android press: it lives under its [Material], so it
+/// cancels a running splash before the Material goes away.
+class _InkLayer extends StatefulWidget {
+  const _InkLayer({super.key});
+
+  @override
+  State<_InkLayer> createState() => _InkLayerState();
+}
+
+class _InkLayerState extends State<_InkLayer> {
+  InteractiveInkFeature? _splash;
+
+  void start(Offset global, Color? pressed, BorderRadius radius) {
+    final box = context.findRenderObject();
+    final controller = Material.maybeOf(context);
+    if (box is! RenderBox || !box.attached || controller == null) return;
+    _splash?.cancel();
+    final colors = Theme.of(context).extension<SprintColors>()!;
+    _splash = InkRipple.splashFactory.create(
+      controller: controller,
+      referenceBox: box,
+      position: box.globalToLocal(global),
+      color: (pressed ?? colors.primaryPressed).withValues(
+        alpha: SprintOpacity.ripple,
+      ),
+      textDirection: Directionality.of(context),
+      containedInkWell: true,
+      borderRadius: radius,
+      onRemoved: () => _splash = null,
+    );
+  }
+
+  void end({required bool confirm}) {
+    if (confirm) {
+      _splash?.confirm();
+    } else {
+      _splash?.cancel();
+    }
+  }
+
+  @override
+  void dispose() {
+    _splash?.dispose();
+    _splash = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
 }

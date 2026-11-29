@@ -371,7 +371,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get buttonDisabledSuffix => '، غير متاح';
 
   @override
-  String get buttonBusy => 'جاري التنفيذ…';
+  String get buttonBusy => 'جاري التحميل';
 
   @override
   String get fieldShowPassword => 'إظهار';
