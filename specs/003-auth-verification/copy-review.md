@@ -1,5 +1,7 @@
 # Copy review (T083)
 
+> **2026-11-29, refactor 000 decisions X2 and X15 (Osman):** Arabic strings that started with an imperative were replaced with verbal nouns or neutral phrases: `splashTagline` "حجز من غير زحمة"; `forgotIntro` "هنبعت كود على إيميل الحساب، بس محتاجين الإيميل أو رقم الموبايل المسجّل."; `cataloguePanePrompt` "اختيار منشأة لعرض تفاصيلها"; `verifErrUnitEmpty` "اختيار الكلية أو الإدارة مطلوب."; `catalogueShareText` "{name} على سبرنت". The empty-day message no longer names a colour: "مفيش مواعيد فاضية في اليوم ده. الأيام اللي عليها نقطة فيها أماكن" (en: "No free times on this day. Days with a dot have places"). The code session applies them and scans for more; this note records the new wording. See `docs/decisions.md` 2026-11-29.
+
 Every Arabic and English string added by feature 003 (keys not present on `develop`: 217), for Osman's review before merge. Checked against `docs/design-system/README.md` § المحتوى والصوت: light Egyptian dialect, no imperative verbs, verbal-noun buttons, gender-neutral wording, Western digits, English in sentence case. ICU plurals and `{placeholders}` are shown as stored. Generated from `lib/l10n/app_ar.arb` and `app_en.arb`; "Shown in" lists the source files that read the key.
 
 ## Sign in, sign up, email codes, password reset, account gate, general (83)

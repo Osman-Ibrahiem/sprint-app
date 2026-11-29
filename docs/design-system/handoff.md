@@ -36,23 +36,27 @@
 
 | Component | Properties |
 | --- | --- |
-| Button | `variant`: primary, secondary, tonal, ghost, danger · `size`: md, sm · `state`: default, hover, pressed, loading, disabled · `icon`: none, start, end |
+| Button | `variant`: primary, secondary, tonal, ghost, danger · `size`: md, sm · `state`: default, hover, pressed, loading, disabled · `icon`: none, start, end. الـ `loading` بيحتفظ بنص الزرار والأيقونة اللي في البداية بس هي اللي بتتبدل بالـ loader (قرار X13) |
 | TextField | `type`: text, password, search · `state`: default, focused, filled, error, locked, disabled، و `shown` للـ password بس (الباسورد ظاهر وعلى الزرار "إخفاء"، قرار V3) (الـ 6 لكل شكل، و `search` مالوش `error`: "مفيش نتايج" empty state مش خطأ، قرار U2). الموبايل والإيميل والرقم القومي إعدادات كيبورد وتحقق على `text` مش أشكال |
-| SlotChip | `state`: available, selected, few-left, full, past, in-range |
+| SlotChip | `state`: available, selected, few-left, full, past, in-range · `hover` للـ available و selected و few-left بس (full و past مش بيتضغطوا، قرارات X1 و X3) |
 | DayStrip | `selected`: 1–7 · `today`: true, false. الأيام `DayItem` (قرار 18) |
 | DayItem | `state`: default, selected, closed · `today`: true, false · `Has availability`: boolean (الافتراضي true)، في Light و Dark. بيترسم من جديد بالدايرة والذيل بنفس الأسماء (قرار 18، `components/DayStrip/README.md`) |
 | FilterChip | `kind`: label, icon · `state`: unselected, selected · نص `Label`. غير المختار حده `control-border` والمختار `primary` (قرار 21) |
 | CodeEntry | `state`: default, focused, error, ready. 6 خانات LTR (قرار 2) |
 | Skeleton | `shape`: facility-card, facility-card-horizontal, list-row, slots, profile-card, settings-row · `phase`: rest, dim (طرفين النبض) |
 | VerificationStatusBadge | `status`: none, pending, approved, rejected, expired (`pending` في Figma = `underReview` في الكود) |
-| Banner | `tone`: hold, neutral, success, info, danger. الجملة والأيقونة بيتغيروا في كل instance، والأيقونة الافتراضية لكل درجة: hold ساعة رملية، neutral و info أيقونة info، success دايرة صح، danger دايرة X (قرار U4) |
+| Banner | `tone`: hold, neutral, success, info, danger · إجراء اختياري (زرار نص، `trailing` في الكود) والأيقونة على الـ start (قرار X12). الجملة والأيقونة بيتغيروا في كل instance، والأيقونة الافتراضية لكل درجة: hold ساعة رملية، neutral و info أيقونة info، success دايرة صح، danger دايرة X (قرار U4) |
 | WideDialog | من غير variants. نصين: `Title` و `Body`. الأزرار layers ثابتة بتتغير في كل instance: "الرجوع" الأول والمدمّر في الآخر (قرار P1) |
+| Toast | أيقونة وكلمة، مش لون بس (قرار X4). الـ properties بتتأكد من Figma. `surface-raised` و `shadow-popover` و `radius-md`، 4 ثواني |
+| Checkbox | `state`: unselected, selected, disabled, focus, error. هدف لمس 48 وعلامة شكل مش لون (قرار X16) |
+| Radio | `state`: unselected, selected, disabled, focus, error. هدف لمس 48 وعلامة شكل مش لون (قرار X16) |
+| Sheet | `Sheet` للمحتوى اللي بيطلع من تحت على compact (قرار X16). الشكل والـ properties بتتأكد من Figma |
 | AccountGatePrompt، DemoCodeNotice، QRCode، Popover | من غير properties (component واحد لكل واحد) |
 | FacilityCard | `type`: paid, free, with-trainer · `layout`: vertical, horizontal · `audience`: guest, internal, external (السعر حسب اللي بيشوف، زي `facility_card_mapper.dart`: الضيف السعرين، والموثّق سعر الطلاب والعاملين، والخارجي السعر الكامل) |
 | StatusBadge | `status`: confirmed, pending-payment, cancelled, attended, no-show, expired |
 | BookingTicket | `state`: upcoming, today, past |
 | AppNavigation | `form`: tab-bar, rail, sidebar · `platform`: ios, android, web · `role`: booker, trainer, admin · `selected`: الحاجز `default` (معناه حجوزاتي) و `home` و `facilities` و `notifications` و `account`، والإدارة كمان `more`. متغيرات trainer و admin في Figma موجودة لـ `platform=ios` بس لحد دلوقتي |
-| StatTile | `trend`: up, down, flat (اتجاه الرقم) · `tone`: good, bad, neutral (كويس ولا وحش للمؤشر ده). في الكود `StatDelta` بـ `trend` و `higherIsBetter` |
+| StatTile | `state`: value, loading, empty, error (قرار X7) · `trend`: up, down, flat (اتجاه الرقم) · `tone`: good, bad, neutral (كويس ولا وحش للمؤشر ده). في الكود `StatDelta` بـ `trend` و `higherIsBetter` |
 | Logo | `variant`: mark, tile-primary, tile-ink, lockup-ar, lockup-en. الأشكال من `logo/`، وألوانها ثابتة في الثيمين |
 
 ### قواعد البناء
@@ -77,13 +81,19 @@
 - **Android 12:** لون خلفية الأيقونة نفس لون الشاشة فالدايرة تختفي والبرق بس هو اللي يبان. iOS: LaunchScreen بنفس الفريم الأول.
 - **الويب والديسكتوب:** نفس التركيب متوسّط، والممرات وجامعة طنطا مثبتين تحت الشاشة على كل المقاسات. `#sprint-splash` في `web/index.html` هو الفريم الأول.
 - **تقليل الحركة:** الانتقال مباشر للمرحلة 3.
+- **قواعد الإظهار (قرار H3، بيحلّ محل قرار U6):**
+    - الـ splash الكامل بيظهر في أول فتح وبعد تسجيل الخروج بس.
+    - شاشة الـ launch الـ native (iOS و Android) لون `bg` سادة في Light و Dark، من غير لوجو، فتبان كأنها أول شاشة.
+    - الـ splash بيخلص لما بيانات التطبيق تجهز مش بعد وقت ثابت، بحد أدنى قصير عشان ما يومّضش.
+    - مفتاح عرض (build flag وإعداد في `/demo`) بيظهر الـ splash الكامل في كل فتح، عشان فيديو المناقشة يفضل فيه.
+    - المراحل والتوقيتات فوق هي الـ splash الكامل لما يظهر.
 - **النصوص:** "احجز من غير زحمة" و"جامعة طنطا" مقترحين ومش في `copy-review.md`.
 
 ### App icon
 
 الصفحة فيها كل الأحجام والطبقات. البرق `volt` على `primary`، ونفس شكل الشعار `tile-primary` من غير الزوايا.
 
-- **iOS:** 1024 × 1024 مربع كامل من غير زوايا ومن غير شفافية (النظام هو اللي بيقص). Light: خلفية `primary`. Dark (iOS 18): خلفية `bg`. الـ Tinted النظام بيولّده من نسخة Dark.
+- **iOS:** 1024 × 1024 مربع كامل من غير زوايا ومن غير شفافية (النظام هو اللي بيقص). 3 نسخ (قرار H8): **Light** خلفية `primary`، و **Dark** (iOS 18) خلفية `bg`، و **Tinted** البرق شكل أبيض على أرض غامقة من غير أزرق، عشان iOS 18+ يلوّنه على شاشة رئيسية Tinted. تقسيم الأيقونة لطبقتين (خلفية وبرق، Icon Composer وعمق iOS 26) مستني feature 11 (الـ polish).
 - **Android adaptive:** طبقة 108dp. خلفية `primary`، وطبقة أمامية بالبرق جوه المنطقة الآمنة (دايرة 66dp)، وطبقة monochrome للأيقونات الملونة بالثيم. معاينة بالدايرة والمربع المدور.
 - **Android 12 splash icon:** لوحة 288dp بتتقص لدايرة 192dp. البرق من غير خلفية بنفس حجم برق الـ Flutter splash (60 × 66)، و`windowSplashScreenBackground` = `primary` فالدايرة تختفي.
 
@@ -152,7 +162,7 @@
 | --- | --- |
 | Color | `SprintColors extends ThemeExtension` بنسختين light و dark، وبيتقري بـ `context.colors.primary` |
 | Type | `SprintText` بالـ 12 style + `code`. Cairo كـ asset بأوزان static (400 و 500 و 600 و 700)، وكل `TextStyle` فيه `height` صريح من الـ token |
-| Spacing / Radius / Size | ثوابت في `SprintSpacing` و `SprintRadius` و `SprintSize` |
+| Spacing / Radius / Size | ثوابت في `SprintSpacing` و `SprintRadius` و `SprintSize`. قيم التصميم اللي كانت مكتوبة باليد في `SprintExtras` بتتنقل لـ `tokens.json` ومتغيرات Figma وتتولّد منهم: `opacity-pressed` (0.7) و `stroke-hairline` (1) وشفافية الـ ripple (0.4) وأبعاد `SlotChip` الدنيا (56 و 100). الباقي بتفرزه جلسة الكود (قرار X18) |
 | Breakpoints | `WindowSize.of(context)` بيرجّع compact أو medium أو expanded أو large |
 | Motion | `SprintMotion`: المدد كـ `Duration` والـ curves بنفس أسماء الـ tokens (`ease-standard` = `Easing.standard`، `ease-enter` = `Easing.emphasizedDecelerate`، `ease-exit` = `Easing.emphasizedAccelerate`)، و helper بيرجّع fade بـ `duration-fast` أو صفر لما `MediaQuery.disableAnimationsOf(context)` يبقى true |
 | Lottie | باكدج `lottie`، الملفات في `assets/lottie/`، والألوان بـ `ValueDelegate.color` من `context.colors` على أسماء الـ layers. widget واحد `SprintLottie` بيشغّل مرة واحدة، ويعكس في RTL لو الملف اتجاهي، ويقف على آخر frame في تقليل الحركة |
@@ -162,6 +172,6 @@
 
 ### أسماء الـ widgets
 
-`SprintButton`، `SprintTextField`، `SlotChip`، `DayStrip`، `FacilityCard`، `StatusBadge`، `BookingTicket`، `AppNavigation`، `StatTile`، `SprintLogo`، `SprintFilterChip`، `Skeleton`، `CodeEntry`، `AccountGatePrompt`، `DemoCodeNotice`، `VerificationStatusBadge`، `SprintBanner`، `SprintPopover` (بيتفتح بـ `showSprintPopover`)، `WideDialog`، و `SprintQrPainter` (الـ QR جوه `BookingTicket`)، ومعاهم الـ adaptive: `AdaptiveAppBar`، `AdaptiveDialog`، `AdaptiveSheet`، `AdaptiveSwitch`، `AdaptiveLoader`.
+`SprintButton`، `SprintTextField`، `SlotChip`، `DayStrip`، `FacilityCard`، `StatusBadge`، `BookingTicket`، `AppNavigation`، `StatTile`، `SprintLogo`، `SprintFilterChip`، `Skeleton`، `CodeEntry`، `AccountGatePrompt`، `DemoCodeNotice`، `VerificationStatusBadge`، `SprintBanner`، `SprintPopover` (بيتفتح بـ `showSprintPopover`)، `WideDialog`، `SprintToast` (قرار X4)، و `SprintQrPainter` (الـ QR جوه `BookingTicket`)، ومعاهم الـ adaptive: `AdaptiveAppBar`، `AdaptiveDialog`، `AdaptiveSheet`، `AdaptiveSwitch`، `AdaptiveLoader`.
 
 كل widget بيعرض نفس الـ properties اللي في جدول Figma، فالـ Code Connect بين الاتنين يبقى مباشر.
