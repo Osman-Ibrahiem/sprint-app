@@ -12,7 +12,7 @@ Sync Impact Report
 - Templates and guidance:
   - ✅ .specify/templates/*: no edit needed
   - ✅ docs/decisions.md and docs/design-system/README.md § الخط: H2 recorded in the same pull request
-  - ⚠ CLAUDE.md: the Accessibility and Fonts lines still say 200%; pending Osman's approval
+  - ✅ CLAUDE.md: Fonts and Accessibility lines say 300%, the test scales include 3.0 (approved by Osman)
 - Deferred TODOs: none
 -->
 # Sprint (سبرنت) Constitution

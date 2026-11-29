@@ -34,7 +34,8 @@ Never commit screen descriptions to `develop`. The pack lives on the feature bra
    - Components used that do not exist in `lib/core/widgets/` or `docs/design-system/components/`.
    - Copy that breaks the copy rules (imperative verbs, non-Western digits, hard-coded hex).
    - Copy: every string on the feature's screens with its Copy key and the ar and en text; the implementer takes them word for word (refactor 000, decision 15). Flag any screen text that has no Copy row.
-   - Contrast and truncation: colour pairs that are not checked token pairs (C1), and text that is cut with "…" or would not fit at text scale 200% (T1). Only app bar titles may be cut, and only when the body shows the full name (T3).
+   - Imperatives: any Arabic string on the feature's screens that starts with an imperative verb (banned openers in `docs/design-system/README.md` § المحتوى) (refactor 000, decision X2).
+   - Contrast and truncation: colour pairs that are not checked token pairs (C1), and text that is cut with "…" or would not fit at text scale 300% (T1). Only app bar titles may be cut, and only when the body shows the full name (T3).
    - English: Figma has no English screens, so the report says which screens need English screenshots in design QA (E1).
 5. **Stop on blockers.** Show the report to Osman. If anything is blocking, he decides: fix Figma, change the BRD, or continue with a recorded note. Write no pack until he says go.
 6. **Write the Design Pack** to `specs/<feature>/design-pack/` on the feature branch:
