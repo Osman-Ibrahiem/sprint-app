@@ -608,6 +608,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
+  String get navSidebarCollapse => 'Collapse sidebar';
+
+  @override
+  String get navSidebarExpand => 'Expand sidebar';
+
+  @override
   String navBadgeSpoken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

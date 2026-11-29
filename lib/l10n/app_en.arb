@@ -239,6 +239,8 @@
   "ticketQrUnavailable": "QR unavailable",
   "ticketSpoken": "Ticket {facility}, {dateTime}, {status}, {code}",
   "navMore": "More",
+  "navSidebarCollapse": "Collapse sidebar",
+  "navSidebarExpand": "Expand sidebar",
   "navBadgeSpoken": "{count, plural, =1{1 unread} other{{count} unread}}",
   "statDeltaUp": "Up {value}",
   "statDeltaDown": "Down {value}",

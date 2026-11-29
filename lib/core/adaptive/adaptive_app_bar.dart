@@ -1,7 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
+import 'package:sprint/core/tokens/sprint_blur.g.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_text.g.dart';
 
 /// App bar that follows the platform (FR-019): centred title and chevron back
@@ -23,10 +27,10 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-        adaptiveStyleOfHost() == AdaptiveStyle.apple
-            ? kMinInteractiveDimensionCupertino
-            : kToolbarHeight,
-      );
+    adaptiveStyleOfHost() == AdaptiveStyle.apple
+        ? kMinInteractiveDimensionCupertino
+        : kToolbarHeight,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -34,15 +38,19 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
     final canPop = ModalRoute.of(context)?.canPop ?? false;
 
     if (adaptiveStyleOf(context) == AdaptiveStyle.apple) {
-      return CupertinoNavigationBar(
-        middle: Text(title),
-        leading: leading,
-        automaticallyImplyLeading: leading == null && canPop,
-        trailing: actions.isEmpty
-            ? null
-            : Row(mainAxisSize: MainAxisSize.min, children: actions),
-        backgroundColor: colors.surface,
-        border: Border(bottom: BorderSide(color: colors.line)),
+      return _AppleBar(
+        bar: CupertinoNavigationBar(
+          middle: Text(title),
+          leading: leading,
+          automaticallyImplyLeading: leading == null && canPop,
+          trailing: actions.isEmpty
+              ? null
+              : Row(mainAxisSize: MainAxisSize.min, children: actions),
+          // The surface and the blur are drawn by [_AppleBar].
+          backgroundColor: Colors.transparent,
+          enableBackgroundFilterBlur: false,
+          border: null,
+        ),
       );
     }
     return AppBar(
@@ -118,9 +126,78 @@ class _FixedBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => bar.preferredSize.height;
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) =>
-      bar;
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) => bar;
 
   @override
   bool shouldRebuild(_FixedBarDelegate oldDelegate) => oldDelegate.bar != bar;
+}
+
+/// The iOS bar (decision H9): `surface` translucent over a `blur-bar` blur,
+/// like the tab bar, with no hairline at rest and a hairline once content
+/// scrolls under it. Opaque `surface` under Increase Contrast (H1).
+class _AppleBar extends StatefulWidget {
+  const _AppleBar({required this.bar});
+
+  final Widget bar;
+
+  @override
+  State<_AppleBar> createState() => _AppleBarState();
+}
+
+class _AppleBarState extends State<_AppleBar> {
+  bool _scrolled = false;
+  ScrollNotificationObserverState? _observer;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _observer?.removeListener(_onScroll);
+    _observer = ScrollNotificationObserver.maybeOf(context)
+      ?..addListener(_onScroll);
+  }
+
+  void _onScroll(ScrollNotification n) {
+    if (n.metrics.axis != Axis.vertical) return;
+    final scrolled = n.metrics.pixels > 0.5;
+    if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
+  }
+
+  @override
+  void dispose() {
+    _observer?.removeListener(_onScroll);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final opaque = MediaQuery.highContrastOf(context);
+    final decorated = DecoratedBox(
+      decoration: BoxDecoration(
+        color: opaque
+            ? colors.surface
+            : colors.surface.withValues(
+                alpha: SprintExtras.tabBarTranslucentAlpha,
+              ),
+        border: _scrolled || opaque
+            ? Border(bottom: BorderSide(color: colors.line))
+            : null,
+      ),
+      child: widget.bar,
+    );
+    if (opaque) return decorated;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: SprintBlur.barSigma,
+          sigmaY: SprintBlur.barSigma,
+        ),
+        child: decorated,
+      ),
+    );
+  }
 }

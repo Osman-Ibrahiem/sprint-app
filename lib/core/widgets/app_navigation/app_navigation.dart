@@ -16,6 +16,8 @@ class AppNavigation extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     this.form,
+    this.sidebarCollapsed = false,
+    this.onToggleSidebar,
     super.key,
   }) : assert(destinations.length >= 2, 'navigation needs two destinations');
 
@@ -26,10 +28,20 @@ class AppNavigation extends StatelessWidget {
   /// Forces a form for the gallery; the shell leaves it null.
   final NavigationForm? form;
 
+  /// The sidebar shrinks to icons when collapsed (decision H5); the shell
+  /// keeps the state across a fold and a window resize.
+  final bool sidebarCollapsed;
+  final VoidCallback? onToggleSidebar;
+
   /// The form a width class uses.
-  static NavigationForm formFor(WindowSize size) => switch (size) {
+  ///
+  /// On Apple platforms the medium class keeps the bottom tab bar, like
+  /// iPadOS; the rail stays on Android, the web and desktop (decision H5).
+  static NavigationForm formFor(WindowSize size, {bool mediumTabBar = false}) =>
+      switch (size) {
         WindowSize.compact => NavigationForm.tabBar,
-        WindowSize.medium => NavigationForm.rail,
+        WindowSize.medium =>
+          mediumTabBar ? NavigationForm.tabBar : NavigationForm.rail,
         WindowSize.expanded || WindowSize.large => NavigationForm.sidebar,
       };
 
@@ -40,20 +52,27 @@ class AppNavigation extends StatelessWidget {
       selectedIndex: selected,
       onSelect: onSelected,
     );
-    final chosen = form ?? formFor(WindowSize.of(context));
+    final chosen =
+        form ??
+        formFor(
+          WindowSize.of(context),
+          mediumTabBar: AdaptiveTraits.of(context).mediumTabBar,
+        );
     final navigation = switch (chosen) {
       NavigationForm.tabBar => SprintTabBar(data: data),
       NavigationForm.rail => SprintNavRail(data: data),
-      NavigationForm.sidebar => SprintSidebar(data: data),
+      NavigationForm.sidebar => SprintSidebar(
+        data: data,
+        collapsed: sidebarCollapsed,
+        onToggle: onToggleSidebar,
+      ),
     };
 
     final traits = AdaptiveTraits.of(context);
     if (!traits.numberShortcuts) return navigation;
 
     final bindings = <SingleActivator, VoidCallback>{};
-    for (var i = 0;
-        i < destinations.length && i < _numberKeys.length;
-        i++) {
+    for (var i = 0; i < destinations.length && i < _numberKeys.length; i++) {
       bindings[SingleActivator(_numberKeys[i])] = () => onSelected(i);
     }
     return CallbackShortcuts(bindings: bindings, child: navigation);

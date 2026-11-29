@@ -15,6 +15,12 @@ abstract final class SprintTheme {
   static ThemeData get light => _build(SprintColors.light, Brightness.light);
   static ThemeData get dark => _build(SprintColors.dark, Brightness.dark);
 
+  /// Increase Contrast (decision H1): the darker sets, text 7:1, controls 4.5:1.
+  static ThemeData get lightHighContrast =>
+      _build(SprintColors.lightHighContrast, Brightness.light);
+  static ThemeData get darkHighContrast =>
+      _build(SprintColors.darkHighContrast, Brightness.dark);
+
   static ThemeData _build(SprintColors c, Brightness brightness) {
     final scheme = ColorScheme(
       brightness: brightness,

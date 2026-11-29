@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sprint/app/router/routes.dart';
@@ -61,6 +62,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
     _rememberBranch();
   }
 
+  /// The sidebar's collapsed state lives here, so it survives a fold, an
+  /// unfold and a window resize (decision H5).
+  bool _sidebarCollapsed = false;
+
   void _select(int branch) {
     widget.navigationShell.goBranch(
       branch,
@@ -104,12 +109,18 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
               : null,
         ),
     ];
-    final form = AppNavigation.formFor(size);
+    final form = AppNavigation.formFor(
+      size,
+      mediumTabBar: AdaptiveTraits.of(context).mediumTabBar,
+    );
     final navigation = AppNavigation(
       destinations: destinations,
       selected: selected,
       onSelected: (v) => _select(branches[v]),
       form: form,
+      sidebarCollapsed: _sidebarCollapsed,
+      onToggleSidebar: () =>
+          setState(() => _sidebarCollapsed = !_sidebarCollapsed),
     );
 
     final body = KeyedSubtree(key: _bodyKey, child: widget.navigationShell);

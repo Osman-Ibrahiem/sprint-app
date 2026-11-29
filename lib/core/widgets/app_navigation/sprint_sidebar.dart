@@ -6,6 +6,7 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
+import 'package:sprint/core/widgets/app_navigation/sprint_nav_rail.dart';
 import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
 import 'package:sprint/core/widgets/sprint_logo/sprint_logo.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
@@ -13,14 +14,64 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 /// Sidebar for expanded and large windows (`sidebar-width`), topped with the
 /// Sprint lockup.
 class SprintSidebar extends StatelessWidget {
-  const SprintSidebar({required this.data, super.key});
+  const SprintSidebar({
+    required this.data,
+    this.collapsed = false,
+    this.onToggle,
+    super.key,
+  });
 
   final NavData data;
+
+  /// Icons only, at the rail width (decision H5).
+  final bool collapsed;
+  final VoidCallback? onToggle;
+
+  static const toggleKey = ValueKey<String>('sidebar-toggle');
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
+
+    final toggle = onToggle == null
+        ? null
+        : AdaptivePressable(
+            key: toggleKey,
+            label: collapsed ? l10n.navSidebarExpand : l10n.navSidebarCollapse,
+            onTap: onToggle,
+            hoverColor: colors.surfaceSunken,
+            pressedColor: colors.surfaceSunken,
+            borderRadius: SprintRadius.mdBorder,
+            builder: (context, _) => SizedBox.square(
+              dimension: SprintSize.controlHeight,
+              child: Center(
+                child: DirectionalIcon(
+                  Icons.view_sidebar_outlined,
+                  mirror: true,
+                  size: SprintSize.iconLg,
+                  color: colors.inkMuted,
+                ),
+              ),
+            ),
+          );
+
+    if (collapsed) {
+      return Column(
+        children: [
+          if (toggle != null)
+            Container(
+              width: SprintSize.railWidth,
+              color: colors.surface,
+              padding: const EdgeInsetsDirectional.only(
+                top: SprintSpacing.space4,
+              ),
+              child: Center(child: toggle),
+            ),
+          Expanded(child: SprintNavRail(data: data)),
+        ],
+      );
+    }
 
     return Semantics(
       container: true,
@@ -40,11 +91,23 @@ class SprintSidebar extends StatelessWidget {
                   start: SprintSpacing.space3,
                   bottom: SprintSpacing.space6,
                 ),
-                child: SprintLogo(
-                  variant: Localizations.localeOf(context).languageCode == 'ar'
-                      ? LogoVariant.lockupAr
-                      : LogoVariant.lockupEn,
-                  size: SprintSize.iconLg,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: SprintLogo(
+                          variant:
+                              Localizations.localeOf(context).languageCode ==
+                                  'ar'
+                              ? LogoVariant.lockupAr
+                              : LogoVariant.lockupEn,
+                          size: SprintSize.iconLg,
+                        ),
+                      ),
+                    ),
+                    ?toggle,
+                  ],
                 ),
               ),
               for (var i = 0; i < data.destinations.length; i++)
@@ -98,11 +161,14 @@ class _SidebarItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            DirectionalIcon(
-              selected ? destination.selectedIcon : destination.icon,
-              mirror: destination.mirrorInRtl,
-              size: SprintSize.iconLg,
-              color: color,
+            NavIconWithBadge(
+              icon: DirectionalIcon(
+                selected ? destination.selectedIcon : destination.icon,
+                mirror: destination.mirrorInRtl,
+                size: SprintSize.iconLg,
+                color: color,
+              ),
+              count: destination.badgeCount,
             ),
             const SizedBox(width: SprintSpacing.space3),
             Expanded(
@@ -113,8 +179,6 @@ class _SidebarItem extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (destination.hasBadge)
-              NavigationBadge(count: destination.badgeCount!),
           ],
         ),
       ),

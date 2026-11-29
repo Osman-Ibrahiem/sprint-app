@@ -1128,6 +1128,18 @@ abstract class AppLocalizations {
   /// **'المزيد'**
   String get navMore;
 
+  /// No description provided for @navSidebarCollapse.
+  ///
+  /// In ar, this message translates to:
+  /// **'طي الشريط الجانبي'**
+  String get navSidebarCollapse;
+
+  /// No description provided for @navSidebarExpand.
+  ///
+  /// In ar, this message translates to:
+  /// **'توسيع الشريط الجانبي'**
+  String get navSidebarExpand;
+
   /// No description provided for @navBadgeSpoken.
   ///
   /// In ar, this message translates to:

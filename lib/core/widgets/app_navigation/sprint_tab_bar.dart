@@ -153,20 +153,14 @@ class _TabItem extends StatelessWidget {
                     : Colors.transparent,
                 borderRadius: SprintRadius.fullBorder,
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  DirectionalIcon(
-                    selected ? destination.selectedIcon : destination.icon,
-                    mirror: destination.mirrorInRtl,
-                    size: SprintSize.iconLg,
-                    color: color,
-                  ),
-                  if (destination.hasBadge) ...[
-                    const SizedBox(width: SprintSpacing.space1),
-                    NavigationBadge(count: destination.badgeCount!),
-                  ],
-                ],
+              child: NavIconWithBadge(
+                icon: DirectionalIcon(
+                  selected ? destination.selectedIcon : destination.icon,
+                  mirror: destination.mirrorInRtl,
+                  size: SprintSize.iconLg,
+                  color: color,
+                ),
+                count: destination.badgeCount,
               ),
             ),
             const SizedBox(height: SprintSpacing.space1),
@@ -227,6 +221,35 @@ class _MoreItem extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// An icon with its count badge on the icon's top end corner (decision H10:
+/// the left in Arabic), so every item keeps the same width with or without a
+/// badge. The badge keeps its number, never colour alone.
+class NavIconWithBadge extends StatelessWidget {
+  const NavIconWithBadge({required this.icon, this.count, super.key});
+
+  final Widget icon;
+  final int? count;
+
+  static const badgeKey = ValueKey<String>('nav-icon-badge');
+
+  @override
+  Widget build(BuildContext context) {
+    if (count == null || count == 0) return icon;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        icon,
+        PositionedDirectional(
+          key: badgeKey,
+          top: -SprintSpacing.space1,
+          end: -SprintSpacing.space2,
+          child: NavigationBadge(count: count!),
+        ),
+      ],
     );
   }
 }

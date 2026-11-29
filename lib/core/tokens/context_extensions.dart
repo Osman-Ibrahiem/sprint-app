@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/theme/bold_text.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_text.g.dart';
 
@@ -7,15 +8,22 @@ extension SprintContext on BuildContext {
   SprintColors get colors => Theme.of(this).extension<SprintColors>()!;
 
   /// Type tokens, already coloured with `ink`.
-  SprintTextStyles get text => SprintTextStyles(colors.ink);
+  SprintTextStyles get text =>
+      SprintTextStyles(colors.ink, bold: SprintBoldText.of(this));
 }
 
 /// [SprintText] styles bound to a colour (default `ink`).
 class SprintTextStyles {
-  const SprintTextStyles(this._color);
+  const SprintTextStyles(this._color, {this.bold = false});
   final Color _color;
 
-  TextStyle _c(TextStyle s) => s.copyWith(color: _color);
+  /// Bold Text is on: every style is one weight step heavier (H1).
+  final bool bold;
+
+  TextStyle _c(TextStyle s) => s.copyWith(
+    color: _color,
+    fontWeight: bold ? SprintBoldText.step(s.fontWeight!) : s.fontWeight,
+  );
 
   TextStyle get display => _c(SprintText.display);
   TextStyle get titleLg => _c(SprintText.titleLg);

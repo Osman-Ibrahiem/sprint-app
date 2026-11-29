@@ -243,6 +243,8 @@
   "ticketQrUnavailable": "QR غير متاح",
   "ticketSpoken": "تذكرة {facility}، {dateTime}، {status}، {code}",
   "navMore": "المزيد",
+  "navSidebarCollapse": "طي الشريط الجانبي",
+  "navSidebarExpand": "توسيع الشريط الجانبي",
   "navBadgeSpoken": "{count, plural, =1{غير مقروء واحد} other{{count} غير مقروء}}",
   "statDeltaUp": "زيادة {value}",
   "statDeltaDown": "نقص {value}",

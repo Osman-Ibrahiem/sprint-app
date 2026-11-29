@@ -17,7 +17,11 @@ class AdaptiveBarSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final apple = adaptiveStyleOf(context) == AdaptiveStyle.apple;
+    // Under Increase Contrast the bar is opaque `surface`, not translucent
+    // (decision H1).
+    final apple =
+        adaptiveStyleOf(context) == AdaptiveStyle.apple &&
+        !MediaQuery.highContrastOf(context);
     final bar = DecoratedBox(
       decoration: BoxDecoration(
         color: apple
