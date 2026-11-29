@@ -1014,7 +1014,7 @@
       }
     }
   },
-  "bookingNothingLeftDay": "No free times on this day. Days with places have a green dot",
+  "bookingNothingLeftDay": "No free times on this day. Days with a dot have places",
   "bookingNothingLeftWindow": "Nothing is left in the coming days.",
   "bookingNoUnitsTitle": "No times to book",
   "bookingNoUnitsBody": "This facility has no bookable times right now.",

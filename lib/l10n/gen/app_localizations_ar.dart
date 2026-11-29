@@ -743,7 +743,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get forgotIntro =>
-      'اكتب الإيميل أو رقم الموبايل المسجّل، وهنبعت كود على إيميل الحساب.';
+      'هنبعت كود على إيميل الحساب، بس محتاجين الإيميل أو رقم الموبايل المسجّل.';
 
   @override
   String get forgotSendButton => 'إرسال الكود';
@@ -1042,7 +1042,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogueBackToFacilities => 'الرجوع للمنشآت';
 
   @override
-  String get cataloguePanePrompt => 'اختار منشأة تشوف تفاصيلها';
+  String get cataloguePanePrompt => 'اختيار منشأة لعرض تفاصيلها';
 
   @override
   String cataloguePriceRange(String min, String max) {
@@ -1308,7 +1308,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verifPhotoPreviewSpoken => 'معاينة صورة البطاقة';
 
   @override
-  String get verifPhotoNotImage => 'الملف ده مش صورة. اختار صورة تانية.';
+  String get verifPhotoNotImage => 'الملف ده مش صورة. اختيار صورة تانية مطلوب.';
 
   @override
   String get verifErrNationalIdEmpty => 'الرقم القومي مطلوب.';
@@ -1340,7 +1340,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'الكود لازم يكون من 1 لـ 20 رقم أو حرف إنجليزي.';
 
   @override
-  String get verifErrUnitEmpty => 'اختار الكلية أو الإدارة.';
+  String get verifErrUnitEmpty => 'اختيار الكلية أو الإدارة مطلوب.';
 
   @override
   String get verifErrPhotoEmpty => 'صورة البطاقة مطلوبة.';
@@ -1653,7 +1653,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogueUpcomingSeeAll => 'عرض الكل';
 
   @override
-  String get catalogueUpcomingNone => 'مفيش حجوزات جاية. اختار منشأة وابدأ.';
+  String get catalogueUpcomingNone =>
+      'مفيش حجوزات جاية. الحجز بيبدأ باختيار منشأة.';
 
   @override
   String catalogueBookingSpoken(
@@ -1687,7 +1688,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String catalogueShareText(String name) {
-    return 'شوف $name على سبرنت';
+    return '$name على سبرنت';
   }
 
   @override
@@ -1714,7 +1715,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingNothingLeftDay =>
-      'مفيش مواعيد فاضية في اليوم ده. الأيام اللي فيها أماكن عليها نقطة خضرا';
+      'مفيش مواعيد فاضية في اليوم ده. الأيام اللي عليها نقطة فيها أماكن';
 
   @override
   String get bookingNothingLeftWindow => 'مفيش مواعيد فاضلة في الأيام الجاية.';
@@ -2379,7 +2380,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ticketQrLabel => 'رمز الحضور، بيتعرض للمدرب عند الدخول';
 
   @override
-  String get splashTagline => 'احجز من غير زحمة';
+  String get splashTagline => 'حجز من غير زحمة';
 
   @override
   String get splashCaption => 'جامعة طنطا';

@@ -67,4 +67,56 @@ void main() {
       expect(arabicLetter.hasMatch(e.value), isFalse, reason: 'en:${e.key}');
     }
   });
+
+  test('no Arabic string starts with an imperative verb (gendered), X2', () {
+    // The first word of each value; verbal nouns and neutral phrases only.
+    const banned = {
+      'اكتب',
+      'اختار',
+      'شوف',
+      'احجز',
+      'ادخل',
+      'أدخل',
+      'افتح',
+      'دوس',
+      'ارجع',
+      'اضغط',
+      'اعمل',
+      'ابعت',
+      'جرب',
+      'حاول',
+      'استخدم',
+      'ارفع',
+      'خد',
+      'روح',
+      'قول',
+      'حط',
+      'اطلب',
+      'ادور',
+      'اسحب',
+      'حدد',
+      'اقرأ',
+      'انسخ',
+      'شارك',
+      'اختر',
+      'أكمل',
+      'كمل',
+      'استنى',
+      'ابدأ',
+      'سيب',
+      'اتصل',
+      'امسح',
+      'ابحث',
+      'اطبع',
+      'نزّل',
+      'حمّل',
+      'شغّل',
+    };
+    final bad = <String>[];
+    for (final e in ar.entries) {
+      final first = e.value.trim().split(RegExp(r'[\s،:.!؟]+')).first;
+      if (banned.contains(first)) bad.add('${e.key}: ${e.value}');
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
+  });
 }

@@ -77,7 +77,7 @@ class SprintTabBar extends StatelessWidget {
     final picked = await showSprintSheet<int>(
       context: context,
       title: l10n.navMore,
-      cancelLabel: l10n.navMore,
+      cancelLabel: l10n.commonCancel,
       actions: [
         for (var i = start; i < data.destinations.length; i++)
           SprintSheetAction<int>(

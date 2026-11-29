@@ -19,39 +19,39 @@ void main() {
   final colors = SprintColors.light;
 
   List<NavDestination> destinations({int? badgeAt, int? badgeCount}) => [
-        const NavDestination(
-          label: 'الرئيسية',
-          icon: Icons.home_outlined,
-          selectedIcon: Icons.home,
-        ),
-        NavDestination(
-          label: 'المنشآت',
-          icon: Icons.square_outlined,
-          selectedIcon: Icons.square,
-          badgeCount: badgeAt == 1 ? badgeCount : null,
-        ),
-        NavDestination(
-          label: 'حجوزاتي',
-          icon: Icons.confirmation_number_outlined,
-          selectedIcon: Icons.confirmation_number,
-          badgeCount: badgeAt == 2 ? badgeCount : null,
-        ),
-        const NavDestination(
-          label: 'حسابي',
-          icon: Icons.person_outline,
-          selectedIcon: Icons.person,
-        ),
-        const NavDestination(
-          label: 'الإشعارات',
-          icon: Icons.notifications_outlined,
-          selectedIcon: Icons.notifications,
-        ),
-        const NavDestination(
-          label: 'المساعدة',
-          icon: Icons.help_outline,
-          selectedIcon: Icons.help,
-        ),
-      ];
+    const NavDestination(
+      label: 'الرئيسية',
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home,
+    ),
+    NavDestination(
+      label: 'المنشآت',
+      icon: Icons.square_outlined,
+      selectedIcon: Icons.square,
+      badgeCount: badgeAt == 1 ? badgeCount : null,
+    ),
+    NavDestination(
+      label: 'حجوزاتي',
+      icon: Icons.confirmation_number_outlined,
+      selectedIcon: Icons.confirmation_number,
+      badgeCount: badgeAt == 2 ? badgeCount : null,
+    ),
+    const NavDestination(
+      label: 'حسابي',
+      icon: Icons.person_outline,
+      selectedIcon: Icons.person,
+    ),
+    const NavDestination(
+      label: 'الإشعارات',
+      icon: Icons.notifications_outlined,
+      selectedIcon: Icons.notifications,
+    ),
+    const NavDestination(
+      label: 'المساعدة',
+      icon: Icons.help_outline,
+      selectedIcon: Icons.help,
+    ),
+  ];
 
   Future<void> pumpNav(
     WidgetTester tester,
@@ -63,24 +63,23 @@ void main() {
     Locale locale = const Locale('ar'),
     double textScale = 1,
     Size size = const Size(400, 800),
-  }) =>
-      pumpWidgetUnderAndSettle(
-        tester,
-        SizedBox(
-          width: size.width,
-          height: 600,
-          child: AppNavigation(
-            destinations: items,
-            selected: selected,
-            onSelected: onSelected ?? (_) {},
-            form: form,
-          ),
-        ),
-        style: style,
-        locale: locale,
-        textScale: textScale,
-        size: size,
-      );
+  }) => pumpWidgetUnderAndSettle(
+    tester,
+    SizedBox(
+      width: size.width,
+      height: 600,
+      child: AppNavigation(
+        destinations: items,
+        selected: selected,
+        onSelected: onSelected ?? (_) {},
+        form: form,
+      ),
+    ),
+    style: style,
+    locale: locale,
+    textScale: textScale,
+    size: size,
+  );
 
   Color? surfaceColor(WidgetTester tester, Finder label) {
     final box = find
@@ -96,8 +95,9 @@ void main() {
     return (box.decoration as BoxDecoration).color;
   }
 
-  testWidgets('tab bar active styling: Fill icon and primary label',
-      (tester) async {
+  testWidgets('tab bar active styling: Fill icon and primary label', (
+    tester,
+  ) async {
     await pumpNav(tester, destinations(), form: NavigationForm.tabBar);
     expect(find.byIcon(Icons.home), findsOneWidget);
     expect(find.byIcon(Icons.home_outlined), findsNothing);
@@ -126,7 +126,8 @@ void main() {
     );
     expect(
       find.byWidgetPredicate(
-        (w) => w is DecoratedBox &&
+        (w) =>
+            w is DecoratedBox &&
             w.decoration is BoxDecoration &&
             (w.decoration as BoxDecoration).color == colors.primarySoft,
       ),
@@ -134,21 +135,20 @@ void main() {
     );
   });
 
-  testWidgets('Android tab bar is solid and shows the selected pill',
-      (tester) async {
+  testWidgets('Android tab bar is solid and shows the selected pill', (
+    tester,
+  ) async {
     await pumpNav(
       tester,
       destinations(),
       form: NavigationForm.tabBar,
       style: AdaptiveStyle.android,
     );
-    expect(
-      surfaceColor(tester, find.text('الرئيسية')),
-      Colors.transparent,
-    );
+    expect(surfaceColor(tester, find.text('الرئيسية')), Colors.transparent);
     expect(
       find.byWidgetPredicate(
-        (w) => w is DecoratedBox &&
+        (w) =>
+            w is DecoratedBox &&
             w.decoration is BoxDecoration &&
             (w.decoration as BoxDecoration).color == colors.primarySoft,
       ),
@@ -156,8 +156,9 @@ void main() {
     );
   });
 
-  testWidgets('rail active styling: primary-soft pill with on-primary-soft',
-      (tester) async {
+  testWidgets('rail active styling: primary-soft pill with on-primary-soft', (
+    tester,
+  ) async {
     await pumpNav(tester, destinations(), form: NavigationForm.rail);
     expect(surfaceColor(tester, find.text('الرئيسية')), colors.primarySoft);
     expect(
@@ -166,8 +167,9 @@ void main() {
     );
   });
 
-  testWidgets('sidebar active styling: primary-soft row with on-primary-soft',
-      (tester) async {
+  testWidgets('sidebar active styling: primary-soft row with on-primary-soft', (
+    tester,
+  ) async {
     await pumpNav(tester, destinations(), form: NavigationForm.sidebar);
     expect(surfaceColor(tester, find.text('الرئيسية')), colors.primarySoft);
     expect(
@@ -176,8 +178,9 @@ void main() {
     );
   });
 
-  testWidgets('badges: danger on-danger, hidden at 0, 99+ above 99, spoken',
-      (tester) async {
+  testWidgets('badges: danger on-danger, hidden at 0, 99+ above 99, spoken', (
+    tester,
+  ) async {
     await pumpNav(
       tester,
       destinations(badgeAt: 2, badgeCount: 0),
@@ -216,8 +219,9 @@ void main() {
     expect(find.text('99+'), findsOneWidget);
   });
 
-  testWidgets('six destinations in the tab bar give four plus More',
-      (tester) async {
+  testWidgets('six destinations in the tab bar give four plus More', (
+    tester,
+  ) async {
     var selected = -1;
     await pumpNav(
       tester,
@@ -240,8 +244,29 @@ void main() {
     expect(selected, 5);
   });
 
-  testWidgets('desktop hover shows surface-sunken and the focus ring',
-      (tester) async {
+  testWidgets('the More sheet cancel button reads "إلغاء" and closes it (H4)', (
+    tester,
+  ) async {
+    await pumpNav(
+      tester,
+      destinations(),
+      form: NavigationForm.tabBar,
+      style: AdaptiveStyle.apple,
+    );
+    await tester.tap(find.text('المزيد'));
+    await tester.pumpAndSettle();
+    expect(find.text('المساعدة'), findsOneWidget);
+    // The title is "المزيد"; the cancel button is not.
+    expect(find.text('المزيد'), findsWidgets);
+    expect(find.text('إلغاء'), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle();
+    expect(find.text('المساعدة'), findsNothing);
+  });
+
+  testWidgets('desktop hover shows surface-sunken and the focus ring', (
+    tester,
+  ) async {
     FocusManager.instance.highlightStrategy =
         FocusHighlightStrategy.alwaysTraditional;
     addTearDown(
@@ -287,13 +312,11 @@ void main() {
     expect(picked, [0, 2]);
   });
 
-  testWidgets('rail and sidebar sit on the start edge in both languages',
-      (tester) async {
+  testWidgets('rail and sidebar sit on the start edge in both languages', (
+    tester,
+  ) async {
     await pumpNav(tester, destinations(), form: NavigationForm.rail);
-    expect(
-      tester.getRect(find.byType(SprintNavRail)).right,
-      greaterThan(300),
-    );
+    expect(tester.getRect(find.byType(SprintNavRail)).right, greaterThan(300));
     await pumpNav(
       tester,
       destinations(),

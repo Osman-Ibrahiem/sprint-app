@@ -410,7 +410,7 @@
   "signInForgot": "نسيت الباسورد؟",
   "signInCreateAccount": "إنشاء حساب",
   "forgotTitle": "استرجاع الباسورد",
-  "forgotIntro": "اكتب الإيميل أو رقم الموبايل المسجّل، وهنبعت كود على إيميل الحساب.",
+  "forgotIntro": "هنبعت كود على إيميل الحساب، بس محتاجين الإيميل أو رقم الموبايل المسجّل.",
   "forgotSendButton": "إرسال الكود",
   "resetTitle": "باسورد جديد",
   "resetSentNeutral": "لو الحساب موجود هيوصله كود على الإيميل المسجّل.",
@@ -559,7 +559,7 @@
   "catalogueFacilityNotFoundTitle": "المنشأة مش موجودة",
   "catalogueFacilityNotFoundBody": "الرابط ممكن يكون غلط أو المنشأة مش منشورة.",
   "catalogueBackToFacilities": "الرجوع للمنشآت",
-  "cataloguePanePrompt": "اختار منشأة تشوف تفاصيلها",
+  "cataloguePanePrompt": "اختيار منشأة لعرض تفاصيلها",
   "cataloguePriceRange": "{min}–{max} ج.م",
   "@cataloguePriceRange": {
     "placeholders": {
@@ -736,7 +736,7 @@
   "verifPhotoCancel": "إلغاء",
   "verifPhotoProcessing": "جاري تجهيز الصورة",
   "verifPhotoPreviewSpoken": "معاينة صورة البطاقة",
-  "verifPhotoNotImage": "الملف ده مش صورة. اختار صورة تانية.",
+  "verifPhotoNotImage": "الملف ده مش صورة. اختيار صورة تانية مطلوب.",
   "verifErrNationalIdEmpty": "الرقم القومي مطلوب.",
   "verifErrNationalIdLength": "الرقم القومي لازم يكون 14 رقم.",
   "verifErrNationalIdCentury": "أول رقم في الرقم القومي لازم يكون 2 أو 3.",
@@ -745,7 +745,7 @@
   "verifErrNationalIdGovernorate": "كود المحافظة جوه الرقم القومي مش صحيح.",
   "verifErrCodeEmpty": "الكود مطلوب.",
   "verifErrCodeInvalid": "الكود لازم يكون من 1 لـ 20 رقم أو حرف إنجليزي.",
-  "verifErrUnitEmpty": "اختار الكلية أو الإدارة.",
+  "verifErrUnitEmpty": "اختيار الكلية أو الإدارة مطلوب.",
   "verifErrPhotoEmpty": "صورة البطاقة مطلوبة.",
   "verifSubmit": "إرسال الطلب",
   "verifSubmitting": "جاري إرسال الطلب",
@@ -959,7 +959,7 @@
   "catalogueScheduleAction": "عرض المواعيد",
   "catalogueUpcomingTitle": "حجوزاتك الجاية",
   "catalogueUpcomingSeeAll": "عرض الكل",
-  "catalogueUpcomingNone": "مفيش حجوزات جاية. اختار منشأة وابدأ.",
+  "catalogueUpcomingNone": "مفيش حجوزات جاية. الحجز بيبدأ باختيار منشأة.",
   "catalogueBookingSpoken": "حجز في {facility}، {date}، الساعة {time}، {status}",
   "@catalogueBookingSpoken": {
     "placeholders": {
@@ -990,7 +990,7 @@
   "catalogueShareAction": "مشاركة المنشأة",
   "catalogueShareCopyLink": "نسخ اللينك",
   "catalogueShareCopied": "اتنسخ اللينك",
-  "catalogueShareText": "شوف {name} على سبرنت",
+  "catalogueShareText": "{name} على سبرنت",
   "@catalogueShareText": {
     "placeholders": {
       "name": {
@@ -1018,7 +1018,7 @@
       }
     }
   },
-  "bookingNothingLeftDay": "مفيش مواعيد فاضية في اليوم ده. الأيام اللي فيها أماكن عليها نقطة خضرا",
+  "bookingNothingLeftDay": "مفيش مواعيد فاضية في اليوم ده. الأيام اللي عليها نقطة فيها أماكن",
   "bookingNothingLeftWindow": "مفيش مواعيد فاضلة في الأيام الجاية.",
   "bookingNoUnitsTitle": "مفيش مواعيد للحجز",
   "bookingNoUnitsBody": "المنشأة دي ملهاش مواعيد متاحة للحجز دلوقتي.",
@@ -1443,7 +1443,7 @@
     }
   },
   "ticketQrLabel": "رمز الحضور، بيتعرض للمدرب عند الدخول",
-  "splashTagline": "احجز من غير زحمة",
+  "splashTagline": "حجز من غير زحمة",
   "@splashTagline": {
     "description": "Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)"
   },

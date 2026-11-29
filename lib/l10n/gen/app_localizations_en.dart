@@ -1729,7 +1729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingNothingLeftDay =>
-      'No free times on this day. Days with places have a green dot';
+      'No free times on this day. Days with a dot have places';
 
   @override
   String get bookingNothingLeftWindow => 'Nothing is left in the coming days.';

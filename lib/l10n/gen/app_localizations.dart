@@ -1365,7 +1365,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotIntro.
   ///
   /// In ar, this message translates to:
-  /// **'اكتب الإيميل أو رقم الموبايل المسجّل، وهنبعت كود على إيميل الحساب.'**
+  /// **'هنبعت كود على إيميل الحساب، بس محتاجين الإيميل أو رقم الموبايل المسجّل.'**
   String get forgotIntro;
 
   /// No description provided for @forgotSendButton.
@@ -1887,7 +1887,7 @@ abstract class AppLocalizations {
   /// No description provided for @cataloguePanePrompt.
   ///
   /// In ar, this message translates to:
-  /// **'اختار منشأة تشوف تفاصيلها'**
+  /// **'اختيار منشأة لعرض تفاصيلها'**
   String get cataloguePanePrompt;
 
   /// No description provided for @cataloguePriceRange.
@@ -2331,7 +2331,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifPhotoNotImage.
   ///
   /// In ar, this message translates to:
-  /// **'الملف ده مش صورة. اختار صورة تانية.'**
+  /// **'الملف ده مش صورة. اختيار صورة تانية مطلوب.'**
   String get verifPhotoNotImage;
 
   /// No description provided for @verifErrNationalIdEmpty.
@@ -2385,7 +2385,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifErrUnitEmpty.
   ///
   /// In ar, this message translates to:
-  /// **'اختار الكلية أو الإدارة.'**
+  /// **'اختيار الكلية أو الإدارة مطلوب.'**
   String get verifErrUnitEmpty;
 
   /// No description provided for @verifErrPhotoEmpty.
@@ -2889,7 +2889,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogueUpcomingNone.
   ///
   /// In ar, this message translates to:
-  /// **'مفيش حجوزات جاية. اختار منشأة وابدأ.'**
+  /// **'مفيش حجوزات جاية. الحجز بيبدأ باختيار منشأة.'**
   String get catalogueUpcomingNone;
 
   /// No description provided for @catalogueBookingSpoken.
@@ -2942,7 +2942,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogueShareText.
   ///
   /// In ar, this message translates to:
-  /// **'شوف {name} على سبرنت'**
+  /// **'{name} على سبرنت'**
   String catalogueShareText(String name);
 
   /// No description provided for @bookingScheduleHeading.
@@ -2984,7 +2984,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookingNothingLeftDay.
   ///
   /// In ar, this message translates to:
-  /// **'مفيش مواعيد فاضية في اليوم ده. الأيام اللي فيها أماكن عليها نقطة خضرا'**
+  /// **'مفيش مواعيد فاضية في اليوم ده. الأيام اللي عليها نقطة فيها أماكن'**
   String get bookingNothingLeftDay;
 
   /// No description provided for @bookingNothingLeftWindow.
@@ -3998,7 +3998,7 @@ abstract class AppLocalizations {
   /// Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)
   ///
   /// In ar, this message translates to:
-  /// **'احجز من غير زحمة'**
+  /// **'حجز من غير زحمة'**
   String get splashTagline;
 
   /// Splash screen caption at the bottom (proposed copy, not yet in copy-review)

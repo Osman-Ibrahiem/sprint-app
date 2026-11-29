@@ -45,7 +45,7 @@ void main() {
     await tester.pumpWidget(_app(theme: SprintTheme.light));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('سبرنت'), findsOneWidget);
-    expect(find.text('احجز من غير زحمة'), findsOneWidget);
+    expect(find.text('حجز من غير زحمة'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 900));
     await tester.pumpAndSettle();
     expect(find.byType(SprintSplash), findsNothing);
@@ -57,7 +57,7 @@ void main() {
     await tester.pump();
     final tagline = tester.widget<Opacity>(
       find.ancestor(
-        of: find.text('احجز من غير زحمة'),
+        of: find.text('حجز من غير زحمة'),
         matching: find.byType(Opacity),
       ),
     );
