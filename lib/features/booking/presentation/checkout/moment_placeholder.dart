@@ -21,6 +21,7 @@ class MomentPlaceholder extends StatelessWidget {
     required this.title,
     this.body,
     this.announce = false,
+    this.haptic = false,
     super.key,
   });
 
@@ -28,6 +29,9 @@ class MomentPlaceholder extends StatelessWidget {
   final String title;
   final String? body;
   final bool announce;
+
+  /// Plays the success or failure haptic once on arrival (decision H7).
+  final bool haptic;
 
   static const titleKey = ValueKey<String>('moment-title');
   static const successKey = ValueKey<String>('moment-success');
@@ -65,7 +69,7 @@ class MomentPlaceholder extends StatelessWidget {
       ],
     );
     // A fresh success or failure plays its haptic once (decision H7).
-    return announce ? HapticOnce(success: success, child: column) : column;
+    return haptic ? HapticOnce(success: success, child: column) : column;
   }
 }
 

@@ -122,6 +122,7 @@ void main() {
         kind: MomentKind.success,
         title: 'حجزك اتأكد',
         announce: true,
+        haptic: true,
       ),
     );
     await tester.pump();

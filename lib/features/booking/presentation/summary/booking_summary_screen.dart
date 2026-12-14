@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/features/booking/presentation/confirmed/just_confirmed.dart';
 import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -126,6 +127,10 @@ class _BookingSummaryScreenState extends ConsumerState<BookingSummaryScreen> {
         case Ok(:final value):
           // Stay busy: this screen is being left, and back from the next one
           // must not offer to create a second booking.
+          if (value.status != BookingStatus.pendingPayment) {
+            // A free booking is confirmed right now (decision H7).
+            JustConfirmed.mark(value.id);
+          }
           context.go(
             value.status == BookingStatus.pendingPayment
                 ? AppPaths.bookingCheckoutFor(widget.facilityId, value.id)

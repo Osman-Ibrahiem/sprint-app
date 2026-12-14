@@ -15,6 +15,7 @@ class FailedHeader extends StatelessWidget {
       title: l10n.checkoutFailedTitle,
       body: l10n.checkoutFailedBody,
       announce: true,
+      haptic: true,
     );
   }
 }

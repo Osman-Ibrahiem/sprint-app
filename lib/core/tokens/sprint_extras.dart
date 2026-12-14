@@ -245,4 +245,15 @@ abstract final class SprintExtras {
   /// The app-wide text scale clamp: 300%, the iOS Dynamic Type accessibility
   /// sizes (decision H2).
   static const double maxTextScale = 3;
+
+  /// SprintSheet (Figma Sheet 460:38190, decision X16): the grabber is 36 by 5
+  /// on iOS and 32 by 4 on Android; the sheet opens at the medium detent,
+  /// drags to the large one, and closes below the minimum.
+  static const double sheetGrabberAppleWidth = 36;
+  static const double sheetGrabberAppleHeight = 5;
+  static const double sheetGrabberAndroidWidth = 32;
+  static const double sheetGrabberAndroidHeight = 4;
+  static const double sheetMediumDetent = 0.5;
+  static const double sheetLargeDetent = 0.9;
+  static const double sheetMinDetent = 0.25;
 }
