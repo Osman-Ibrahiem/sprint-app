@@ -175,7 +175,8 @@ class _SidebarItem extends StatelessWidget {
               child: Text(
                 destination.label,
                 style: context.text.bodyStrong.copyWith(color: color),
-                maxLines: 1,
+                // A long label wraps at large text instead of an ellipsis (H2).
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

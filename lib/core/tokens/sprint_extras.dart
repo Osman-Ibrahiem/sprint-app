@@ -241,4 +241,8 @@ abstract final class SprintExtras {
 
   /// The pause between the two taps of the failure haptic (decision H7).
   static const Duration hapticFailureGap = Duration(milliseconds: 90);
+
+  /// The app-wide text scale clamp: 300%, the iOS Dynamic Type accessibility
+  /// sizes (decision H2).
+  static const double maxTextScale = 3;
 }

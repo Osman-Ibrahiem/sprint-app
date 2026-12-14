@@ -15,6 +15,17 @@ void main() {
     }
   });
 
+  testWidgets('the app clamps the text scale at 300% (decision H2)', (
+    tester,
+  ) async {
+    await pumpSprintApp(tester, size: const Size(400, 800), textScale: 5);
+    final scaler = MediaQuery.textScalerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
+    expect(scaler.scale(10), closeTo(30, 0.001));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('no rendered text is below size 12', (tester) async {
     await pumpSprintApp(tester, size: const Size(360, 700));
     for (final path in ['/home', '/facilities', '/bookings', '/profile']) {

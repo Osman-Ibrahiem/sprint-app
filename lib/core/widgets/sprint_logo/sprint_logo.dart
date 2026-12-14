@@ -119,12 +119,17 @@ class SprintLogo extends StatelessWidget {
               child: logo,
             ),
             const SizedBox(width: SprintSpacing.space3),
+            // The wordmark is a brand mark: its text scale stops at 1.3 like the
+            // navigation labels, so it never loses a letter (decision H2).
             Flexible(
-              child: Text(
-                l10n.logoLabel,
-                style: context.text.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: SprintExtras.navLabelMaxTextScale,
+                child: Text(
+                  l10n.logoLabel,
+                  style: context.text.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ],

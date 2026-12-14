@@ -7,6 +7,7 @@ import 'package:sprint/core/scroll/sprint_scroll_behavior.dart';
 import 'package:sprint/core/splash/sprint_splash.dart';
 import 'package:sprint/core/theme/bold_text.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/theme/theme_mode_notifier.dart';
 import 'package:sprint/features/booking/presentation/providers/checkout_providers.dart';
 import 'package:sprint/features/notifications/presentation/providers/reminder_providers.dart';
@@ -58,12 +59,17 @@ class SprintApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // A safety clamp at 300%, the largest iOS Dynamic Type size we design
+      // for, so nothing bigger can break a layout (decision H2).
       builder: (context, child) => SprintBoldText.scope(
         context,
-        SprintSplashGate(
-          enabled: showSplash,
-          ready: ready,
-          child: child ?? const SizedBox.shrink(),
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: SprintExtras.maxTextScale,
+          child: SprintSplashGate(
+            enabled: showSplash,
+            ready: ready,
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
       routerConfig: ref.watch(appRouterProvider),

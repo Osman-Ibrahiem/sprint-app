@@ -81,7 +81,7 @@ void main() {
 
   for (final width in widths) {
     for (final lang in ['ar', 'en']) {
-      for (final scale in truncationScales) {
+      for (final scale in [...truncationScales, 3.0]) {
         final name = '$width $lang x$scale';
 
         testWidgets('account screens: no text cut short at $name', (

@@ -280,9 +280,9 @@ class _SprintTextFieldState extends State<SprintTextField> {
             hintText: widget.placeholder,
             hintStyle: context.text.body.copyWith(color: colors.inkMuted),
           ).copyWith(
-            // A long placeholder takes a second line at large text instead
+            // A long placeholder takes up to three lines at large text instead
             // of an ellipsis (decision T1).
-            hintMaxLines: 2,
+            hintMaxLines: 3,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
