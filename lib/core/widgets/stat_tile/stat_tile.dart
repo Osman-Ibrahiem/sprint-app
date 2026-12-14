@@ -6,7 +6,6 @@ import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
-import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/stat_tile/stat_delta.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
@@ -30,8 +29,7 @@ class StatTile extends StatelessWidget {
     this.delta,
     this.onTap,
     super.key,
-  }) : state = StatTileState.value,
-       onRetry = null;
+  }) : state = StatTileState.value;
 
   const StatTile.loading({super.key})
     : label = '',
@@ -40,7 +38,6 @@ class StatTile extends StatelessWidget {
       unit = null,
       delta = null,
       onTap = null,
-      onRetry = null,
       state = StatTileState.loading;
 
   /// No data for this metric yet.
@@ -50,11 +47,10 @@ class StatTile extends StatelessWidget {
       unit = null,
       delta = null,
       onTap = null,
-      onRetry = null,
       state = StatTileState.empty;
 
-  /// The figure could not be loaded; [onRetry] shows a retry action.
-  const StatTile.error({required this.label, this.onRetry, super.key})
+  /// The figure could not be loaded (Figma draws no retry button).
+  const StatTile.error({required this.label, super.key})
     : period = null,
       value = '',
       unit = null,
@@ -63,7 +59,6 @@ class StatTile extends StatelessWidget {
       state = StatTileState.error;
 
   final StatTileState state;
-  final VoidCallback? onRetry;
   bool get isLoading => state == StatTileState.loading;
 
   final String label;
@@ -154,15 +149,6 @@ class StatTile extends StatelessWidget {
                           : colors.inkMuted,
                     ),
                   ),
-                  if (state == StatTileState.error && onRetry != null) ...[
-                    const SizedBox(height: SprintSpacing.space2),
-                    SprintButton(
-                      label: l10n.statRetry,
-                      variant: SprintButtonVariant.ghost,
-                      size: SprintButtonSize.sm,
-                      onPressed: onRetry,
-                    ),
-                  ],
                 ],
               ),
             ),

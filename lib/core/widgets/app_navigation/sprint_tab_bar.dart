@@ -11,6 +11,7 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
+import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
 
@@ -69,7 +70,9 @@ class SprintTabBar extends StatelessWidget {
       ),
     );
 
-    return Semantics(container: true, label: l10n.navMainLabel, child: bar);
+    return StickyBottomBar(
+      child: Semantics(container: true, label: l10n.navMainLabel, child: bar),
+    );
   }
 
   Future<void> _openMore(BuildContext context, AppLocalizations l10n) async {

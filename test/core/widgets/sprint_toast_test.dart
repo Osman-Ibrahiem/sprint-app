@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
-import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/widgets/toast/sprint_toast.dart';
+import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 import '../../helpers/pump_app.dart' show setWindow;
@@ -74,13 +74,42 @@ void main() {
     }
   });
 
-  testWidgets('on compact it sits above the tab bar height', (tester) async {
-    final ctx = await open(tester);
-    showSprintToast(ctx, message: 'تم');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    final rect = tester.getRect(find.byKey(SprintToast.toastKey));
-    expect(rect.bottom, lessThanOrEqualTo(800 - SprintSize.tabbarHeight));
-    await tester.pumpAndSettle(SprintExtras.toastDuration);
+  testWidgets('it sits above a sticky bottom bar of any height', (
+    tester,
+  ) async {
+    for (final barHeight in [64.0, 120.0]) {
+      setWindow(tester, size: const Size(400, 800), reduceMotion: true);
+      late BuildContext ctx;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: SprintTheme.light,
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: Column(
+              children: [
+                Expanded(
+                  child: Builder(
+                    builder: (c) {
+                      ctx = c;
+                      return const SizedBox();
+                    },
+                  ),
+                ),
+                StickyBottomBar(child: SizedBox(height: barHeight)),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      showSprintToast(ctx, message: 'تم');
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final rect = tester.getRect(find.byKey(SprintToast.toastKey));
+      expect(rect.bottom, lessThanOrEqualTo(800 - barHeight));
+      await tester.pumpAndSettle(SprintExtras.toastDuration);
+    }
   });
 
   testWidgets('a polite live region, RTL, and reduced motion still shows it', (

@@ -1179,14 +1179,8 @@ abstract class AppLocalizations {
   /// No description provided for @statError.
   ///
   /// In ar, this message translates to:
-  /// **'مقدرناش نجيب الرقم'**
+  /// **'الرقم مش متاح دلوقتي'**
   String get statError;
-
-  /// No description provided for @statRetry.
-  ///
-  /// In ar, this message translates to:
-  /// **'إعادة المحاولة'**
-  String get statRetry;
 
   /// No description provided for @logoLabel.
   ///

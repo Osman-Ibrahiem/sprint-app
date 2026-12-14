@@ -645,10 +645,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statEmpty => 'لسه مفيش بيانات';
 
   @override
-  String get statError => 'مقدرناش نجيب الرقم';
-
-  @override
-  String get statRetry => 'إعادة المحاولة';
+  String get statError => 'الرقم مش متاح دلوقتي';
 
   @override
   String get logoLabel => 'سبرنت';

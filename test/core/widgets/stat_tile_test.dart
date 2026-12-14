@@ -110,15 +110,14 @@ void main() {
   group('states (X7)', () {
     for (final locale in const [Locale('ar'), Locale('en')]) {
       for (final scale in [1.0, 2.0, 3.0]) {
-        testWidgets('empty says "no data yet", never 0%, error offers retry: '
+        testWidgets('empty says "no data yet", never 0%, error has no retry: '
             '${locale.languageCode} x$scale', (tester) async {
-          var retried = 0;
           await pumpWidgetUnderAndSettle(
             tester,
             Column(
               children: [
                 const StatTile.empty(label: 'نسبة الإشغال'),
-                StatTile.error(label: 'نسبة الإشغال', onRetry: () => retried++),
+                const StatTile.error(label: 'نسبة الإشغال'),
               ],
             ),
             locale: locale,
@@ -130,8 +129,6 @@ void main() {
           expect(find.text(l10n.statError), findsOneWidget);
           expect(find.textContaining('%'), findsNothing);
           expect(tester.takeException(), isNull);
-          await tester.tap(find.text(l10n.statRetry));
-          expect(retried, 1);
         });
       }
     }

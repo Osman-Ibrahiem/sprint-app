@@ -644,10 +644,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statEmpty => 'No data yet';
 
   @override
-  String get statError => 'Couldn\'t load this figure';
-
-  @override
-  String get statRetry => 'Try again';
+  String get statError => 'This figure isn\'t available right now';
 
   @override
   String get logoLabel => 'Sprint';

@@ -10,6 +10,7 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
+import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 
 /// The tones of a toast; each has its own icon next to the words (never
@@ -203,21 +204,21 @@ class _ToastHostState extends State<_ToastHost>
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final compact = media.size.width < SprintSize.bpMedium;
-    // Above the tab bar and the summary bar on compact, below the notch.
-    final bottom =
-        media.padding.bottom +
-        (compact ? SprintSize.tabbarHeight : SprintSpacing.space6) +
-        SprintSpacing.space4;
+    // Above the sticky bars showing now (tab bar, summary and selection
+    // bars) and above the home indicator.
     final curve = CurvedAnimation(
       parent: _c,
       curve: SprintMotion.easeEnter,
       reverseCurve: SprintMotion.easeExit,
     );
-    return Positioned(
-      left: SprintSpacing.space4,
-      right: SprintSpacing.space4,
-      bottom: bottom,
+    return ValueListenableBuilder<double>(
+      valueListenable: StickyBars.total,
+      builder: (context, bars, child) => Positioned(
+        left: SprintSpacing.space4,
+        right: SprintSpacing.space4,
+        bottom: (bars > 0 ? bars : media.padding.bottom) + SprintSpacing.space4,
+        child: child!,
+      ),
       child: SafeArea(
         top: false,
         bottom: false,

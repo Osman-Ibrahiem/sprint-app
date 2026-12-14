@@ -16,6 +16,7 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
+import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/booking_summary_view.dart';
 import 'package:sprint/features/booking/domain/schedule_notice.dart';
@@ -292,37 +293,39 @@ class _ActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(
-          top: BorderSide(color: colors.line, width: SprintStroke.hairline),
+    return StickyBottomBar(
+      child: Container(
+        decoration: BoxDecoration(
+          color: colors.surface,
+          border: Border(
+            top: BorderSide(color: colors.line, width: SprintStroke.hairline),
+          ),
         ),
-      ),
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (failedText != null) ...[
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  failedText!,
-                  style: context.text.body.copyWith(color: colors.danger),
+        padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (failedText != null) ...[
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    failedText!,
+                    style: context.text.body.copyWith(color: colors.danger),
+                  ),
                 ),
+                const SizedBox(height: SprintSpacing.space2),
+              ],
+              SprintButton(
+                key: BookingSummaryScreen.actionKey,
+                label: label,
+                loading: busy,
+                onPressed: busy ? null : onPressed,
               ),
-              const SizedBox(height: SprintSpacing.space2),
             ],
-            SprintButton(
-              key: BookingSummaryScreen.actionKey,
-              label: label,
-              loading: busy,
-              onPressed: busy ? null : onPressed,
-            ),
-          ],
+          ),
         ),
       ),
     );
