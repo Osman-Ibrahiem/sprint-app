@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
@@ -35,7 +36,7 @@ class MomentPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final success = kind == MomentKind.success;
-    return Column(
+    final column = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         ExcludeSemantics(
@@ -63,6 +64,8 @@ class MomentPlaceholder extends StatelessWidget {
         ],
       ],
     );
+    // A fresh success or failure plays its haptic once (decision H7).
+    return announce ? HapticOnce(success: success, child: column) : column;
   }
 }
 
