@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:sprint/core/storage/preferences_provider.dart';
+import 'package:sprint/core/splash/splash_policy.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sprint/core/providers/data_providers.dart';
@@ -123,6 +125,8 @@ class SessionNotifier extends _$SessionNotifier {
 
   Future<void> signOut() async {
     await ref.read(authRepositoryProvider).signOut();
+    // The splash comes back on the next launch (decision H3).
+    await SplashPolicy.clearSeen(ref.read(preferencesProvider));
     await _reload();
   }
 

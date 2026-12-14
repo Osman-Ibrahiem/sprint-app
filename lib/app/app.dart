@@ -13,10 +13,13 @@ import 'package:sprint/features/notifications/presentation/providers/reminder_pr
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 class SprintApp extends ConsumerWidget {
-  const SprintApp({this.showSplash = true, super.key});
+  const SprintApp({this.showSplash = true, this.ready, super.key});
 
   /// Tests turn the splash off; the app always shows it.
   final bool showSplash;
+
+  /// Completes when the first data is ready; the splash waits for it.
+  final Future<void>? ready;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,6 +62,7 @@ class SprintApp extends ConsumerWidget {
         context,
         SprintSplashGate(
           enabled: showSplash,
+          ready: ready,
           child: child ?? const SizedBox.shrink(),
         ),
       ),

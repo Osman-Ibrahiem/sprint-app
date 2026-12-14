@@ -984,6 +984,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get demoResetButton => 'إرجاع الداتا التجريبية';
 
   @override
+  String get demoAlwaysSplash => 'إظهار السبلاتش دائمًا';
+
+  @override
   String get demoResetTitle => 'إرجاع الداتا التجريبية؟';
 
   @override

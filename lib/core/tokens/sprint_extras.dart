@@ -235,4 +235,7 @@ abstract final class SprintExtras {
   /// The visible mark of a radio or checkbox (Figma, decision X16): 22 inside
   /// a 48 target.
   static const double choiceMarkSize = 22;
+
+  /// The longest the splash waits for the app's data (decision H3).
+  static const Duration splashMaxWait = Duration(seconds: 10);
 }

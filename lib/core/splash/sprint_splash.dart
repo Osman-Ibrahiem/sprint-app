@@ -7,6 +7,7 @@ import 'package:sprint/core/adaptive/is_web.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
@@ -19,6 +20,7 @@ class SprintSplashGate extends StatefulWidget {
     required this.child,
     this.enabled = true,
     this.hold,
+    this.ready,
     super.key,
   });
 
@@ -32,6 +34,13 @@ class SprintSplashGate extends StatefulWidget {
   /// How long the finished splash (step 3) stays before it leaves.
   final Duration? hold;
 
+  /// Completes when the app's first data is ready: the splash leaves when both
+  /// the sequence (its short minimum, so it does not flash) and this are done
+  /// (decision H3). Null means no wait. A failure or [maxWait] ends the wait.
+  final Future<void>? ready;
+
+  /// The longest the splash waits for [ready].
+  static const Duration maxWait = SprintExtras.splashMaxWait;
   @override
   State<SprintSplashGate> createState() => _SprintSplashGateState();
 }
@@ -39,15 +48,33 @@ class SprintSplashGate extends StatefulWidget {
 class _SprintSplashGateState extends State<SprintSplashGate> {
   bool _visible = true;
   bool _leaving = false;
+  bool _sequenceDone = false;
+  bool _dataReady = true;
 
   @override
   void initState() {
     super.initState();
     _visible = widget.enabled;
+    final ready = widget.ready;
+    if (_visible && ready != null) {
+      _dataReady = false;
+      ready
+          .timeout(SprintSplashGate.maxWait)
+          .catchError((Object _) {})
+          .whenComplete(() {
+            _dataReady = true;
+            _maybeLeave();
+          });
+    }
   }
 
   void _leave() {
-    if (!mounted || _leaving) return;
+    _sequenceDone = true;
+    _maybeLeave();
+  }
+
+  void _maybeLeave() {
+    if (!mounted || _leaving || !_sequenceDone || !_dataReady) return;
     setState(() => _leaving = true);
   }
 

@@ -9,6 +9,7 @@ import 'package:sprint/core/data/preferences_snapshot_store.dart';
 import 'package:sprint/core/providers/data_providers.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
+import 'package:sprint/core/splash/splash_policy.dart';
 import 'package:sprint/core/storage/preferences_provider.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 
@@ -59,7 +60,18 @@ Future<void> main() async {
     // The app starts as a guest; the session loads again on the next change.
   }
 
+  // The branded splash shows on the first launch and after sign-out only,
+  // unless the demo switch is on (decision H3).
+  final showSplash = SplashPolicy.shouldShow(prefs);
+  await SplashPolicy.markSeen(prefs);
+
   runApp(
-    UncontrolledProviderScope(container: container, child: const SprintApp()),
+    UncontrolledProviderScope(
+      container: container,
+      child: SprintApp(
+        showSplash: showSplash,
+        ready: container.read(sessionProvider.future).then((_) {}),
+      ),
+    ),
   );
 }

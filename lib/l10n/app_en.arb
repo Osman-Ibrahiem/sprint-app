@@ -530,6 +530,7 @@
   "demoNoticeDismiss": "Hide",
   "mailboxTitle": "Demo mailbox",
   "demoResetButton": "Reset demo data",
+  "demoAlwaysSplash": "Always show the splash",
   "demoResetTitle": "Reset the demo data?",
   "demoResetBody": "Every booking, account and request made so far is removed and the data goes back to how it started. Theme and language stay as they are.",
   "demoResetConfirm": "Reset data",

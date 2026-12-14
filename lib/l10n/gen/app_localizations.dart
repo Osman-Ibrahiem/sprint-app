@@ -1776,6 +1776,12 @@ abstract class AppLocalizations {
   /// **'إرجاع الداتا التجريبية'**
   String get demoResetButton;
 
+  /// No description provided for @demoAlwaysSplash.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار السبلاتش دائمًا'**
+  String get demoAlwaysSplash;
+
   /// No description provided for @demoResetTitle.
   ///
   /// In ar, this message translates to:

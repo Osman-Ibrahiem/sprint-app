@@ -992,6 +992,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoResetButton => 'Reset demo data';
 
   @override
+  String get demoAlwaysSplash => 'Always show the splash';
+
+  @override
   String get demoResetTitle => 'Reset the demo data?';
 
   @override
