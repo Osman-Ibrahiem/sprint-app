@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Sprint";
+"CFBundleName" = "Sprint";
+"NSCameraUsageDescription" = "Camera access to photograph your ID card for verification.";
+"NSPhotoLibraryUsageDescription" = "Photo library access to choose your ID card photo for verification.";

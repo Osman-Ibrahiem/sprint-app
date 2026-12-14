@@ -76,14 +76,14 @@ void main() {
       await pumpScreen(tester, size: const Size(700, 900));
       expect(find.byKey(FacilitiesScreen.listSlotKey), findsOneWidget);
       expect(find.byKey(FacilitiesScreen.detailsSlotKey), findsOneWidget);
-      expect(find.text('اختار منشأة تشوف تفاصيلها'), findsOneWidget);
+      expect(find.text('اختيار منشأة لعرض تفاصيلها'), findsOneWidget);
     });
 
     testWidgets('1000 shows list and the pane prompt', (tester) async {
       await pumpScreen(tester, size: const Size(1000, 900));
       expect(find.byKey(FacilitiesScreen.listSlotKey), findsOneWidget);
       expect(find.byKey(FacilitiesScreen.detailsSlotKey), findsOneWidget);
-      expect(find.text('اختار منشأة تشوف تفاصيلها'), findsOneWidget);
+      expect(find.text('اختيار منشأة لعرض تفاصيلها'), findsOneWidget);
     });
 
     testWidgets('the same id shows beside the list at 700 and 1000', (

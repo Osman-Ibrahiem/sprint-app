@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "سبرنت";
+"CFBundleName" = "سبرنت";
+"NSCameraUsageDescription" = "تصوير بطاقة الهوية لطلب التوثيق.";
+"NSPhotoLibraryUsageDescription" = "اختيار صورة بطاقة الهوية لطلب التوثيق.";
