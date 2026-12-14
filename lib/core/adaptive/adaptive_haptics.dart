@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 
 /// Haptics where the platform has them, and nothing elsewhere. Never throws
 /// when there is no haptic engine (contracts/adaptive-additions.md). The
@@ -43,7 +44,7 @@ abstract final class AdaptiveHaptics {
   }
 
   /// The pause between the two taps of [failure].
-  static const Duration failureGap = Duration(milliseconds: 90);
+  static const Duration failureGap = SprintExtras.hapticFailureGap;
 }
 
 /// Plays the success or failure haptic once, when it first appears: wrap the

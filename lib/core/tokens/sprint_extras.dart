@@ -238,4 +238,7 @@ abstract final class SprintExtras {
 
   /// The longest the splash waits for the app's data (decision H3).
   static const Duration splashMaxWait = Duration(seconds: 10);
+
+  /// The pause between the two taps of the failure haptic (decision H7).
+  static const Duration hapticFailureGap = Duration(milliseconds: 90);
 }
