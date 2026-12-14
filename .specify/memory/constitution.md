@@ -1,21 +1,18 @@
 <!--
 Sync Impact Report
-- Version change: 1.3.0 → 1.3.1 (PATCH: one exception spelled out in an existing rule)
-- Reason: refactor 000 decision T3 (Osman, 2026-11-24); amendment approved by Osman ("Yes, add 1.3.1")
+- Version change: 1.3.1 → 1.4.0 (MINOR: an accessibility requirement materially expanded)
+- Reason: refactor 000 decision H2 (Osman, 2026-11-29, "Test and fix to 300%")
 - Modified principles:
-  - V. Arabic First, Adaptive, Accessible: the no-truncation test now names its one exception,
-    app bar titles, which may end in "…" the platform's way when the page body shows the full
-    name and screen readers read it in full (decision T3)
+  - V. Arabic First, Adaptive, Accessible: text scales to 300% (about AX5 on iOS) with a global
+    safety clamp at 3.0, and the no-truncation test runs at 1.0, 1.5, 2.0 and 3.0 (T1 plus H2);
+    the app bar title exception (T3) and the intentional 1.3 caps on navigation labels and day
+    names are kept
 - Added sections: none
 - Removed sections: none
 - Templates and guidance:
-  - ✅ .specify/templates/plan-template.md, spec-template.md, tasks-template.md: no edit needed
-  - ✅ docs/decisions.md and docs/design-system/README.md § الخط, adaptive.md: T3 recorded in the
-    same pull request
-  - ✅ CLAUDE.md: § Design source lists the standing rules (Copy word for word, contrast and
-    truncation tests with the T3 exception, English screenshots in design QA)
-  - ✅ .claude/skills/design-check: its checklist lists the feature's Copy strings (decision 15)
-    and the English, contrast and truncation checks; the pack gets a `copy.md`
+  - ✅ .specify/templates/*: no edit needed
+  - ✅ docs/decisions.md and docs/design-system/README.md § الخط: H2 recorded in the same pull request
+  - ✅ CLAUDE.md: Fonts and Accessibility lines say 300%, the test scales include 3.0 (approved by Osman)
 - Deferred TODOs: none
 -->
 # Sprint (سبرنت) Constitution
@@ -63,11 +60,11 @@ loaders and scroll physics follow the platform; iOS MUST NOT look like Material.
 light Egyptian dialect with no imperative verbs, Western digits, 12-hour time, and
 "120 ج.م" / "EGP 120". Interactive targets are at least 48dp, except the native Apple navigation bar and its back
 button, which keep the platform's 44pt height (decisions.md, 2026-11-11); every state carries a word or an
-icon, never colour alone; text scales to 200% with a minimum size of 12; animation respects the
+icon, never colour alone; text scales to 300% (about AX5 on iOS) with a global safety clamp at 3.0 and a minimum size of 12; animation respects the
 reduce-motion setting. Two tests MUST pass in CI: a token contrast test over the colour pairs in
 `tokens.json` (text 4.5:1, controls and focus 3:1, in both themes), and a no-truncation text test
-that fails when any text is cut with an ellipsis at text scale 1.0, 1.5 and 2.0 (refactor 000,
-decisions C1 and T1). The one exception is an app bar title, which may end in "…" the platform's
+that fails when any text is cut with an ellipsis at text scale 1.0, 1.5, 2.0 and 3.0 (refactor 000,
+decisions C1, T1 and H2). The one exception is an app bar title, which may end in "…" the platform's
 way only when the full name shows in the page body and screen readers read it in full (decision T3).
 Rationale: the users are Egyptian university students on every kind of device.
 
@@ -133,4 +130,4 @@ same pull request. Versioning follows semantic rules: MAJOR for removing or rede
 principle, MINOR for adding a principle or materially expanding one, PATCH for wording fixes.
 `CLAUDE.md` is the runtime guidance for day-to-day work and is kept consistent with this file.
 
-**Version**: 1.3.1 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-11-25
+**Version**: 1.4.0 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-11-29

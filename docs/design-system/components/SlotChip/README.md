@@ -18,8 +18,25 @@
 | `selected` | `primary` ونص `on-primary` | "مختار" |
 | `fewLeft` | `volt` ونص `on-volt` | "فاضل 1" / "فاضل مكانين" |
 | `full` | `surface-sunken` ونص `ink-muted` | "مكتمل" |
-| `past` | شفاف وحد `line` ونص `ink-disabled` | "فات" |
+| `past` | شفاف وحد `line`، الوقت والكلمة `ink-muted` (مش `ink-disabled`، قرار X5) | "فات" |
 | `inRange` | `primary-soft` ونص `on-primary-soft` | "ضمن النطاق" |
+
+## الـ hover لكل حالة (قرار X3)
+
+كل حالة ليها hover خاص بيترسم من الـ chip نفسه، وعمره ما يشبه حالة تانية:
+
+| الحالة | الـ hover |
+| --- | --- |
+| `available` | `control-border` أغمق وتعبئة خفيفة |
+| `selected` | `primary-hover` |
+| `fewLeft` | `volt` أغمق شوية (والنص `on-volt`) |
+| `full` و `past` | مفيش (مش بيتضغطوا) |
+
+والـ pressed درجة أغمق من الـ hover (X1). اتأكد من الـ hover بإيدك على web حقيقي: أداة المتصفح ممكن ما تبعتش hover حقيقي.
+
+## الخط (قرار X10)
+
+الوقت 14 زي ما هو. عدد الأماكن ("5 أماكن"، "فاضل 1") بقى `caption` (13) بوزن 600 بدل `micro`، والـ chip فاضل ارتفاعه 56 وشبكته 3 أعمدة، متراجع على 200% و 300% للنص.
 
 ## قواعد
 

@@ -1,5 +1,7 @@
 # Copy review: Availability and Booking
 
+> **2026-11-29, refactor 000 decisions X2 and X15 (Osman):** Arabic strings that started with an imperative were replaced with verbal nouns or neutral phrases: `splashTagline` "حجز من غير زحمة"; `forgotIntro` "هنبعت كود على إيميل الحساب، بس محتاجين الإيميل أو رقم الموبايل المسجّل."; `cataloguePanePrompt` "اختيار منشأة لعرض تفاصيلها"; `verifErrUnitEmpty` "اختيار الكلية أو الإدارة مطلوب."; `catalogueShareText` "{name} على سبرنت". The empty-day message no longer names a colour: "مفيش مواعيد فاضية في اليوم ده. الأيام اللي عليها نقطة فيها أماكن" (en: "No free times on this day. Days with a dot have places"). The code session applies them and scans for more; this note records the new wording. See `docs/decisions.md` 2026-11-29.
+
 Every string this feature added, in Arabic and English, checked on 2026-11-17 against the project's
 copy rules (CLAUDE.md, constitution V, FR-039). All keys carry the `booking` prefix.
 

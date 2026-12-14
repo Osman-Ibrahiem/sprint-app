@@ -17,8 +17,8 @@
 | الفئة | الشكل | الحالة النشطة |
 | --- | --- | --- |
 | Compact | Tab bar تحت، ارتفاع `tabbar-height` + الـ safe area، أقصى 5 عناصر | أيقونة Fill ونص بلون `primary` |
-| Medium | Rail بعرض `rail-width` على جنب الـ start | pill `primary-soft` ورا الأيقونة، ونص `on-primary-soft` |
-| Expanded و Large | Sidebar بعرض `sidebar-width`، فيه اسم "سبرنت" فوق | صف `primary-soft` ونص `on-primary-soft` |
+| Medium | على Apple (iOS و iPadOS) نفس الـ tab bar بتاع Compact زي iPadOS، وفي الباقي (Android والفولد والويب والديسكتوب) Rail بعرض `rail-width` على جنب الـ start (قرار H5) | Tab bar: زي Compact. Rail: pill `primary-soft` ورا الأيقونة، ونص `on-primary-soft` |
+| Expanded و Large | Sidebar بعرض `sidebar-width`، فيه اسم "سبرنت" فوق، وزرار طي وفتح (قرار H5) | صف `primary-soft` ونص `on-primary-soft` |
 
 ## في Figma
 
@@ -41,4 +41,6 @@
 - الإدارة على compact أكتر من 5 عناصر: الخامس "المزيد" وبيفتح قايمة.
 - الشاشة اللي اتفتحت من تاب بتحافظ على مكانها لما المستخدم يرجع للتاب.
 - لا تخبي الـ tab bar وقت التمرير على compact.
+- **موضع بادج العدّاد (قرار H10):** على ركن الأيقونة العلوي من ناحية الـ end (الشمال في العربي) في الـ tab bar والـ rail والـ sidebar، مش في الصف جنب الأيقونة، عشان كل تبويب يفضل بنفس العرض والأيقونات على سطر واحد. نص البادج 12 وفيه رقم، مش لون بس.
+- **من غير "المزيد" للإدارة (feature 9، قرار H4):** تاب بار الإدارة يشيل أهم 5 وجهات من غير تاب "المزيد"، لأن Apple بتنصح ضد تابات الـ overflow. زرار الإلغاء في قايمة "المزيد" الحالية بيقول "إلغاء" (`commonCancel`).
 - التسميات ظاهرة في كل أحجام النص، وتكبيرها واقف عند `navLabelMaxTextScale` (1.3) والأيقونات مقاسها ثابت. مفيش وضع أيقونات من غير كلام (refactor 000، قرار T2).
