@@ -16,7 +16,7 @@ void main() {
   setUpAll(loadSprintFonts);
 
   for (final lang in ['ar', 'en']) {
-    for (final scale in truncationScales) {
+    for (final scale in componentScales) {
       testWidgets('gallery: no text cut short, $lang x$scale', (tester) async {
         setWindow(
           tester,

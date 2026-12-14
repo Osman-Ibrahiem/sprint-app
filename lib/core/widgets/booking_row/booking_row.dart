@@ -126,9 +126,14 @@ class BookingRow extends StatelessWidget {
       onTap: onTap,
       expand: true,
       borderRadius: SprintRadius.lgBorder,
-      builder: (context, _) => Container(
+      builder: (context, press) => Container(
         decoration: BoxDecoration(
-          color: colors.surface,
+          // The shared interaction rule (X1): the row paints its own fill.
+          color: switch (press) {
+            AdaptivePressState.hovered => colors.surfaceSunken,
+            AdaptivePressState.pressed => colors.primarySoft,
+            _ => colors.surface,
+          },
           borderRadius: SprintRadius.lgBorder,
           boxShadow: colors.shadowCard,
         ),

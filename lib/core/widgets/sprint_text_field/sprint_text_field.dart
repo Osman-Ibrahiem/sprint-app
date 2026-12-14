@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
@@ -229,7 +230,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       SprintTextFieldState.disabled => (
         colors.surfaceSunken,
         colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        SprintStroke.hairline,
       ),
       SprintTextFieldState.error => (
         colors.dangerSoft,
@@ -245,8 +246,8 @@ class _SprintTextFieldState extends State<SprintTextField> {
       // in `ink` (and the clear button on search).
       _ => (
         search ? colors.surfaceSunken : colors.surface,
-        search ? Colors.transparent : colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        colors.controlBorder,
+        SprintStroke.hairline,
       ),
     };
 
@@ -279,9 +280,9 @@ class _SprintTextFieldState extends State<SprintTextField> {
             hintText: widget.placeholder,
             hintStyle: context.text.body.copyWith(color: colors.inkMuted),
           ).copyWith(
-            // A long placeholder takes a second line at large text instead
+            // A long placeholder takes up to three lines at large text instead
             // of an ellipsis (decision T1).
-            hintMaxLines: 2,
+            hintMaxLines: 3,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
@@ -501,7 +502,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
                 borderRadius: SprintRadius.smBorder,
                 border: Border.all(
                   color: colors.line,
-                  width: SprintExtras.hairlineWidth,
+                  width: SprintStroke.hairline,
                 ),
               ),
               child: Row(

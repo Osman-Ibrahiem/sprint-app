@@ -5,17 +5,22 @@ import 'package:sprint/app/router/router_provider.dart';
 import 'package:sprint/core/l10n/locale_notifier.dart';
 import 'package:sprint/core/scroll/sprint_scroll_behavior.dart';
 import 'package:sprint/core/splash/sprint_splash.dart';
+import 'package:sprint/core/theme/bold_text.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/theme/theme_mode_notifier.dart';
 import 'package:sprint/features/booking/presentation/providers/checkout_providers.dart';
 import 'package:sprint/features/notifications/presentation/providers/reminder_providers.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 class SprintApp extends ConsumerWidget {
-  const SprintApp({this.showSplash = true, super.key});
+  const SprintApp({this.showSplash = true, this.ready, super.key});
 
   /// Tests turn the splash off; the app always shows it.
   final bool showSplash;
+
+  /// Completes when the first data is ready; the splash waits for it.
+  final Future<void>? ready;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,6 +45,9 @@ class SprintApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: SprintTheme.light,
       darkTheme: SprintTheme.dark,
+      // Increase Contrast picks the darker sets (decision H1).
+      highContrastTheme: SprintTheme.lightHighContrast,
+      highContrastDarkTheme: SprintTheme.darkHighContrast,
       themeMode: ref.watch(themeModeProvider),
       scrollBehavior: const SprintScrollBehavior(),
       // Arabic unless the user chose English; never the system language.
@@ -51,9 +59,18 @@ class SprintApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => SprintSplashGate(
-        enabled: showSplash,
-        child: child ?? const SizedBox.shrink(),
+      // A safety clamp at 300%, the largest iOS Dynamic Type size we design
+      // for, so nothing bigger can break a layout (decision H2).
+      builder: (context, child) => SprintBoldText.scope(
+        context,
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: SprintExtras.maxTextScale,
+          child: SprintSplashGate(
+            enabled: showSplash,
+            ready: ready,
+            child: child ?? const SizedBox.shrink(),
+          ),
+        ),
       ),
       routerConfig: ref.watch(appRouterProvider),
     );

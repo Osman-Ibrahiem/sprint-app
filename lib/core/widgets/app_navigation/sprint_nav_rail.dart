@@ -94,20 +94,14 @@ class _RailItem extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DirectionalIcon(
-                  selected ? destination.selectedIcon : destination.icon,
-                  mirror: destination.mirrorInRtl,
-                  size: SprintSize.iconLg,
-                  color: color,
-                ),
-                if (destination.hasBadge) ...[
-                  const SizedBox(width: SprintSpacing.space1),
-                  NavigationBadge(count: destination.badgeCount!),
-                ],
-              ],
+            NavIconWithBadge(
+              icon: DirectionalIcon(
+                selected ? destination.selectedIcon : destination.icon,
+                mirror: destination.mirrorInRtl,
+                size: SprintSize.iconLg,
+                color: color,
+              ),
+              count: destination.badgeCount,
             ),
             const SizedBox(height: SprintSpacing.space1),
             Text(

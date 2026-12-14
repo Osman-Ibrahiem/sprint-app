@@ -1,12 +1,13 @@
 import 'dart:ui' show PointerDeviceKind, Tristate;
 
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
+import 'package:sprint/core/tokens/sprint_opacity.g.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
 
 void main() {
@@ -42,8 +43,8 @@ void main() {
               hoverColor: colors.primaryHover,
               borderRadius: BorderRadius.zero,
               builder: (context, state) => const SizedBox(
-                width: SprintExtras.slotChipMinWidth,
-                height: SprintExtras.slotChipMinHeight,
+                width: SprintSize.slotChipMinWidth,
+                height: SprintSize.slotChipMinHeight,
                 child: Text('chip', textDirection: TextDirection.rtl),
               ),
             ),
@@ -54,8 +55,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Apple fades to applePressedOpacity with no ripple',
-      (tester) async {
+  testWidgets('Apple fades to applePressedOpacity with no ripple', (
+    tester,
+  ) async {
     await pump(tester, TargetPlatform.iOS);
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(AdaptivePressable)),
@@ -63,16 +65,14 @@ void main() {
     await tester.pumpAndSettle();
     final fade = find.byKey(AdaptivePressable.fadeKey);
     expect(fade, findsOneWidget);
-    expect(
-      tester.widget<Opacity>(fade).opacity,
-      SprintExtras.applePressedOpacity,
-    );
+    expect(tester.widget<Opacity>(fade).opacity, SprintOpacity.pressed);
     expect(find.byKey(AdaptivePressable.rippleKey), findsNothing);
     await gesture.up();
   });
 
-  testWidgets('Android shows an ink ripple in the pressed colour',
-      (tester) async {
+  testWidgets('Android shows an ink ripple in the pressed colour', (
+    tester,
+  ) async {
     await pump(tester, TargetPlatform.android);
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(AdaptivePressable)),
@@ -83,8 +83,27 @@ void main() {
     await gesture.up();
   });
 
-  testWidgets('Desktop changes colour on hover and uses the click cursor',
-      (tester) async {
+  testWidgets('the Android ripple starts at the touch point and stays inside '
+      'the element, clipped to its corners (X8)', (tester) async {
+    await pump(tester, TargetPlatform.android);
+    final rect = tester.getRect(find.byType(AdaptivePressable));
+    final touch = rect.topLeft + const Offset(8, 8);
+    final gesture = await tester.startGesture(touch);
+    await tester.pump(const Duration(milliseconds: 100));
+    final layer = tester.renderObject(find.byKey(AdaptivePressable.rippleKey));
+    // A clip to the corners, then a circle: the ink is not a fixed disc in
+    // the middle, and it stays inside the element.
+    expect(layer, paints..circle());
+    final inkRect = tester.getRect(find.byKey(AdaptivePressable.rippleKey));
+    expect(rect.contains(inkRect.center), isTrue);
+    expect(inkRect.size, rect.size);
+    await gesture.up();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Desktop changes colour on hover and uses the click cursor', (
+    tester,
+  ) async {
     await pump(tester, TargetPlatform.windows);
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer();
@@ -155,8 +174,8 @@ void main() {
               hoverColor: colors.primaryHover,
               borderRadius: BorderRadius.zero,
               builder: (context, state) => const SizedBox(
-                width: SprintExtras.slotChipMinWidth,
-                height: SprintExtras.slotChipMinHeight,
+                width: SprintSize.slotChipMinWidth,
+                height: SprintSize.slotChipMinHeight,
               ),
             ),
           ),
@@ -195,8 +214,8 @@ void main() {
               builder: (context, state) {
                 lastState = state;
                 return const SizedBox(
-                  width: SprintExtras.slotChipMinWidth,
-                  height: SprintExtras.slotChipMinHeight,
+                  width: SprintSize.slotChipMinWidth,
+                  height: SprintSize.slotChipMinHeight,
                 );
               },
             ),
@@ -231,8 +250,8 @@ void main() {
                 onTap: () {},
                 borderRadius: BorderRadius.zero,
                 builder: (context, state) => const SizedBox(
-                  width: SprintExtras.slotChipMinWidth,
-                  height: SprintExtras.slotChipMinHeight,
+                  width: SprintSize.slotChipMinWidth,
+                  height: SprintSize.slotChipMinHeight,
                 ),
               ),
             ),
@@ -244,8 +263,10 @@ void main() {
       tester.getCenter(find.byType(AdaptivePressable)),
     );
     await tester.pumpAndSettle();
-    expect(ReducedMotion.of(tester.element(find.byType(AdaptivePressable))),
-        isTrue);
+    expect(
+      ReducedMotion.of(tester.element(find.byType(AdaptivePressable))),
+      isTrue,
+    );
     await gesture.up();
   });
 }

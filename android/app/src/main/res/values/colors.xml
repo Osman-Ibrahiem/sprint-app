@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash colours, from docs/design-system/tokens.json: light = primary, bolt = volt. -->
+<!-- Colours, from docs/design-system/tokens.json. sprint_splash_bg and sprint_volt draw the launcher icon (primary, volt). sprint_launch_bg is the plain native launch screen: bg, light (decision H3). -->
 <resources>
     <color name="sprint_splash_bg">#2445E0</color>
     <color name="sprint_volt">#D4F536</color>
+    <color name="sprint_launch_bg">#F6F7FB</color>
 </resources>

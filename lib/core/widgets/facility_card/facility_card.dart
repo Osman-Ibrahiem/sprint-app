@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/motion/skeleton.dart';
@@ -33,24 +34,24 @@ class FacilityCard extends StatelessWidget {
     this.photo,
     this.heroTag,
     super.key,
-  })  : assert(tags.length <= 3, 'A facility card shows at most three tags'),
-        isLoading = false;
+  }) : assert(tags.length <= 3, 'A facility card shows at most three tags'),
+       isLoading = false;
 
   const FacilityCard.loading({
     this.layout = FacilityCardLayout.vertical,
     super.key,
-  })  : kind = FacilityKind.paid,
-        name = '',
-        owningUnit = '',
-        unitCount = 0,
-        tags = const [],
-        availability = AvailabilityLevel.none,
-        availableCount = null,
-        price = const FacilityPrice(),
-        photo = null,
-        heroTag = null,
-        onTap = null,
-        isLoading = true;
+  }) : kind = FacilityKind.paid,
+       name = '',
+       owningUnit = '',
+       unitCount = 0,
+       tags = const [],
+       availability = AvailabilityLevel.none,
+       availableCount = null,
+       price = const FacilityPrice(),
+       photo = null,
+       heroTag = null,
+       onTap = null,
+       isLoading = true;
 
   final FacilityKind kind;
   final FacilityCardLayout layout;
@@ -116,8 +117,8 @@ class FacilityCard extends StatelessWidget {
           _availabilityRow(context, availabilityWord),
           const SizedBox(height: SprintSpacing.space3),
           Divider(
-            height: SprintExtras.hairlineWidth,
-            thickness: SprintExtras.hairlineWidth,
+            height: SprintStroke.hairline,
+            thickness: SprintStroke.hairline,
             color: colors.line,
           ),
           const SizedBox(height: SprintSpacing.space3),
@@ -214,7 +215,10 @@ class FacilityCard extends StatelessWidget {
   Widget _availabilityRow(BuildContext context, String word) {
     final colors = context.colors;
     final (color, icon) = switch (availability) {
-      AvailabilityLevel.plenty => (colors.success, PhosphorIconsRegular.checkCircle),
+      AvailabilityLevel.plenty => (
+        colors.success,
+        PhosphorIconsRegular.checkCircle,
+      ),
       AvailabilityLevel.few => (colors.warning, PhosphorIconsRegular.clock),
       AvailabilityLevel.none => (colors.inkMuted, PhosphorIconsRegular.xCircle),
     };
@@ -353,10 +357,8 @@ class _TagPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final (fg, bg) = switch (tag.kind) {
-      FacilityTagKind.trainer || FacilityTagKind.free => (
-          colors.onPrimarySoft,
-          colors.primarySoft,
-        ),
+      FacilityTagKind.trainer ||
+      FacilityTagKind.free => (colors.onPrimarySoft, colors.primarySoft),
       FacilityTagKind.offer => (colors.onVolt, colors.volt),
       FacilityTagKind.sport => (colors.inkMuted, colors.surfaceSunken),
     };

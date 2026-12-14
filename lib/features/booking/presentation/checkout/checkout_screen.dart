@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/features/booking/presentation/confirmed/just_confirmed.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
@@ -142,7 +143,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     if (_wentToTicket) return;
     _wentToTicket = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.go(AppPaths.bookingConfirmed(_id));
+      if (!mounted) return;
+      JustConfirmed.mark(_id);
+      context.go(AppPaths.bookingConfirmed(_id));
     });
   }
 

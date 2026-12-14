@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -72,7 +72,7 @@ class SprintFilterChip extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(
             color: selected ? colors.primary : colors.controlBorder,
-            width: SprintExtras.hairlineWidth,
+            width: SprintStroke.hairline,
           ),
           borderRadius: SprintRadius.fullBorder,
         ),
@@ -91,7 +91,10 @@ class SprintFilterChip extends StatelessWidget {
               const SizedBox(width: SprintSpacing.space1),
             ],
             Flexible(
-              child: Text(label, style: context.text.label.copyWith(color: ink)),
+              child: Text(
+                label,
+                style: context.text.label.copyWith(color: ink),
+              ),
             ),
             if (icon != null && showCheck) ...[
               const SizedBox(width: SprintSpacing.space1),

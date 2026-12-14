@@ -54,6 +54,10 @@ class SettingsRow extends StatelessWidget {
       label: value == null ? label : '$label، $value',
       onTap: onTap,
       expand: true,
+      // The shared interaction rule (X1): surface-sunken on hover, a tinted
+      // step when pressed.
+      hoverColor: colors.surfaceSunken,
+      pressedColor: colors.primarySoft,
       borderRadius: SprintRadius.mdBorder,
       builder: (context, _) => ConstrainedBox(
         constraints: const BoxConstraints(

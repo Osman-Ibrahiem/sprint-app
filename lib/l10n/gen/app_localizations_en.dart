@@ -373,7 +373,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonDisabledSuffix => ', unavailable';
 
   @override
-  String get buttonBusy => 'Working…';
+  String get buttonBusy => 'Loading';
 
   @override
   String get fieldShowPassword => 'Show';
@@ -608,6 +608,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
+  String get navSidebarCollapse => 'Collapse sidebar';
+
+  @override
+  String get navSidebarExpand => 'Expand sidebar';
+
+  @override
   String navBadgeSpoken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -633,6 +639,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statNoComparison => 'No comparison';
+
+  @override
+  String get statEmpty => 'No data yet';
+
+  @override
+  String get statError => 'This figure isn\'t available right now';
 
   @override
   String get logoLabel => 'Sprint';
@@ -978,6 +990,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoResetButton => 'Reset demo data';
+
+  @override
+  String get demoAlwaysSplash => 'Always show the splash';
 
   @override
   String get demoResetTitle => 'Reset the demo data?';

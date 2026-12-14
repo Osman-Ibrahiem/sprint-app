@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
@@ -63,7 +64,7 @@ class CheckoutSummaryCard extends StatelessWidget {
           _Line(label: l10n.bookingRowTier, value: tier),
           Divider(
             height: SprintSpacing.space4,
-            thickness: SprintExtras.hairlineWidth,
+            thickness: SprintStroke.hairline,
             color: colors.line,
           ),
           _Line(

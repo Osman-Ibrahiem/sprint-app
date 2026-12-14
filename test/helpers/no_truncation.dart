@@ -23,6 +23,10 @@ Future<void> loadSprintFonts() async {
 /// refactor 000): normal, 150% and the 200% the app promises.
 const truncationScales = [1.0, 1.5, 2.0];
 
+/// The component scales add 3.0, the iOS Dynamic Type accessibility sizes
+/// (decision H2 of refactor 000). Screens add it in their own refactors.
+const componentScales = [1.0, 1.5, 2.0, 3.0];
+
 /// The one allowed exception (decision T3 of refactor 000, 2026-11-24): an
 /// app bar title may end with "…" as iOS and Android do natively, as long as
 /// the full title shows in the page body ([cutTitlesMissingFromBody]) and is

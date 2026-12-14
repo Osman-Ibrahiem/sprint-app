@@ -9,9 +9,6 @@ abstract final class SprintExtras {
   static const double focusRingWidth = 2;
   static const double focusRingOffset = 2;
 
-  /// iOS press feedback: the fill fades to 70% (adaptive.md).
-  static const double applePressedOpacity = 0.7;
-
   /// Apple tab bar: translucent over the content (adaptive.md). The blur
   /// strength is the `blur-bar` token (`SprintBlur.barSigma`).
   static const double tabBarTranslucentAlpha = 0.85;
@@ -28,10 +25,6 @@ abstract final class SprintExtras {
   /// Under reduced motion the loader stops spinning and shows a fixed
   /// three-quarter ring, so the busy state stays visible without motion.
   static const double reducedMotionLoaderProgress = 0.75;
-
-  /// SlotChip README § القواعد: at least 56 high and 100 wide.
-  static const double slotChipMinHeight = 56;
-  static const double slotChipMinWidth = 100;
 
   /// The old day pill height (64), still the unit of a few skeletons.
   static const double dayPillHeight = 64;
@@ -56,10 +49,6 @@ abstract final class SprintExtras {
 
   /// StatusBadge README § الشكل: pill height 28.
   static const double statusBadgeHeight = 28;
-
-  /// Component READMEs: the resting 1 px border (secondary button, chips,
-  /// text fields).
-  static const double hairlineWidth = 1;
 
   /// BookingTicket README § الشكل: 340 wide on compact.
   static const double ticketWidth = 340;
@@ -186,7 +175,7 @@ abstract final class SprintExtras {
   /// The popover row's radio (Figma `Popover` 278:35507, decision K2): a 22
   /// circle; selected is a `primary` ring 6 wide (its 10 centre shows the
   /// panel through), unselected a `control-border` ring 2 wide.
-  static const double popoverRadioSize = 22;
+  static const double popoverRadioSize = choiceMarkSize;
   static const double popoverRadioSelectedRing = 6;
   static const double popoverRadioRing = 2;
 
@@ -237,4 +226,34 @@ abstract final class SprintExtras {
   static const double notificationsColumnMax = 800;
   static const double accountColumnMax = 560;
   static const double editProfileColumnMax = 440;
+
+  /// SprintToast (decision X4): it stays 4 seconds and is never wider than
+  /// 480 (the form column).
+  static const Duration toastDuration = Duration(seconds: 4);
+  static const double toastMaxWidth = 480;
+
+  /// The visible mark of a radio or checkbox (Figma, decision X16): 22 inside
+  /// a 48 target.
+  static const double choiceMarkSize = 22;
+
+  /// The longest the splash waits for the app's data (decision H3).
+  static const Duration splashMaxWait = Duration(seconds: 10);
+
+  /// The pause between the two taps of the failure haptic (decision H7).
+  static const Duration hapticFailureGap = Duration(milliseconds: 90);
+
+  /// The app-wide text scale clamp: 300%, the iOS Dynamic Type accessibility
+  /// sizes (decision H2).
+  static const double maxTextScale = 3;
+
+  /// SprintSheet (Figma Sheet 460:38190, decision X16): the grabber is 36 by 5
+  /// on iOS and 32 by 4 on Android; the sheet opens at the medium detent,
+  /// drags to the large one, and closes below the minimum.
+  static const double sheetGrabberAppleWidth = 36;
+  static const double sheetGrabberAppleHeight = 5;
+  static const double sheetGrabberAndroidWidth = 32;
+  static const double sheetGrabberAndroidHeight = 4;
+  static const double sheetMediumDetent = 0.5;
+  static const double sheetLargeDetent = 0.9;
+  static const double sheetMinDetent = 0.25;
 }

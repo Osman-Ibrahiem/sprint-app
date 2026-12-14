@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sprint/core/adaptive/adaptive_sheet.dart';
+import 'package:sprint/core/adaptive/adaptive_pressable.dart';
+import 'package:sprint/core/tokens/context_extensions.dart';
+import 'package:sprint/core/tokens/sprint_radius.g.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
+import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/choice/sprint_choice.dart';
+import 'package:sprint/core/widgets/sheet/sprint_sheet.dart';
 import 'package:sprint/core/l10n/locale_notifier.dart';
 import 'package:sprint/core/theme/theme_mode_notifier.dart';
 import 'package:sprint/core/widgets/popover/popover.dart';
@@ -48,13 +54,40 @@ Future<T?> _choose<T>(
   required List<(T, String, bool)> options,
 }) {
   if (WindowSize.of(anchor).isCompact) {
-    return showSprintSheet<T>(
+    // A content sheet with a radio per option, like the popover (X16).
+    return showSprintPanel<T>(
       context: anchor,
       title: title,
-      cancelLabel: AppLocalizations.of(anchor).commonCancel,
-      actions: [
-        for (final o in options) SprintSheetAction<T>(label: o.$2, value: o.$1),
-      ],
+      builder: (context, controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: SprintSpacing.space4,
+        ),
+        children: [
+          for (final o in options)
+            AdaptivePressable(
+              label: o.$2,
+              selected: o.$3,
+              expand: true,
+              borderRadius: SprintRadius.smBorder,
+              hoverColor: context.colors.surfaceSunken,
+              pressedColor: context.colors.surfaceSunken,
+              onTap: () => Navigator.of(context).pop(o.$1),
+              builder: (context, _) => ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: SprintSize.controlHeight,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(o.$2, style: context.text.body)),
+                    const SizedBox(width: SprintSpacing.space3),
+                    SprintRadioMark(selected: o.$3),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
   return showSprintPopover<T>(

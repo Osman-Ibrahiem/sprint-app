@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
@@ -191,7 +192,7 @@ class _CodeBox extends StatelessWidget {
       PinItemStateType.disabled => (
         colors.surfaceSunken,
         colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        SprintStroke.hairline,
         colors.inkDisabled,
       ),
       PinItemStateType.error => (
@@ -211,7 +212,7 @@ class _CodeBox extends StatelessWidget {
       PinItemStateType.initial => (
         colors.surface,
         colors.controlBorder,
-        SprintExtras.hairlineWidth,
+        SprintStroke.hairline,
         colors.ink,
       ),
     };

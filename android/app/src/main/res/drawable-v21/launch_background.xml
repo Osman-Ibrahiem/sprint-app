@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Step 1 of the splash sequence: the bare volt bolt, centred, on the brand background. -->
+<!-- The native launch screen is the plain bg colour, light and dark, with no logo,
+     so it looks like the first screen (decision H3). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/sprint_splash_bg" />
-    <item
-        android:drawable="@drawable/sprint_bolt"
-        android:gravity="center" />
+    <item android:drawable="@color/sprint_launch_bg" />
 </layer-list>

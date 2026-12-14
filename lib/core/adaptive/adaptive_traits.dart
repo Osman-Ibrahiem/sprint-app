@@ -22,6 +22,8 @@ class AdaptiveTraits {
     required this.tabBarPill,
     required this.numberShortcuts,
     required this.keyboardFocusRing,
+    this.mediumTabBar = false,
+    this.appleGrabber = false,
   });
 
   final PressFeedback pressFeedback;
@@ -29,6 +31,13 @@ class AdaptiveTraits {
   final bool tabBarPill;
   final bool numberShortcuts;
   final bool keyboardFocusRing;
+
+  /// The medium window class keeps the bottom tab bar, like iPadOS (decision
+  /// H5); the others use the rail there.
+  final bool mediumTabBar;
+
+  /// The sheet's grabber is the iOS size, 36 by 5 (Android: 32 by 4).
+  final bool appleGrabber;
 
   /// The trait table of the contract, bound to `adaptiveStyleOf` so widgets
   /// never name a platform (research R2).
@@ -40,6 +49,8 @@ class AdaptiveTraits {
             tabBarPill: false,
             numberShortcuts: false,
             keyboardFocusRing: true,
+            mediumTabBar: true,
+            appleGrabber: true,
           ),
         AdaptiveStyle.android => const AdaptiveTraits(
             pressFeedback: PressFeedback.ripple,

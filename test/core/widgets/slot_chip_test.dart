@@ -1,9 +1,10 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_chip.dart';
@@ -26,20 +27,19 @@ void main() {
     num? price,
     double textScale = 1,
     bool reduceMotion = true,
-  }) =>
-      pumpWidgetUnderAndSettle(
-        tester,
-        SlotChip(
-          start: start,
-          state: state,
-          remaining: remaining,
-          fewLeftThreshold: 2,
-          price: price,
-          onSelected: () => selected++,
-        ),
-        textScale: textScale,
-        reduceMotion: reduceMotion,
-      );
+  }) => pumpWidgetUnderAndSettle(
+    tester,
+    SlotChip(
+      start: start,
+      state: state,
+      remaining: remaining,
+      fewLeftThreshold: 2,
+      price: price,
+      onSelected: () => selected++,
+    ),
+    textScale: textScale,
+    reduceMotion: reduceMotion,
+  );
 
   Color? background(WidgetTester tester) {
     final box = tester.widget<AnimatedContainer>(
@@ -48,8 +48,9 @@ void main() {
     return (box.decoration! as BoxDecoration).color;
   }
 
-  testWidgets('the five states use the README colours and words',
-      (tester) async {
+  testWidgets('the five states use the README colours and words', (
+    tester,
+  ) async {
     await pump(tester);
     expect(background(tester), colors.surface);
     expect(find.text('5 أماكن'), findsOneWidget);
@@ -94,8 +95,8 @@ void main() {
   testWidgets('at least 56 x 100', (tester) async {
     await pump(tester);
     final size = tester.getSize(find.byKey(SlotChip.visualKey));
-    expect(size.height, greaterThanOrEqualTo(SprintExtras.slotChipMinHeight));
-    expect(size.width, greaterThanOrEqualTo(SprintExtras.slotChipMinWidth));
+    expect(size.height, greaterThanOrEqualTo(SprintSize.slotChipMinHeight));
+    expect(size.width, greaterThanOrEqualTo(SprintSize.slotChipMinWidth));
   });
 
   testWidgets('full and past ignore presses', (tester) async {
@@ -115,8 +116,9 @@ void main() {
     expect(semantics.label, contains('120 ج.م'));
   });
 
-  testWidgets('in-range is tinted primary-soft and carries its word',
-      (tester) async {
+  testWidgets('in-range is tinted primary-soft and carries its word', (
+    tester,
+  ) async {
     await pumpWidgetUnderAndSettle(
       tester,
       SlotChip(
@@ -178,12 +180,19 @@ void main() {
       );
       await tester.tap(find.byType(SlotChip));
       await tester.pumpAndSettle();
-      final haptics =
-          calls.where((c) => c.method == 'HapticFeedback.vibrate').length;
-      expect(haptics, style == AdaptiveStyle.desktop ? 0 : 1, reason: style.name);
+      final haptics = calls
+          .where((c) => c.method == 'HapticFeedback.vibrate')
+          .length;
+      expect(
+        haptics,
+        style == AdaptiveStyle.desktop ? 0 : 1,
+        reason: style.name,
+      );
     }
-    tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, null);
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      null,
+    );
   });
 
   testWidgets('a state change animates colour and word together within '
@@ -193,7 +202,9 @@ void main() {
       find.byType(AnimatedSwitcher),
     );
     expect(switcher.duration, SprintMotion.durationBase);
-    final box = tester.widget<AnimatedContainer>(find.byKey(SlotChip.visualKey));
+    final box = tester.widget<AnimatedContainer>(
+      find.byKey(SlotChip.visualKey),
+    );
     expect(box.duration, SprintMotion.durationBase);
     expect(
       tester.getSemantics(find.byType(SlotChip)).flagsCollection.isLiveRegion,
@@ -207,12 +218,15 @@ void main() {
 
   testWidgets('reduced motion keeps the fade at duration-fast', (tester) async {
     await pump(tester);
-    final box = tester.widget<AnimatedContainer>(find.byKey(SlotChip.visualKey));
+    final box = tester.widget<AnimatedContainer>(
+      find.byKey(SlotChip.visualKey),
+    );
     expect(box.duration, SprintMotion.durationFast);
   });
 
-  testWidgets('the word is always present, so volt is never the only signal',
-      (tester) async {
+  testWidgets('the word is always present, so volt is never the only signal', (
+    tester,
+  ) async {
     await pump(tester, state: SlotState.fewLeft, remaining: 2);
     expect(find.byKey(SlotChip.visualKey), findsOneWidget);
     expect(find.text('فاضل مكانين'), findsOneWidget);
@@ -223,7 +237,81 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       tester.getSize(find.byKey(SlotChip.visualKey)).height,
-      greaterThanOrEqualTo(SprintExtras.slotChipMinHeight),
+      greaterThanOrEqualTo(SprintSize.slotChipMinHeight),
     );
+  });
+
+  testWidgets('each pressable state paints its own hover and pressed fill, '
+      'never another state\'s look (X3)', (tester) async {
+    FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.alwaysTraditional;
+    addTearDown(
+      () => FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.automatic,
+    );
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    BoxDecoration deco() =>
+        tester
+                .widget<AnimatedContainer>(find.byKey(SlotChip.visualKey))
+                .decoration!
+            as BoxDecoration;
+    final expected = {
+      SlotState.available: (colors.surfaceSunken, colors.primarySoftHover),
+      SlotState.selected: (colors.primaryHover, colors.primaryPressed),
+      SlotState.fewLeft: (colors.voltHover, colors.voltPressed),
+      SlotState.inRange: (colors.primarySoftHover, colors.primarySoftPressed),
+    };
+    for (final MapEntry(key: st, value: (hover, pressed)) in expected.entries) {
+      await pumpWidgetUnderAndSettle(
+        tester,
+        SlotChip(
+          start: start,
+          state: st,
+          remaining: 5,
+          fewLeftThreshold: 2,
+          onSelected: () {},
+        ),
+        style: AdaptiveStyle.desktop,
+      );
+      final resting = deco().color;
+      await mouse.moveTo(tester.getCenter(find.byType(SlotChip)));
+      await tester.pumpAndSettle();
+      expect(deco().color, hover, reason: '$st hover');
+      expect(deco().color, isNot(resting), reason: '$st hover differs');
+      expect(deco().color, isNot(colors.surfaceSunken.withValues(alpha: 0.5)));
+      await mouse.down(tester.getCenter(find.byType(SlotChip)));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(deco().color, pressed, reason: '$st pressed');
+      await mouse.up();
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+    }
+    // A hovered available chip has a darker edge, so it is not the full look.
+    await pumpWidgetUnderAndSettle(
+      tester,
+      SlotChip(
+        start: start,
+        state: SlotState.available,
+        remaining: 5,
+        fewLeftThreshold: 2,
+        onSelected: () {},
+      ),
+      style: AdaptiveStyle.desktop,
+    );
+    await mouse.moveTo(tester.getCenter(find.byType(SlotChip)));
+    await tester.pumpAndSettle();
+    expect((deco().border! as Border).top.color, colors.inkMuted);
+  });
+
+  testWidgets('full and past have no hover and past text is ink-muted (X5)', (
+    tester,
+  ) async {
+    for (final st in [SlotState.full, SlotState.past]) {
+      await pump(tester, state: st, remaining: 0);
+      final time = tester.widget<Text>(find.text('6:00\u00A0م'));
+      expect(time.style!.color, colors.inkMuted);
+    }
   });
 }

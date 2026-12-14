@@ -39,6 +39,8 @@ Map<String, String> generateTokens(Map<String, dynamic> json) {
     'sprint_motion.g.dart': _motion(json),
     'sprint_text.g.dart': _text(json),
     'sprint_blur.g.dart': _blur(json),
+    'sprint_opacity.g.dart': _opacity(json),
+    'sprint_stroke.g.dart': _stroke(json),
   };
 }
 
@@ -85,16 +87,27 @@ String _colors(Map<String, dynamic> json) {
   final tokens = _tokens(json, 'color');
   final names = tokens.map((t) => t['name'] as String).toList();
 
-  String resolve(Map<String, dynamic> t, String theme) {
-    final raw = t['value'];
-    var v = raw is Map ? raw[theme] as String : raw as String;
-    if (v.startsWith('{') && v.endsWith('}')) {
-      final ref = v.substring(1, v.length - 1);
-      final target = tokens.firstWhere((x) => x['name'] == ref);
-      final tv = target['value'];
-      v = tv is Map ? tv[theme] as String : tv as String;
+  final hcAll =
+      (json['highContrast'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+
+  // [hc] true applies the Increase Contrast overrides of that theme.
+  String resolve(Map<String, dynamic> t, String theme, {bool hc = false}) {
+    final over = hc
+        ? (hcAll[theme] as Map<String, dynamic>? ?? <String, dynamic>{})
+        : <String, dynamic>{};
+    String value(Map<String, dynamic> x) {
+      final name = x['name'] as String;
+      if (over.containsKey(name)) return over[name] as String;
+      final raw = x['value'];
+      var v = raw is Map ? raw[theme] as String : raw as String;
+      if (v.startsWith('{') && v.endsWith('}')) {
+        final ref = v.substring(1, v.length - 1);
+        v = value(tokens.firstWhere((y) => y['name'] == ref));
+      }
+      return v;
     }
-    return _color(v);
+
+    return _color(value(t));
   }
 
   final shadows = _tokens(json, 'shadow');
@@ -132,13 +145,18 @@ String _colors(Map<String, dynamic> json) {
     b.writeln('  final List<BoxShadow> ${camel(s['name'] as String)};');
   }
 
-  for (final theme in ['light', 'dark']) {
+  for (final (theme, base, hc) in [
+    ('light', 'light', false),
+    ('dark', 'dark', false),
+    ('lightHighContrast', 'light', true),
+    ('darkHighContrast', 'dark', true),
+  ]) {
     b.writeln('\n  static const SprintColors $theme = SprintColors(');
     for (final t in tokens) {
-      b.writeln('    ${camel(t['name'] as String)}: ${resolve(t, theme)},');
+      b.writeln('    ${camel(t['name'] as String)}: ${resolve(t, base, hc: hc)},');
     }
     for (final s in shadows) {
-      final v = (s['value'] as Map)[theme] as String;
+      final v = (s['value'] as Map)[base] as String;
       b.writeln('    ${camel(s['name'] as String)}: ${boxShadows(v)},');
     }
     b.writeln('  );');
@@ -379,7 +397,15 @@ String generateCss(Map<String, dynamic> json) {
   b
     ..writeln('} }')
     ..writeln(':root {');
-  for (final group in ['spacing', 'radius', 'size', 'breakpoint', 'blur']) {
+  for (final group in [
+    'spacing',
+    'radius',
+    'size',
+    'breakpoint',
+    'blur',
+    'opacity',
+    'stroke',
+  ]) {
     for (final t in _tokens(json, group)) {
       b.writeln('  --${t['name']}: ${t['value']};');
     }
@@ -389,6 +415,28 @@ String generateCss(Map<String, dynamic> json) {
   families.forEach((k, v) => b.writeln('  --font-$k: $v;'));
   for (final t in _tokens(json, 'motion')) {
     b.writeln('  --${t['name']}: ${t['value']};');
+  }
+  b.writeln('}');
+  return b.toString();
+}
+
+// ----------------------------------------------------- opacity and stroke
+
+String _opacity(Map<String, dynamic> json) {
+  final b = StringBuffer(_header)..writeln('abstract final class SprintOpacity {');
+  for (final t in _tokens(json, 'opacity')) {
+    final n = camel((t['name'] as String).replaceFirst('opacity-', ''));
+    b.writeln('  static const double $n = ${t['value']};');
+  }
+  b.writeln('}');
+  return b.toString();
+}
+
+String _stroke(Map<String, dynamic> json) {
+  final b = StringBuffer(_header)..writeln('abstract final class SprintStroke {');
+  for (final t in _tokens(json, 'stroke')) {
+    final n = camel((t['name'] as String).replaceFirst('stroke-', ''));
+    b.writeln('  static const double $n = ${_num(_px(t['value'] as String))};');
   }
   b.writeln('}');
   return b.toString();

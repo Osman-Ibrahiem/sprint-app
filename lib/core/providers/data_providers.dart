@@ -1,4 +1,6 @@
 import 'dart:typed_data';
+import 'package:sprint/core/storage/preferences_provider.dart';
+import 'package:sprint/core/splash/splash_policy.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sprint/core/data/demo_snapshot_store.dart';
@@ -89,6 +91,7 @@ Future<void> Function() resetDemoData(Ref ref) => () async {
   await Future.wait([
     ref.read(recentSearchesStoreProvider).clear(),
     ref.read(notificationPermissionStoreProvider).clear(),
+    SplashPolicy.clearSeen(ref.read(preferencesProvider)),
   ]);
   await ref.read(dataLayerProvider).reset();
   ref.read(initialSnapshotProvider.notifier).clear();

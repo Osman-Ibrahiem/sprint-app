@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/widgets/toast/sprint_toast.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
@@ -128,8 +129,10 @@ class _DetailsSlot extends ConsumerWidget {
                 onPressed: () async {
                   await ref.read(shareActionProvider).copy(shareUrlFor(id));
                   if (!context.mounted) return;
-                  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                    SnackBar(content: Text(l10n.catalogueShareCopied)),
+                  showSprintToast(
+                    context,
+                    message: l10n.catalogueShareCopied,
+                    tone: SprintToastTone.success,
                   );
                 },
               ),

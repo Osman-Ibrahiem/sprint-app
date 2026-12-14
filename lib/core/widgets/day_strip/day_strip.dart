@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
 import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
@@ -382,7 +383,7 @@ class _DayItem extends StatelessWidget {
         : colors.controlBorder;
     final ringWidth = isToday && !closed
         ? SprintExtras.selectedBorderWidth
-        : SprintExtras.hairlineWidth;
+        : SprintStroke.hairline;
 
     final Widget circle = SizedBox.square(
       key: DayStrip.circleKey(day.date),
@@ -392,7 +393,7 @@ class _DayItem extends StatelessWidget {
         foregroundPainter: closed
             ? _DashedCirclePainter(
                 color: colors.controlBorder,
-                width: SprintExtras.hairlineWidth,
+                width: SprintStroke.hairline,
               )
             : null,
         child: DecoratedBox(

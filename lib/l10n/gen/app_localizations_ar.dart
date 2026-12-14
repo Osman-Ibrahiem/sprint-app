@@ -371,7 +371,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get buttonDisabledSuffix => '، غير متاح';
 
   @override
-  String get buttonBusy => 'جاري التنفيذ…';
+  String get buttonBusy => 'جاري التحميل';
 
   @override
   String get fieldShowPassword => 'إظهار';
@@ -609,6 +609,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navMore => 'المزيد';
 
   @override
+  String get navSidebarCollapse => 'طي الشريط الجانبي';
+
+  @override
+  String get navSidebarExpand => 'توسيع الشريط الجانبي';
+
+  @override
   String navBadgeSpoken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -634,6 +640,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statNoComparison => 'مفيش مقارنة';
+
+  @override
+  String get statEmpty => 'لسه مفيش بيانات';
+
+  @override
+  String get statError => 'الرقم مش متاح دلوقتي';
 
   @override
   String get logoLabel => 'سبرنت';
@@ -970,6 +982,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoResetButton => 'إرجاع الداتا التجريبية';
+
+  @override
+  String get demoAlwaysSplash => 'إظهار السبلاتش دائمًا';
 
   @override
   String get demoResetTitle => 'إرجاع الداتا التجريبية؟';

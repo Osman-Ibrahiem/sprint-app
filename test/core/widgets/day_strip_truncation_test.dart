@@ -21,7 +21,7 @@ void main() {
   ];
 
   for (final lang in ['ar', 'en']) {
-    for (final scale in truncationScales) {
+    for (final scale in componentScales) {
       testWidgets('DayStrip: no day name cut short, $lang x$scale', (
         tester,
       ) async {

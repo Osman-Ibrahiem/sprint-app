@@ -370,8 +370,8 @@ class _Loading extends StatelessWidget {
         children: [
           for (var i = 0; i < SprintExtras.bookingSkeletonChips; i++)
             const Skeleton(
-              width: SprintExtras.slotChipMinWidth,
-              height: SprintExtras.slotChipMinHeight,
+              width: SprintSize.slotChipMinWidth,
+              height: SprintSize.slotChipMinHeight,
             ),
         ],
       ),

@@ -12,40 +12,67 @@ import 'package:sprint/core/l10n/sprint_icon.dart';
 
 export 'package:sprint/core/widgets/stat_tile/stat_delta.dart';
 
-/// A single report figure with its period and an optional comparison
-/// (StatTile README, FR-058 – FR-061, FR-064). No chart. Width is flexible.
+/// The four states of a tile (decision X7 of refactor 000).
+enum StatTileState { value, loading, empty, error }
+
+/// A single report figure with an optional comparison (StatTile README,
+/// FR-058 – FR-061, FR-064). No chart. Width is flexible. The period is
+/// written once in a page-level selector above the tiles, so [period] is
+/// optional and the label is only the metric. A tile with no data says "لسه
+/// مفيش بيانات", never "0%".
 class StatTile extends StatelessWidget {
   const StatTile({
     required this.label,
-    required this.period,
     required this.value,
+    this.period,
     this.unit,
     this.delta,
     this.onTap,
     super.key,
-  }) : isLoading = false;
+  }) : state = StatTileState.value;
 
   const StatTile.loading({super.key})
-      : label = '',
-        period = '',
-        value = '',
-        unit = null,
-        delta = null,
-        onTap = null,
-        isLoading = true;
+    : label = '',
+      period = null,
+      value = '',
+      unit = null,
+      delta = null,
+      onTap = null,
+      state = StatTileState.loading;
+
+  /// No data for this metric yet.
+  const StatTile.empty({required this.label, super.key})
+    : period = null,
+      value = '',
+      unit = null,
+      delta = null,
+      onTap = null,
+      state = StatTileState.empty;
+
+  /// The figure could not be loaded (Figma draws no retry button).
+  const StatTile.error({required this.label, super.key})
+    : period = null,
+      value = '',
+      unit = null,
+      delta = null,
+      onTap = null,
+      state = StatTileState.error;
+
+  final StatTileState state;
+  bool get isLoading => state == StatTileState.loading;
 
   final String label;
-  final String period;
+  final String? period;
   final String value;
   final String? unit;
   final StatDelta? delta;
   final VoidCallback? onTap;
-  final bool isLoading;
 
   static const valueKey = ValueKey<String>('stat-tile-value');
   static const unitKey = ValueKey<String>('stat-tile-unit');
   static const deltaKey = ValueKey<String>('stat-tile-delta');
   static const loadingKey = ValueKey<String>('stat-tile-loading');
+  static const stateKey = ValueKey<String>('stat-tile-state');
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +113,50 @@ class StatTile extends StatelessWidget {
       );
     }
 
+    if (state == StatTileState.empty || state == StatTileState.error) {
+      final message = state == StatTileState.empty
+          ? l10n.statEmpty
+          : l10n.statError;
+      return Semantics(
+        container: true,
+        label: '$label، $message',
+        child: ExcludeSemantics(
+          child: DecoratedBox(
+            key: stateKey,
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: SprintRadius.lgBorder,
+              boxShadow: colors.shadowCard,
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    style: context.text.caption.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: SprintSpacing.space2),
+                  Text(
+                    message,
+                    style: context.text.body.copyWith(
+                      color: state == StatTileState.error
+                          ? colors.danger
+                          : colors.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     final deltaSentence = delta == null
         ? l10n.statNoComparison
         : switch (delta!.trend) {
@@ -102,7 +173,8 @@ class StatTile extends StatelessWidget {
       _ => PhosphorIconsRegular.minus,
     };
     final unitText = unit == null ? '' : ' $unit';
-    final spoken = '$label، $period، $value$unitText، $deltaSentence';
+    final spoken =
+        '$label، ${period == null ? '' : '$period، '}$value$unitText، $deltaSentence';
 
     final content = Padding(
       padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
@@ -114,10 +186,11 @@ class StatTile extends StatelessWidget {
             label,
             style: context.text.caption.copyWith(color: colors.inkMuted),
           ),
-          Text(
-            period,
-            style: context.text.caption.copyWith(color: colors.inkMuted),
-          ),
+          if (period != null)
+            Text(
+              period!,
+              style: context.text.caption.copyWith(color: colors.inkMuted),
+            ),
           const SizedBox(height: SprintSpacing.space2),
           Text.rich(
             TextSpan(
@@ -142,7 +215,8 @@ class StatTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   deltaSentence,
-                  style: context.text.caption.copyWith(color: deltaColor),
+                  // 14, up from 13 (decision X7).
+                  style: context.text.label.copyWith(color: deltaColor),
                 ),
               ),
             ],

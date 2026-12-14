@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/features/booking/presentation/confirmed/just_confirmed.dart';
+import 'package:sprint/core/widgets/toast/sprint_toast.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,6 +56,17 @@ class _BookingConfirmedScreenState
     extends ConsumerState<BookingConfirmedScreen> {
   bool _redirected = false;
 
+  /// Whether this booking just became confirmed in this session (H7).
+  late bool _fresh = JustConfirmed.take(widget.bookingId);
+
+  @override
+  void didUpdateWidget(BookingConfirmedScreen old) {
+    super.didUpdateWidget(old);
+    if (old.bookingId != widget.bookingId) {
+      _fresh = JustConfirmed.take(widget.bookingId);
+    }
+  }
+
   void _redirect(String location) {
     if (_redirected) return;
     _redirected = true;
@@ -99,6 +113,7 @@ class _BookingConfirmedScreenState
 
     final message = _Message(
       lead: leadTimeText(l10n, settings.reminderLeadMinutes),
+      fresh: _fresh,
     );
     final ticket = BookingTicket(
       state: cairoDayOf(b.start) == cairoDayOf(now)
@@ -123,8 +138,11 @@ class _BookingConfirmedScreenState
           l10n.ticketCopied,
           Directionality.of(context),
         );
-        ScaffoldMessenger.maybeOf(context)
-            ?.showSnackBar(SnackBar(content: Text(l10n.ticketCopied)));
+        showSprintToast(
+          context,
+          message: l10n.ticketCopied,
+          tone: SprintToastTone.success,
+        );
       },
     );
     final receipt = paid == null ? null : _ReceiptRow(bookingId: id);
@@ -205,10 +223,7 @@ class _BookingConfirmedScreenState
           decoration: BoxDecoration(
             color: colors.surface,
             border: Border(
-              top: BorderSide(
-                color: colors.line,
-                width: SprintExtras.hairlineWidth,
-              ),
+              top: BorderSide(color: colors.line, width: SprintStroke.hairline),
             ),
           ),
           padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
@@ -293,9 +308,12 @@ class _BookingConfirmedScreenState
 }
 
 class _Message extends StatelessWidget {
-  const _Message({required this.lead});
+  const _Message({required this.lead, required this.fresh});
 
   final String lead;
+
+  /// Plays the success haptic: only for a booking confirmed just now.
+  final bool fresh;
 
   @override
   Widget build(BuildContext context) {
@@ -307,6 +325,7 @@ class _Message extends StatelessWidget {
           kind: MomentKind.success,
           title: l10n.confirmedTitle,
           announce: true,
+          haptic: fresh,
         ),
         const SizedBox(height: SprintSpacing.space2),
         Text(

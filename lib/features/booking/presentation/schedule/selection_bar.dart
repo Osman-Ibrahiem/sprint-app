@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
@@ -53,46 +55,47 @@ class SelectionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = AppLocalizations.of(context);
-    return Container(
-      key: barKey,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(
-          top: BorderSide(
-            color: colors.line,
-            width: SprintExtras.hairlineWidth,
+    return StickyBottomBar(
+      child: Container(
+        key: barKey,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          border: Border(
+            top: BorderSide(color: colors.line, width: SprintStroke.hairline),
           ),
         ),
-      ),
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-      child: SafeArea(
-        top: false,
-        child: _layout(
-          context,
-          info: Semantics(
-            container: true,
-            liveRegion: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  selectionTimeText(context, start, end),
-                  style: context.text.bodyStrong,
-                ),
-                if (priceText != null)
+        padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+        child: SafeArea(
+          top: false,
+          child: _layout(
+            context,
+            info: Semantics(
+              container: true,
+              liveRegion: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   Text(
-                    priceText!,
-                    style: context.text.number.copyWith(color: colors.inkMuted),
+                    selectionTimeText(context, start, end),
+                    style: context.text.bodyStrong,
                   ),
-              ],
+                  if (priceText != null)
+                    Text(
+                      priceText!,
+                      style: context.text.number.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-          action: SprintButton(
-            key: actionKey,
-            label: l10n.bookingContinue,
-            loading: loading,
-            onPressed: loading ? null : onContinue,
+            action: SprintButton(
+              key: actionKey,
+              label: l10n.bookingContinue,
+              loading: loading,
+              onPressed: loading ? null : onContinue,
+            ),
           ),
         ),
       ),

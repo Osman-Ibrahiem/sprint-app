@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sprint/core/adaptive/photo_source.dart';
@@ -28,11 +29,8 @@ typedef IdCardEncoder = Future<Uint8List?> Function(Uint8List bytes);
 
 /// Decodes, straightens, shrinks the longest side to [idCardMaxSide] and
 /// writes a JPEG at [idCardJpegQuality]. Pure, so it can run in an isolate.
-Uint8List? encodeIdCardJpeg(Uint8List bytes) => encodeJpeg(
-      bytes,
-      maxSide: idCardMaxSide,
-      quality: idCardJpegQuality,
-    );
+Uint8List? encodeIdCardJpeg(Uint8List bytes) =>
+    encodeJpeg(bytes, maxSide: idCardMaxSide, quality: idCardJpegQuality);
 
 /// Runs [encodeIdCardJpeg] in a background isolate (inline on the web).
 final idCardEncoderProvider = Provider<IdCardEncoder>(
@@ -133,7 +131,7 @@ class _IdCardPhotoPickerState extends ConsumerState<IdCardPhotoPicker> {
             borderRadius: SprintRadius.mdBorder,
             border: Border.all(
               color: message != null ? colors.danger : colors.controlBorder,
-              width: SprintExtras.hairlineWidth,
+              width: SprintStroke.hairline,
             ),
           ),
           clipBehavior: Clip.antiAlias,

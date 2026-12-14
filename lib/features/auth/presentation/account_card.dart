@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sprint/core/adaptive/adaptive_dialog.dart';
 import 'package:sprint/core/l10n/ltr_isolate.dart';
 import 'package:sprint/core/l10n/role_labels.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -114,7 +114,7 @@ class AccountCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: SprintSpacing.space4),
-          Divider(height: SprintExtras.hairlineWidth, color: colors.line),
+          Divider(height: SprintStroke.hairline, color: colors.line),
           const SizedBox(height: SprintSpacing.space4),
           const VerificationNotice(),
           VerificationSlot(session: session),

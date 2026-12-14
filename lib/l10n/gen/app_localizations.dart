@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// No description provided for @buttonBusy.
   ///
   /// In ar, this message translates to:
-  /// **'جاري التنفيذ…'**
+  /// **'جاري التحميل'**
   String get buttonBusy;
 
   /// No description provided for @fieldShowPassword.
@@ -1128,6 +1128,18 @@ abstract class AppLocalizations {
   /// **'المزيد'**
   String get navMore;
 
+  /// No description provided for @navSidebarCollapse.
+  ///
+  /// In ar, this message translates to:
+  /// **'طي الشريط الجانبي'**
+  String get navSidebarCollapse;
+
+  /// No description provided for @navSidebarExpand.
+  ///
+  /// In ar, this message translates to:
+  /// **'توسيع الشريط الجانبي'**
+  String get navSidebarExpand;
+
   /// No description provided for @navBadgeSpoken.
   ///
   /// In ar, this message translates to:
@@ -1157,6 +1169,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مفيش مقارنة'**
   String get statNoComparison;
+
+  /// No description provided for @statEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش بيانات'**
+  String get statEmpty;
+
+  /// No description provided for @statError.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم مش متاح دلوقتي'**
+  String get statError;
 
   /// No description provided for @logoLabel.
   ///
@@ -1751,6 +1775,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إرجاع الداتا التجريبية'**
   String get demoResetButton;
+
+  /// No description provided for @demoAlwaysSplash.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار السبلاتش دائمًا'**
+  String get demoAlwaysSplash;
 
   /// No description provided for @demoResetTitle.
   ///

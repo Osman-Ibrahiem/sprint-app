@@ -79,6 +79,14 @@ class SegmentedControl extends StatelessWidget {
                     selected: i == selected,
                     onTap: () => onChanged(i),
                     expand: true,
+                    // An unselected segment tints on hover and press (X1); the
+                    // selected one keeps its look.
+                    hoverColor: i == selected
+                        ? null
+                        : colors.primarySoftHover,
+                    pressedColor: i == selected
+                        ? null
+                        : colors.primarySoftPressed,
                     borderRadius: SprintRadius.smBorder,
                     builder: (context, _) => ConstrainedBox(
                       constraints: const BoxConstraints(
