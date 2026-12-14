@@ -343,7 +343,7 @@ final class ResetDemoDataProvider
   }
 }
 
-String _$resetDemoDataHash() => r'8b4fda86671e9eb2224d74522f741ae11a527793';
+String _$resetDemoDataHash() => r'e8f388b9951d74f609a75899df84b5ab8eef391d';
 
 @ProviderFor(settingsRepository)
 final settingsRepositoryProvider = SettingsRepositoryProvider._();
