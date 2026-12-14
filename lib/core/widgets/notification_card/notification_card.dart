@@ -138,6 +138,9 @@ class NotificationCard extends StatelessWidget {
               onTap: onTap,
               borderRadius: SprintRadius.lgBorder,
               expand: true,
+              // The shared interaction rule (X1).
+              hoverColor: colors.surfaceSunken,
+              pressedColor: colors.primarySoft,
               builder: (context, _) => content,
             ),
     );
