@@ -1,9 +1,12 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/providers/data_providers.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
+import 'package:sprint/core/time/cairo_time.dart';
+import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/features/notifications/data/notification_permission_store.dart';
 import 'package:sprint/features/notifications/domain/notification_permission.dart';
 import 'package:sprint/features/notifications/presentation/notifications_screen.dart';
@@ -16,8 +19,16 @@ import '../helpers/pump_app.dart';
 /// US-13 story 6, scenarios 1 to 5 (T068; BR-39, BR-40). The moving-clock
 /// cases of the card itself are in `reminder_card_test.dart`.
 void main() {
-  Future<void> open(WidgetTester t, {bool granted = true}) async {
-    await pumpSprintApp(t, size: const Size(400, 3000));
+  // A fixed clock: the seeded booking bk-y01 starts an hour from now, so on
+  // the real clock these tests would change their answer from 11 PM Cairo on.
+  Future<void> open(WidgetTester t, {bool granted = true, int hour = 8}) async {
+    CairoTime.ensureInitialized();
+    final now = CairoTime.atWallClock(2026, 11, 14, hour);
+    await pumpSprintApp(
+      t,
+      size: const Size(400, 3000),
+      overrides: [appClockProvider.overrideWithValue(Clock.fixed(now))],
+    );
     final c = containerOf(t);
     await c.read(sessionProvider.notifier).actAs(SeedIds.bookerInternal);
     if (granted) {
@@ -101,22 +112,43 @@ void main() {
     expect(find.text(ar.permissionTitle), findsNothing);
   });
 
-  testWidgets('5: the text gives the real start time of the booking', (
-    t,
+  Future<void> expectReminderText(
+    WidgetTester t,
+    String Function(SprintFormat format, DateTime start) when,
   ) async {
-    await open(t);
     final start = containerOf(t)
         .read(dataLayerProvider)
         .bookings
         .allBookings
         .firstWhere((x) => x.id == 'bk-y01')
         .start;
-    final time = SprintFormat('ar').time(start);
     expect(
-      find.textContaining(
-        ar.notifReminderBodyAt('SP-1201', ar.notifReminderWhenToday(time)),
+      find.descendant(
+        of: find.byKey(NotificationsScreen.cardKey('rem-bk-y01')),
+        matching: find.textContaining(
+          ar.notifReminderBodyAt('SP-1201', when(SprintFormat('ar'), start)),
+        ),
       ),
       findsOneWidget,
+    );
+  }
+
+  testWidgets('5: a booking later today gives its real start time', (t) async {
+    await open(t);
+    await expectReminderText(
+      t,
+      (format, start) => ar.notifReminderWhenToday(format.time(start)),
+    );
+  });
+
+  testWidgets('5: a booking after midnight gives its date and start time', (
+    t,
+  ) async {
+    await open(t, hour: 23);
+    await expectReminderText(
+      t,
+      (format, start) =>
+          ar.notifReminderWhenDay(format.date(start), format.time(start)),
     );
   });
 }
