@@ -1,18 +1,17 @@
 <!--
 Sync Impact Report
-- Version change: 1.3.1 → 1.4.0 (MINOR: an accessibility requirement materially expanded)
-- Reason: refactor 000 decision H2 (Osman, 2026-11-29, "Test and fix to 300%")
+- Version change: 1.4.0 → 1.4.1 (PATCH: a narrow exception named, no principle redefined)
+- Reason: refactor 000 decision T4 (Osman, 2026-12-20): a field placeholder may end in "…"
+  after three lines at text scale 3.0 only
 - Modified principles:
-  - V. Arabic First, Adaptive, Accessible: text scales to 300% (about AX5 on iOS) with a global
-    safety clamp at 3.0, and the no-truncation test runs at 1.0, 1.5, 2.0 and 3.0 (T1 plus H2);
-    the app bar title exception (T3) and the intentional 1.3 caps on navigation labels and day
-    names are kept
+  - V. Arabic First, Adaptive, Accessible: the no-truncation exceptions are now T3 (app bar
+    title) and T4 (placeholder at 3.0)
 - Added sections: none
 - Removed sections: none
 - Templates and guidance:
   - ✅ .specify/templates/*: no edit needed
-  - ✅ docs/decisions.md and docs/design-system/README.md § الخط: H2 recorded in the same pull request
-  - ✅ CLAUDE.md: Fonts and Accessibility lines say 300%, the test scales include 3.0 (approved by Osman)
+  - ✅ docs/refactor/000-decisions.md and docs/design-system/README.md: T4 recorded in the same pull request
+  - ✅ CLAUDE.md: the tests line names T4 next to T3
 - Deferred TODOs: none
 -->
 # Sprint (سبرنت) Constitution
@@ -64,8 +63,9 @@ icon, never colour alone; text scales to 300% (about AX5 on iOS) with a global s
 reduce-motion setting. Two tests MUST pass in CI: a token contrast test over the colour pairs in
 `tokens.json` (text 4.5:1, controls and focus 3:1, in both themes), and a no-truncation text test
 that fails when any text is cut with an ellipsis at text scale 1.0, 1.5, 2.0 and 3.0 (refactor 000,
-decisions C1, T1 and H2). The one exception is an app bar title, which may end in "…" the platform's
-way only when the full name shows in the page body and screen readers read it in full (decision T3).
+decisions C1, T1 and H2). Two exceptions: an app bar title, which may end in "…" the platform's
+way only when the full name shows in the page body and screen readers read it in full (decision T3),
+and a field placeholder, which may end in "…" after three lines at text scale 3.0 only (decision T4).
 Rationale: the users are Egyptian university students on every kind of device.
 
 ### VI. Design Source
@@ -130,4 +130,4 @@ same pull request. Versioning follows semantic rules: MAJOR for removing or rede
 principle, MINOR for adding a principle or materially expanding one, PATCH for wording fixes.
 `CLAUDE.md` is the runtime guidance for day-to-day work and is kept consistent with this file.
 
-**Version**: 1.4.0 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-11-29
+**Version**: 1.4.1 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-12-20
