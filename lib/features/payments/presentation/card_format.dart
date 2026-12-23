@@ -2,6 +2,13 @@
 /// reaches storage, logs or any repository: the page keeps what is typed in
 /// local state and passes on only the last four digits (FR-009).
 abstract final class CardFormat {
+  /// The published test card the page can fill in by itself, so a reviewer
+  /// never needs a real one. Its expiry is always next year.
+  static const testNumber = '4242 4242 4242 4242';
+  static const testCvc = '123';
+  static String testExpiry(DateTime now) =>
+      '12/${((now.year + 1) % 100).toString().padLeft(2, '0')}';
+
   /// Western digits only; Arabic-Indic and Persian digits are converted and
   /// everything else dropped.
   static String digits(String text) {

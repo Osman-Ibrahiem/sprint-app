@@ -1,7 +1,9 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sprint/core/providers/data_providers.dart';
 import 'package:sprint/core/providers/session_provider.dart';
+import 'package:sprint/core/result/result.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/time/clock_provider.dart';
@@ -91,5 +93,23 @@ void main() {
     final content = await containerOf(tester).read(homeContentProvider.future);
     expect(content.upcoming, isEmpty);
     expect(content.suggestions, isEmpty);
+  });
+
+  testWidgets('a cancelled booking leaves the home list without a reload', (
+    tester,
+  ) async {
+    await openHome(tester, userId: SeedIds.bookerInternal);
+    final container = containerOf(tester);
+    final content = await container.read(homeContentProvider.future);
+    final booking = content.upcoming.last.booking;
+    final row = find.byKey(UpcomingBookingsSection.rowKey(booking.id));
+    expect(row, findsOneWidget);
+
+    final result = await container
+        .read(bookingRepositoryProvider)
+        .cancel(booking.id, SeedIds.bookerInternal);
+    expect(result, isA<Ok<Booking>>());
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
   });
 }

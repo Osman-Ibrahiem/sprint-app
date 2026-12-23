@@ -133,4 +133,22 @@ void main() {
     expect(find.byType(BookingConfirmedScreen), findsOneWidget);
     expect(currentPath(tester), AppPaths.bookingConfirmed(env.booking.id));
   });
+
+  testWidgets('one tap fills a valid test card, and it pays', (tester) async {
+    final env = await openPage(tester);
+    await tester.ensureVisible(find.byKey(fillTestCardKey));
+    await tester.tap(find.byKey(fillTestCardKey));
+    await tester.pump();
+    final texts = [
+      for (final f in tester.widgetList<TextField>(find.byType(TextField)))
+        f.controller!.text,
+    ];
+    expect(texts.first, '4242 4242 4242 4242');
+    expect(texts, everyElement(isNotEmpty));
+    await tester.ensureVisible(find.byKey(confirmKey));
+    await tester.tap(find.byKey(confirmKey));
+    await tester.pumpAndSettle();
+    expect(find.byType(BookingConfirmedScreen), findsOneWidget);
+    expect((await env.reload()).status, BookingStatus.confirmed);
+  });
 }

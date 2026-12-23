@@ -57,14 +57,14 @@ void main() {
         );
         expect(
           find.textContaining(
-            '${ar.cataloguePriceYours} · ${ar.cataloguePriceInternalLabel}',
+            '${ar.cataloguePriceYours} · ${ar.facilityPriceInternalLabel}',
           ),
           findsOneWidget,
         );
         expect(find.textContaining('20 ج.م'), findsOneWidget);
         expect(find.textContaining('40 ج.م'), findsNothing);
         expect(
-          find.textContaining(ar.cataloguePriceExternalLabel),
+          find.textContaining(ar.facilityPriceExternalLabel),
           findsNothing,
         );
       },
@@ -81,7 +81,7 @@ void main() {
         signInAs: SeedIds.bookerExternal,
       );
       expect(
-        find.textContaining(ar.cataloguePriceExternalLabel),
+        find.textContaining(ar.facilityPriceExternalLabel),
         findsOneWidget,
       );
       expect(find.textContaining('40 ج.م'), findsOneWidget);
@@ -149,7 +149,7 @@ void main() {
         selection: poolLane(9),
         shown: 20,
       );
-      expect(find.text(ar.cataloguePriceInternalLabel), findsOneWidget);
+      expect(find.text(ar.facilityPriceInternalLabel), findsOneWidget);
       expect(
         find.text('20 ج.م ${ar.cataloguePriceBasisShared}'),
         findsOneWidget,
@@ -167,7 +167,7 @@ void main() {
         selection: poolLane(9),
         shown: 40,
       );
-      expect(find.text(ar.cataloguePriceExternalLabel), findsOneWidget);
+      expect(find.text(ar.facilityPriceExternalLabel), findsOneWidget);
       expect(
         find.text('40 ج.م ${ar.cataloguePriceBasisShared}'),
         findsOneWidget,

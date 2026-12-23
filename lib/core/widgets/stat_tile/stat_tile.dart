@@ -225,14 +225,6 @@ class StatTile extends StatelessWidget {
       ),
     );
 
-    final decorated = DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: SprintRadius.lgBorder,
-        boxShadow: colors.shadowCard,
-      ),
-      child: content,
-    );
-
     if (onTap == null) {
       return Semantics(
         container: true,
@@ -255,7 +247,8 @@ class StatTile extends StatelessWidget {
       borderRadius: SprintRadius.lgBorder,
       restingColor: colors.surface,
       hoverColor: colors.surfaceSunken,
-      builder: (context, state) => ExcludeSemantics(child: decorated),
+      shadow: colors.shadowCard,
+      builder: (context, state) => ExcludeSemantics(child: content),
     );
   }
 }

@@ -1071,7 +1071,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogueTagTrainer => 'بمدرب';
 
   @override
-  String get catalogueHomeTitle => 'اكتشف المنشآت';
+  String get catalogueHomeTitle => 'اكتشاف المنشآت';
 
   @override
   String get catalogueHomeTypesTitle => 'أنواع المنشآت';
@@ -1195,12 +1195,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String catalogueClosureRange(String from, String to) {
     return 'من $from إلى $to';
   }
-
-  @override
-  String get cataloguePriceInternalLabel => 'سعر الطلبة والعاملين';
-
-  @override
-  String get cataloguePriceExternalLabel => 'السعر العادي';
 
   @override
   String get cataloguePriceYours => 'سعرك';
@@ -2231,6 +2225,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gatewayCvcHint => '000';
 
   @override
+  String get gatewayFillTestCard => 'ملء بيانات بطاقة تجريبية';
+
+  @override
+  String get gatewayTestCardName => 'بطاقة تجريبية';
+
+  @override
   String get processingTitle => 'بنأكد الدفع';
 
   @override
@@ -2968,7 +2968,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchNoResultsTitle => 'مفيش نتايج';
 
   @override
-  String get searchNoResultsBody => 'مفيش منشأة بالاسم ده. جرّب كلمة تانية.';
+  String get searchNoResultsBody =>
+      'مفيش منشأة بالاسم ده. ممكن البحث بكلمة تانية.';
 
   @override
   String notifReminderBodyAt(String code, String when) {

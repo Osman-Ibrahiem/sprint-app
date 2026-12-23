@@ -51,7 +51,7 @@ const seedTrainers = <Trainer>[
     id: SeedIds.trainerRecord1,
     userId: SeedIds.trainer1,
     facilityIds: [SeedIds.academyFacility],
-    bio: 'مدرب لياقة بدنية، خبرة ١٠ سنين.',
+    bio: 'مدرب لياقة بدنية، خبرة 10 سنين.',
     trainerCapacity: 3,
   ),
   Trainer(

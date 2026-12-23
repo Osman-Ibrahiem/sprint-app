@@ -78,8 +78,8 @@ class PriceSection extends StatelessWidget {
               _TierRow(
                 key: rowKey(i, tier),
                 label: tier == PriceTier.internal
-                    ? l10n.cataloguePriceInternalLabel
-                    : l10n.cataloguePriceExternalLabel,
+                    ? l10n.facilityPriceInternalLabel
+                    : l10n.facilityPriceExternalLabel,
                 value: amount(
                   tier == PriceTier.internal
                       ? groups[i].internal

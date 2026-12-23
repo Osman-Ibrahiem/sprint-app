@@ -438,25 +438,32 @@ class _SprintTextFieldState extends State<SprintTextField> {
     );
   }
 
+  /// A search field always sits in the row, with or without "إلغاء": the action
+  /// appears on focus, and wrapping the field only then would rebuild it and
+  /// drop the keyboard's connection, so the first typing was lost.
   Widget _withCancel(BuildContext context, Widget field) {
-    if (widget.cancelLabel == null) return field;
+    if (widget.type != SprintTextFieldType.search &&
+        widget.cancelLabel == null) {
+      return field;
+    }
     return Row(
       children: [
         Expanded(child: field),
-        TextButton(
-          key: SprintTextField.cancelKey,
-          style: TextButton.styleFrom(
-            minimumSize: const Size(
-              SprintSize.controlHeight,
-              SprintSize.controlHeight,
+        if (widget.cancelLabel != null)
+          TextButton(
+            key: SprintTextField.cancelKey,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(
+                SprintSize.controlHeight,
+                SprintSize.controlHeight,
+              ),
+            ),
+            onPressed: widget.onCancel,
+            child: Text(
+              widget.cancelLabel!,
+              style: context.text.label.copyWith(color: context.colors.primary),
             ),
           ),
-          onPressed: widget.onCancel,
-          child: Text(
-            widget.cancelLabel!,
-            style: context.text.label.copyWith(color: context.colors.primary),
-          ),
-        ),
       ],
     );
   }

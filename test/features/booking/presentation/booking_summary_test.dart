@@ -61,7 +61,7 @@ void main() {
       expect(find.text('6:00\u00A0م\u00A0–\u00A07:00\u00A0م'), findsOneWidget);
       expect(find.text(ar.bookingLengthHours(1)), findsOneWidget);
       expect(find.text(ar.bookingCoverageWholeMax(22)), findsOneWidget);
-      expect(find.text(ar.cataloguePriceInternalLabel), findsOneWidget);
+      expect(find.text(ar.facilityPriceInternalLabel), findsOneWidget);
       expect(
         find.text('140 ج.م ${ar.cataloguePriceBasisExclusive}'),
         findsOneWidget,

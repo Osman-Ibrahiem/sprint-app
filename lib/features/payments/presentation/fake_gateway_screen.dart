@@ -160,6 +160,13 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
       CardFormat.isValidCvc(_cvc.text) &&
       CardFormat.isValidName(_name.text);
 
+  void _fillTestCard() {
+    _number.text = CardFormat.testNumber;
+    _expiry.text = CardFormat.testExpiry(_nowCairo);
+    _cvc.text = CardFormat.testCvc;
+    _name.text = AppLocalizations.of(context).gatewayTestCardName;
+  }
+
   void _leave() {
     if (context.canPop()) {
       context.pop();
@@ -198,6 +205,7 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
         .watch(checkoutSettingsProvider(widget.bookingId))
         .value;
     final amount = format.price(widget.amount);
+    final isTest = settings?.isTestProvider ?? true;
 
     String? err(bool bad, String text) => _submitted && bad ? text : null;
 
@@ -266,6 +274,17 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
                         ),
                       ),
                       const SizedBox(height: SprintSpacing.space4),
+                      // Test mode only: nobody should reach for a real card.
+                      if (isTest) ...[
+                        SprintButton(
+                          key: fillTestCardKey,
+                          label: l10n.gatewayFillTestCard,
+                          variant: SprintButtonVariant.secondary,
+                          expand: true,
+                          onPressed: _fillTestCard,
+                        ),
+                        const SizedBox(height: SprintSpacing.space4),
+                      ],
                       SprintTextField(
                         label: l10n.gatewayCardNumber,
                         placeholder: '0000 0000 0000 0000',
@@ -322,7 +341,7 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
                         ),
                       ),
                       const SizedBox(height: SprintSpacing.space4),
-                      if (settings?.isTestProvider ?? true)
+                      if (isTest)
                         Align(
                           alignment: AlignmentDirectional.center,
                           child: Container(
@@ -392,5 +411,6 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
 
 const amountKey = ValueKey<String>('gateway-amount');
 const testTagKey = ValueKey<String>('gateway-test-tag');
+const fillTestCardKey = ValueKey<String>('gateway-fill-test-card');
 const confirmKey = ValueKey<String>('gateway-confirm');
 const cancelKey = ValueKey<String>('gateway-cancel');

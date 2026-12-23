@@ -88,9 +88,11 @@ class SettingsRow extends StatelessWidget {
                 child: Text(label, style: text.body.copyWith(color: fg)),
               ),
               if (value != null) ...[
-                Flexible(
+                // Fills its share, so the arrow stays on the row's end edge.
+                Expanded(
                   child: Text(
                     value!,
+                    textAlign: TextAlign.end,
                     style: text.body.copyWith(color: colors.inkMuted),
                   ),
                 ),

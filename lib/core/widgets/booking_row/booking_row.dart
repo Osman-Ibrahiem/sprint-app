@@ -184,7 +184,11 @@ class _Header extends StatelessWidget {
 
   double _textWidth(BuildContext context, String text, TextStyle style) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
+      // As a Text draws it, with the inherited letter spacing.
+      text: TextSpan(
+        text: text,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
@@ -213,8 +217,15 @@ class _Header extends StatelessWidget {
         if (fits) {
           return Row(
             children: [
-              Flexible(child: chip),
-              const Spacer(),
+              // The chip gets all the free width (a Spacer beside it took half,
+              // and the date wrapped).
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: chip,
+                ),
+              ),
+              const SizedBox(width: SprintSpacing.space2),
               badge,
             ],
           );

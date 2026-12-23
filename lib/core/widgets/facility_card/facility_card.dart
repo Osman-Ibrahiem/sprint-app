@@ -135,39 +135,34 @@ class FacilityCard extends StatelessWidget {
       borderRadius: SprintRadius.lgBorder,
       restingColor: colors.surface,
       hoverColor: colors.surfaceSunken,
-      builder: (context, state) => DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: SprintRadius.lgBorder,
-          boxShadow: colors.shadowCard,
-        ),
-        child: ClipRRect(
-          borderRadius: SprintRadius.lgBorder,
-          child: ExcludeSemantics(
-            child: horizontal
-                ? IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(
-                          width: SprintExtras.facilityPhotoWidth,
-                          child: photoWidget,
-                        ),
-                        Expanded(child: details),
-                      ],
-                    ),
-                  )
-                : Column(
+      shadow: colors.shadowCard,
+      builder: (context, state) => ClipRRect(
+        borderRadius: SprintRadius.lgBorder,
+        child: ExcludeSemantics(
+          child: horizontal
+              ? IntrinsicHeight(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      AspectRatio(
-                        aspectRatio: SprintExtras.facilityPhotoAspect,
+                      SizedBox(
+                        width: SprintExtras.facilityPhotoWidth,
                         child: photoWidget,
                       ),
-                      details,
+                      Expanded(child: details),
                     ],
                   ),
-          ),
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AspectRatio(
+                      aspectRatio: SprintExtras.facilityPhotoAspect,
+                      child: photoWidget,
+                    ),
+                    details,
+                  ],
+                ),
         ),
       ),
     );

@@ -654,8 +654,6 @@
       }
     }
   },
-  "cataloguePriceInternalLabel": "Students and staff price",
-  "cataloguePriceExternalLabel": "Standard price",
   "cataloguePriceYours": "Your price",
   "cataloguePriceBasisShared": "Per place",
   "cataloguePriceBasisExclusive": "Per booking",
@@ -1341,6 +1339,8 @@
   "gatewayErrName": "The cardholder name is required",
   "gatewayExpiryHint": "MM / YY",
   "gatewayCvcHint": "000",
+  "gatewayFillTestCard": "Fill in a test card",
+  "gatewayTestCardName": "Test card",
   "processingTitle": "Confirming your payment",
   "processingBody": "Confirmation comes from the payment provider and may take a moment, and it's best to keep this screen open",
   "processingHeld": "Your place is held, {time} minutes left",
