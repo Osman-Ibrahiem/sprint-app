@@ -23,6 +23,7 @@ class AdaptivePressable extends StatefulWidget {
     this.pressedColor,
     this.hoverColor,
     this.borderRadius = SprintRadius.smBorder,
+    this.shadow,
     this.liveRegion = false,
     this.focusNode,
     this.expand = false,
@@ -42,6 +43,10 @@ class AdaptivePressable extends StatefulWidget {
   final Color? pressedColor;
   final Color? hoverColor;
   final BorderRadius borderRadius;
+
+  /// The card shadow, painted behind the fill. A shadow drawn by the content
+  /// instead would cover the fill, because a shadow paints under its whole box.
+  final List<BoxShadow>? shadow;
 
   /// Announces a state change to a screen reader (slot chips, badges).
   final bool liveRegion;
@@ -135,6 +140,7 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
         decoration: BoxDecoration(
           color: background,
           borderRadius: widget.borderRadius,
+          boxShadow: widget.shadow,
         ),
         child: child,
       );

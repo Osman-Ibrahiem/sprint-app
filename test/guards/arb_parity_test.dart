@@ -69,7 +69,8 @@ void main() {
   });
 
   test('no Arabic string starts with an imperative verb (gendered), X2', () {
-    // The first word of each value; verbal nouns and neutral phrases only.
+    // The first word of each sentence, without its diacritics ("جرّب" is
+    // "جرب"); verbal nouns and neutral phrases only.
     const banned = {
       'اكتب',
       'اختار',
@@ -108,15 +109,41 @@ void main() {
       'امسح',
       'ابحث',
       'اطبع',
-      'نزّل',
-      'حمّل',
-      'شغّل',
+      'نزل',
+      'حمل',
+      'شغل',
+      'اكتشف',
+      'اتأكد',
+      'راجع',
+      'تواصل',
     };
+    final diacritics = RegExp('[\u064B-\u0652]');
     final bad = <String>[];
     for (final e in ar.entries) {
-      final first = e.value.trim().split(RegExp(r'[\s،:.!؟]+')).first;
-      if (banned.contains(first)) bad.add('${e.key}: ${e.value}');
+      for (final sentence in e.value.split(RegExp(r'[.!؟:\n]+'))) {
+        final first = sentence
+            .replaceAll(diacritics, '')
+            .trim()
+            .split(RegExp(r'[\s،]+'))
+            .first;
+        if (banned.contains(first)) bad.add('${e.key}: ${e.value}');
+      }
     }
     expect(bad, isEmpty, reason: bad.join('\n'));
+  });
+
+  test('Western digits only, in the strings and in the seed data', () {
+    final arabicIndic = RegExp('[\u0660-\u0669\u06F0-\u06F9]');
+    expect([
+      for (final e in ar.entries)
+        if (arabicIndic.hasMatch(e.value)) e.key,
+    ], isEmpty);
+    expect([
+      for (final f in Directory('lib/core/seed').listSync(recursive: true))
+        if (f is File &&
+            f.path.endsWith('.dart') &&
+            arabicIndic.hasMatch(f.readAsStringSync()))
+          f.path,
+    ], isEmpty);
   });
 }

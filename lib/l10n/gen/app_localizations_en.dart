@@ -1205,12 +1205,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cataloguePriceInternalLabel => 'Students and staff price';
-
-  @override
-  String get cataloguePriceExternalLabel => 'Standard price';
-
-  @override
   String get cataloguePriceYours => 'Your price';
 
   @override
@@ -2249,6 +2243,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gatewayCvcHint => '000';
+
+  @override
+  String get gatewayFillTestCard => 'Fill in a test card';
+
+  @override
+  String get gatewayTestCardName => 'Test card';
 
   @override
   String get processingTitle => 'Confirming your payment';

@@ -80,8 +80,8 @@ void main() {
 
     expectSameSelection(tester);
     // The price line is now the external booker's own, and nothing moved on.
-    expect(find.textContaining(ar.cataloguePriceExternalLabel), findsOneWidget);
-    expect(find.textContaining(ar.cataloguePriceInternalLabel), findsNothing);
+    expect(find.textContaining(ar.facilityPriceExternalLabel), findsOneWidget);
+    expect(find.textContaining(ar.facilityPriceInternalLabel), findsNothing);
     expect(find.byType(BookingSummaryScreen), findsNothing);
 
     await tapContinue(tester);

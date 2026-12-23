@@ -100,8 +100,8 @@ void main() {
 
   testWidgets('a guest sees both tier prices with their labels', (tester) async {
     await openSchedule(tester, SeedIds.poolFacility);
-    expect(find.textContaining(ar.cataloguePriceInternalLabel), findsOneWidget);
-    expect(find.textContaining(ar.cataloguePriceExternalLabel), findsOneWidget);
+    expect(find.textContaining(ar.facilityPriceInternalLabel), findsOneWidget);
+    expect(find.textContaining(ar.facilityPriceExternalLabel), findsOneWidget);
     expect(find.textContaining('20 ج.م'), findsOneWidget);
     expect(find.textContaining('40 ج.م'), findsOneWidget);
     expect(find.textContaining(ar.cataloguePriceBasisShared), findsWidgets);

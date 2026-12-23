@@ -166,7 +166,7 @@ const seedDamageReports = <DamageReport>[
     id: 'dr-1',
     assetId: 'as-2',
     reportedBy: SeedIds.trainer1,
-    description: 'سير جهاز الجري رقم ٣ بيفصل أثناء التشغيل.',
+    description: 'سير جهاز الجري رقم 3 بيفصل أثناء التشغيل.',
     status: DamageReportStatus.open,
   ),
 ];

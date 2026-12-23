@@ -72,8 +72,19 @@ Future<Facility?> facilityById(Ref ref, String id) async {
 /// time its screen is shown again instead of freezing today's counts.
 @riverpod
 Future<List<FacilitySummary>> facilitySummaries(Ref ref) {
+  _reloadOnBookingChanges(ref);
   final filter = ref.watch(facilityFilterProvider);
   return _publishedSummaries(ref, filter);
+}
+
+/// Today's counts and the upcoming list both come from bookings, and the tabs
+/// stay alive behind each other, so every booking write reloads them.
+void _reloadOnBookingChanges(Ref ref) {
+  final sub = ref
+      .watch(bookingRepositoryProvider)
+      .changes
+      .listen((_) => ref.invalidateSelf());
+  ref.onDispose(sub.cancel);
 }
 
 /// The published facilities that match [filter], as summaries. Never
@@ -115,6 +126,7 @@ Future<List<FacilitySummary>> _publishedSummaries(
 /// Unfiltered on purpose: the list's filters never narrow the home page.
 @riverpod
 Future<HomeContent> homeContent(Ref ref) async {
+  _reloadOnBookingChanges(ref);
   final catalogue = ref.watch(catalogueRepositoryProvider);
   final session = ref.watch(currentSessionProvider);
   final now = ref.watch(appClockProvider).now();
@@ -184,6 +196,7 @@ Future<HomeContent> homeContent(Ref ref) async {
 /// unpublished id (FR-014 – FR-021, FR-026 – FR-028).
 @riverpod
 Future<FacilityDetails?> facilityDetails(Ref ref, String id) async {
+  _reloadOnBookingChanges(ref);
   final catalogue = ref.watch(catalogueRepositoryProvider);
   final identity = ref.watch(identityRepositoryProvider);
   final availability = ref.watch(availabilityRepositoryProvider);

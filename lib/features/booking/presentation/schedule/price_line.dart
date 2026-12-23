@@ -75,8 +75,8 @@ class _Row extends StatelessWidget {
     final colors = context.colors;
     final amount = unit.priceFor(tier);
     final label = tier == PriceTier.internal
-        ? l10n.cataloguePriceInternalLabel
-        : l10n.cataloguePriceExternalLabel;
+        ? l10n.facilityPriceInternalLabel
+        : l10n.facilityPriceExternalLabel;
     final basis = unit.isShared
         ? l10n.cataloguePriceBasisShared
         : l10n.cataloguePriceBasisExclusive;

@@ -1941,7 +1941,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogueHomeTitle.
   ///
   /// In ar, this message translates to:
-  /// **'اكتشف المنشآت'**
+  /// **'اكتشاف المنشآت'**
   String get catalogueHomeTitle;
 
   /// No description provided for @catalogueHomeTypesTitle.
@@ -2129,18 +2129,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'من {from} إلى {to}'**
   String catalogueClosureRange(String from, String to);
-
-  /// No description provided for @cataloguePriceInternalLabel.
-  ///
-  /// In ar, this message translates to:
-  /// **'سعر الطلبة والعاملين'**
-  String get cataloguePriceInternalLabel;
-
-  /// No description provided for @cataloguePriceExternalLabel.
-  ///
-  /// In ar, this message translates to:
-  /// **'السعر العادي'**
-  String get cataloguePriceExternalLabel;
 
   /// No description provided for @cataloguePriceYours.
   ///
@@ -3785,6 +3773,18 @@ abstract class AppLocalizations {
   /// **'000'**
   String get gatewayCvcHint;
 
+  /// No description provided for @gatewayFillTestCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملء بيانات بطاقة تجريبية'**
+  String get gatewayFillTestCard;
+
+  /// No description provided for @gatewayTestCardName.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقة تجريبية'**
+  String get gatewayTestCardName;
+
   /// No description provided for @processingTitle.
   ///
   /// In ar, this message translates to:
@@ -5001,7 +5001,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchNoResultsBody.
   ///
   /// In ar, this message translates to:
-  /// **'مفيش منشأة بالاسم ده. جرّب كلمة تانية.'**
+  /// **'مفيش منشأة بالاسم ده. ممكن البحث بكلمة تانية.'**
   String get searchNoResultsBody;
 
   /// No description provided for @notifReminderBodyAt.

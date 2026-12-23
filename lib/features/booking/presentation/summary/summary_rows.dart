@@ -36,8 +36,8 @@ class SummaryRows extends StatelessWidget {
         ? l10n.cataloguePriceBasisShared
         : l10n.cataloguePriceBasisExclusive;
     final tierLabel = view.tier == PriceTier.internal
-        ? l10n.cataloguePriceInternalLabel
-        : l10n.cataloguePriceExternalLabel;
+        ? l10n.facilityPriceInternalLabel
+        : l10n.facilityPriceExternalLabel;
     final rows = <(String, String)>[
       (l10n.bookingRowFacility, view.facilityName),
       (l10n.bookingRowUnit, view.unitName),

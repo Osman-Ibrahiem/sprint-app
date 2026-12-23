@@ -81,6 +81,28 @@ class DayStrip extends StatefulWidget {
     circleDiameter(scaler) + SprintSpacing.space1 * 2,
   );
 
+  /// The width the longest short name needs on one line, with the capsule's
+  /// padding: "الخميس" has no shorter form, so a narrower day would break it.
+  static double shortNameWidth({
+    required Iterable<String> names,
+    required TextStyle style,
+    required TextScaler scaler,
+    required TextDirection direction,
+  }) {
+    var widest = 0.0;
+    for (final name in names) {
+      final painter = TextPainter(
+        text: TextSpan(text: name, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    return widest.ceilToDouble() + SprintSpacing.space1 * 2;
+  }
+
   /// Each day's width (decision "18 scroll cue"): when all [count] days fit at
   /// [minWidth] they are spread evenly over the whole width (Osman,
   /// 2026-11-26); otherwise the widest that shows
@@ -208,6 +230,8 @@ class _DayStripState extends State<DayStrip> {
   Widget build(BuildContext context) {
     final traits = AdaptiveTraits.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final l10n = AppLocalizations.of(context);
+    final format = SprintFormat.of(context);
     final chosen =
         widget.selected ?? DayStrip.defaultSelection(widget.days)?.date;
 
@@ -216,8 +240,22 @@ class _DayStripState extends State<DayStrip> {
         // Recomputed on every width change (resize, fold, unfold); the
         // selection comes from the parent, so it survives.
         final count = widget.days.length;
-        final minWidth = DayStrip.minItemWidth(
-          MediaQuery.textScalerOf(context),
+        final scaler = MediaQuery.textScalerOf(context);
+        final minWidth = math.max(
+          DayStrip.minItemWidth(scaler),
+          DayStrip.shortNameWidth(
+            names: [
+              for (final day in widget.days)
+                _isSameDay(day.date, widget.today)
+                    ? l10n.dayTodayShort
+                    : format.dayName(day.date, short: true),
+            ],
+            style: _drawn(context, context.text.micro),
+            scaler: scaler.clamp(
+              maxScaleFactor: SprintExtras.navLabelMaxTextScale,
+            ),
+            direction: Directionality.of(context),
+          ),
         );
         final itemWidth = DayStrip.itemWidthFor(
           availableWidth: constraints.maxWidth,
@@ -293,6 +331,11 @@ class _DayStripState extends State<DayStrip> {
       b != null && a.year == b.year && a.month == b.month && a.day == b.day;
 }
 
+/// [style] as a [Text] draws it: the inherited style adds letter spacing, and
+/// a name measured without it is a little too narrow and breaks.
+TextStyle _drawn(BuildContext context, TextStyle style) =>
+    DefaultTextStyle.of(context).style.merge(style);
+
 /// One day of the strip, v2 (decision 18 of refactor 000, approved
 /// 2026-11-24; Figma "DayItem v2"): the date number alone in a circle of at
 /// least 48, the day name under it and the availability dot under the name.
@@ -345,7 +388,7 @@ class _DayItem extends StatelessWidget {
           ? l10n.dayTodayShort
           : format.dayName(day.date, short: true),
       slotWidth: slotWidth,
-      style: nameStyle,
+      style: _drawn(context, nameStyle),
       scaler: nameScaler,
       direction: Directionality.of(context),
     );

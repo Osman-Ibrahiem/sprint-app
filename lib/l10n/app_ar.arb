@@ -578,7 +578,7 @@
   },
   "catalogueTagFree": "مجاني",
   "catalogueTagTrainer": "بمدرب",
-  "catalogueHomeTitle": "اكتشف المنشآت",
+  "catalogueHomeTitle": "اكتشاف المنشآت",
   "catalogueHomeTypesTitle": "أنواع المنشآت",
   "catalogueHomeFeaturedTitle": "منشآت مميزة",
   "catalogueHomeSeeAll": "عرض كل المنشآت",
@@ -658,8 +658,6 @@
       }
     }
   },
-  "cataloguePriceInternalLabel": "سعر الطلبة والعاملين",
-  "cataloguePriceExternalLabel": "السعر العادي",
   "cataloguePriceYours": "سعرك",
   "cataloguePriceBasisShared": "للمكان الواحد",
   "cataloguePriceBasisExclusive": "للحجز كله",
@@ -1345,6 +1343,8 @@
   "gatewayErrName": "اسم حامل البطاقة مطلوب",
   "gatewayExpiryHint": "MM / YY",
   "gatewayCvcHint": "000",
+  "gatewayFillTestCard": "ملء بيانات بطاقة تجريبية",
+  "gatewayTestCardName": "بطاقة تجريبية",
   "processingTitle": "بنأكد الدفع",
   "processingBody": "التأكيد بييجي من مزوّد الدفع وممكن ياخد لحظات، والأحسن إن الشاشة تفضل مفتوحة",
   "processingHeld": "المكان متحجز لك، فاضل {time} دقيقة",
@@ -1810,7 +1810,7 @@
   "searchClearRecents": "مسح الكل",
   "searchCancel": "إلغاء",
   "searchNoResultsTitle": "مفيش نتايج",
-  "searchNoResultsBody": "مفيش منشأة بالاسم ده. جرّب كلمة تانية.",
+  "searchNoResultsBody": "مفيش منشأة بالاسم ده. ممكن البحث بكلمة تانية.",
   "notifReminderBodyAt": "الحجز {code} بيبدأ {when}.",
   "@notifReminderBodyAt": {
     "placeholders": {
