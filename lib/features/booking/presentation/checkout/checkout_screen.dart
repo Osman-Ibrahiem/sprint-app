@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/shell/tab_reset.dart';
 import 'package:sprint/core/adaptive/adaptive_app_bar.dart';
 import 'package:sprint/core/adaptive/adaptive_back_button.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
@@ -62,7 +63,7 @@ class CheckoutScreen extends ConsumerStatefulWidget {
   ConsumerState<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
-class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
+class _CheckoutScreenState extends ConsumerState<CheckoutScreen> with TabReset {
   bool _starting = false;
   bool _refreshing = false;
   bool _leaving = false;
@@ -145,9 +146,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       JustConfirmed.mark(_id);
-      context.go(AppPaths.bookingConfirmed(_id));
+      // The ticket opens in the bookings tab; this screen stays behind in the
+      // facilities tab with nothing left to show.
+      leaveTab(AppPaths.bookingConfirmed(_id), resetTo: AppPaths.facilities);
     });
   }
+
+  void _goHome() => leaveTab(AppPaths.home, resetTo: AppPaths.facilities);
 
   @override
   Widget build(BuildContext context) {
@@ -181,13 +186,17 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 title: l10n.bookingDoneNotFoundTitle,
                 body: l10n.bookingDoneNotFoundBody,
                 actionLabel: l10n.backToHome,
-                onAction: () => context.go(AppPaths.home),
+                onAction: _goHome,
               ),
             ),
           ],
         );
       case CheckoutView.expired:
-        return ExpiredView(facilityId: widget.facilityId, summary: summary);
+        return ExpiredView(
+          facilityId: widget.facilityId,
+          summary: summary,
+          onHome: _goHome,
+        );
       case CheckoutView.processing:
         return ProcessingView(summary: summary!, remaining: remaining);
       case CheckoutView.awaiting:

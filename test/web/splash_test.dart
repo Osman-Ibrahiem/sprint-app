@@ -21,7 +21,12 @@ void main() {
   test('splash background is the light primary token in both themes', () {
     final primary = (colors['primary']!['light'] as String).toLowerCase();
     expect(html.toLowerCase(), contains('background: $primary;'));
-    expect(html, isNot(contains('prefers-color-scheme: dark')));
+    // The page's style has no dark variant; only the bars' script asks.
+    final style = html.substring(
+      html.indexOf('<style>'),
+      html.indexOf('</style>'),
+    );
+    expect(style, isNot(contains('prefers-color-scheme: dark')));
   });
 
   test('splash shows the bare 88px volt bolt of the logo file, no tile', () {
@@ -36,6 +41,22 @@ void main() {
     expect(html, contains('d="$path" fill="$volt"'));
     expect(html, contains('width: 88px; height: 88px;'));
     expect(html, isNot(contains('<rect')));
+  });
+
+  test('the browser bars have the app background from the start', () {
+    // One theme-color tag, the one the engine updates; the page background
+    // copies it, and nothing blue is `fixed`: Safari would keep that blue.
+    final bg = colors['bg']!;
+    expect('name="theme-color"'.allMatches(html), hasLength(1));
+    expect(
+      html,
+      contains(
+        '<meta id="flutterweb-theme" name="theme-color" '
+        'content="${bg['light']}">',
+      ),
+    );
+    expect(html, contains("content = '${bg['dark']}'"));
+    expect(html, isNot(contains('position: fixed;')));
   });
 
   test('connections to the engine CDN are opened early', () {

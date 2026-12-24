@@ -128,6 +128,8 @@ Future<T?> showSprintPanel<T>({
 }) {
   return showModalBottomSheet<T>(
     context: context,
+    // Over the tab bar too: a tab must not work under a sheet.
+    useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     elevation: 0,

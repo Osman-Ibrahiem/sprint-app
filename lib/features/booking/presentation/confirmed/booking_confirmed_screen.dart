@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/shell/tab_reset.dart';
 import 'package:sprint/core/adaptive/adaptive_app_bar.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/directional_icon.dart';
@@ -52,8 +53,8 @@ class BookingConfirmedScreen extends ConsumerStatefulWidget {
       _BookingConfirmedScreenState();
 }
 
-class _BookingConfirmedScreenState
-    extends ConsumerState<BookingConfirmedScreen> {
+class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
+    with TabReset {
   bool _redirected = false;
 
   /// Whether this booking just became confirmed in this session (H7).
@@ -66,6 +67,9 @@ class _BookingConfirmedScreenState
       _fresh = JustConfirmed.take(widget.bookingId);
     }
   }
+
+  /// The bookings tab shows the list next, not this ticket again.
+  void _goHome() => leaveTab(AppPaths.home, resetTo: AppPaths.bookings);
 
   void _redirect(String location) {
     if (_redirected) return;
@@ -151,7 +155,7 @@ class _BookingConfirmedScreenState
       label: l10n.backToHome,
       variant: SprintButtonVariant.ghost,
       expand: true,
-      onPressed: () => context.go(AppPaths.home),
+      onPressed: _goHome,
     );
 
     return Column(
@@ -299,7 +303,7 @@ class _BookingConfirmedScreenState
             title: l10n.bookingDoneNotFoundTitle,
             body: l10n.bookingDoneNotFoundBody,
             actionLabel: l10n.backToHome,
-            onAction: () => context.go(AppPaths.home),
+            onAction: _goHome,
           ),
         ),
       ],

@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/adaptive/adaptive_app_bar.dart';
+import 'package:sprint/core/adaptive/adaptive_back_button.dart';
 
 import '../../helpers/adaptive_harness.dart';
 
@@ -25,8 +26,16 @@ void main() {
     if (isApple(platform)) {
       expect(find.byType(CupertinoNavigationBar), findsOneWidget);
       expect(find.byType(AppBar), findsNothing);
-      // Chevron back button.
-      expect(find.byType(CupertinoNavigationBarBackButton), findsOneWidget);
+      // Our chevron, the one every other screen has, not the bar's blue one.
+      expect(find.byType(AdaptiveBackButton), findsOneWidget);
+      expect(find.byType(CupertinoNavigationBarBackButton), findsNothing);
+      // Dark clock and battery on the white bar (Light).
+      expect(
+        tester
+            .widget<CupertinoNavigationBar>(find.byType(CupertinoNavigationBar))
+            .brightness,
+        Brightness.light,
+      );
     } else {
       final bar = tester.widget<AppBar>(find.byType(AppBar));
       expect(bar.centerTitle, isFalse, reason: 'title sits at the start');

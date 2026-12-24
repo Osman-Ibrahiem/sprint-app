@@ -82,7 +82,9 @@ class AccountGatePrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
+    // The sheet sits at the bottom, away from the clock.
     final content = SafeArea(
+      top: false,
       child: Padding(
         padding: const EdgeInsetsDirectional.all(SprintSpacing.space5),
         child: Column(

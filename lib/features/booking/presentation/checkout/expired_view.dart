@@ -21,11 +21,13 @@ class ExpiredView extends StatelessWidget {
   const ExpiredView({
     required this.facilityId,
     required this.summary,
+    required this.onHome,
     super.key,
   });
 
   final String facilityId;
   final BookingSummaryView? summary;
+  final VoidCallback onHome;
 
   static const titleKey = ValueKey<String>('expired-title');
   static const pickAnotherKey = ValueKey<String>('expired-pick-another');
@@ -97,7 +99,7 @@ class ExpiredView extends StatelessWidget {
                         key: homeKey,
                         label: l10n.backToHome,
                         variant: SprintButtonVariant.ghost,
-                        onPressed: () => context.go(AppPaths.home),
+                        onPressed: onHome,
                       ),
                     ],
                   ),

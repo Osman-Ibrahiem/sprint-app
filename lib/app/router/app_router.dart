@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/router/sprint_page.dart';
 import 'package:sprint/app/shell/adaptive_shell.dart';
 import 'package:sprint/app/shell/placeholders/not_found_screen.dart';
 import 'package:sprint/core/providers/session_provider.dart';
@@ -87,7 +88,7 @@ GoRouter buildAppRouter({
       ...extraRoutes,
       // Outside the shell: back gesture and app bar follow the platform
       // (contracts/routes.md rule 6). A signed-in person is redirected away.
-      GoRoute(
+      SprintRoute(
         path: AppPaths.signIn,
         name: AppRouteNames.signIn,
         builder: (context, state) => SignInScreen(
@@ -95,13 +96,13 @@ GoRouter buildAppRouter({
           gate: state.extra is GateExtra,
         ),
       ),
-      GoRoute(
+      SprintRoute(
         path: AppPaths.forgotPassword,
         name: AppRouteNames.forgotPassword,
         builder: (context, state) =>
             ForgotPasswordScreen(from: state.uri.queryParameters['from']),
       ),
-      GoRoute(
+      SprintRoute(
         path: AppPaths.resetPassword,
         name: AppRouteNames.resetPassword,
         redirect: (context, state) =>
@@ -116,7 +117,7 @@ GoRouter buildAppRouter({
               : null,
         ),
       ),
-      GoRoute(
+      SprintRoute(
         path: AppPaths.signUp,
         name: AppRouteNames.signUp,
         builder: (context, state) => SignUpScreen(
@@ -124,7 +125,7 @@ GoRouter buildAppRouter({
           gate: state.extra is GateExtra,
         ),
       ),
-      GoRoute(
+      SprintRoute(
         path: AppPaths.confirmEmail,
         name: AppRouteNames.confirmEmail,
         // Nothing to confirm without the address the code went to.
@@ -157,26 +158,28 @@ GoRouter buildAppRouter({
           routes: d.subRoutes,
         ),
       // Outside the shell and out of navigation; reached from Profile.
-      GoRoute(
+      SprintRoute(
         path: AppPaths.demo,
         name: AppRouteNames.demo,
         builder: (context, state) => DemoScreen(showToolLinks: demoTools),
       ),
       if (demoTools)
-        GoRoute(
+        SprintRoute(
           path: AppPaths.demoMailbox,
           name: AppRouteNames.demoMailbox,
           builder: (context, state) => const MailboxScreen(),
         ),
       if (demoTools)
-        GoRoute(
+        SprintRoute(
           path: AppPaths.demoComponents,
           name: AppRouteNames.demoComponents,
           builder: (context, state) => const ComponentGalleryScreen(),
         ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) =>
-            AdaptiveShell(navigationShell: shell, destinations: list),
+        pageBuilder: (context, state, shell) => SprintPage<Object?>.of(
+          state,
+          child: AdaptiveShell(navigationShell: shell, destinations: list),
+        ),
         branches: [
           for (final d in list)
             StatefulShellBranch(

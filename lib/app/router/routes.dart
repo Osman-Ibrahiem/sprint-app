@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sprint/app/router/sprint_page.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/app/shell/placeholders/no_access_screen.dart';
 import 'package:sprint/features/notifications/presentation/notifications_screen.dart';
@@ -215,7 +216,7 @@ class RouteAccess {
 
 /// A route with an access rule. The router's redirect reads [access]; the
 /// body shows `NoAccessScreen` for a signed-in person without the section.
-class GatedRoute extends GoRoute {
+class GatedRoute extends SprintRoute {
   GatedRoute({
     required super.path,
     super.name,
@@ -223,6 +224,7 @@ class GatedRoute extends GoRoute {
     this.access = RouteAccess.open,
     super.routes,
     super.redirect,
+    super.besideList,
   }) : super(
          builder: (context, state) => access.requiredSection == null
              ? builder(context, state)
@@ -292,15 +294,17 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     label: (l) => l.navFacilities,
     builder: FacilitiesScreen.new,
     subRoutes: [
-      GoRoute(
+      SprintRoute(
         path: ':id',
         name: AppRouteNames.facilityDetails,
+        besideList: true,
         builder: (context, state) =>
             FacilitiesScreen(selectedId: state.pathParameters['id']),
         routes: [
-          GoRoute(
+          SprintRoute(
             path: 'schedule',
             name: AppRouteNames.facilitySchedule,
+            besideList: true,
             builder: (context, state) {
               final id = state.pathParameters['id']!;
               final selection = ScheduleSelection.fromQuery(
@@ -321,6 +325,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
               GatedRoute(
                 path: 'summary',
                 name: AppRouteNames.bookingSummary,
+                besideList: true,
                 access: const RouteAccess(requiresAccount: true),
                 redirect: _needsCompleteSelection,
                 builder: (context, state) {
@@ -398,6 +403,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
       GatedRoute(
         path: ':bookingId',
         name: AppRouteNames.bookingDetails,
+        besideList: true,
         access: const RouteAccess(requiresAccount: true),
         builder: (context, state) {
           final id = state.pathParameters['bookingId']!;

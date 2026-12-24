@@ -8,10 +8,12 @@ import 'package:sprint/core/widgets/slot_chip/slot_state.dart' as chip;
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/booking_repository.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
+import 'package:sprint/features/booking/presentation/bookings/my_bookings_screen.dart';
 import 'package:sprint/features/booking/presentation/checkout/checkout_screen.dart';
 import 'package:sprint/features/booking/presentation/confirmed/booking_confirmed_screen.dart';
 import 'package:sprint/features/booking/presentation/schedule/selection_bar.dart';
 import 'package:sprint/features/booking/presentation/summary/booking_summary_screen.dart';
+import 'package:sprint/features/catalogue/presentation/facilities/facility_list_view.dart';
 import 'package:sprint/features/payments/domain/payment.dart';
 import 'package:sprint/features/payments/presentation/fake_gateway_screen.dart';
 
@@ -102,6 +104,38 @@ void main() {
           .where((n) => n.type == 'booking.confirmed' && n.payload['code'] == b.code),
       hasLength(1),
     );
+
+    // "الرجوع للرئيسية", then the bookings tab: the list, not this ticket
+    // without a tab bar.
+    await tester.tap(find.byKey(BookingConfirmedScreen.homeKey));
+    await tester.pumpAndSettle();
+    expect(currentPath(tester), AppPaths.home);
+    await tester.tap(find.text(ar.navBookings));
+    await tester.pumpAndSettle();
+    expect(currentPath(tester), AppPaths.bookings);
+    expect(find.byType(BookingConfirmedScreen), findsNothing);
+    expect(find.byType(MyBookingsScreen), findsOneWidget);
+
+    // The facilities tab still holds the finished checkout: coming back to it
+    // starts again from the list, never the empty loading screen.
+    routerOf(tester).go(AppPaths.home);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ar.navFacilities));
+    await tester.pumpAndSettle();
+    expect(currentPath(tester), AppPaths.facilities);
+    expect(find.byType(CheckoutScreen), findsNothing);
+    expect(find.byType(FacilityListView), findsOneWidget);
+    expect(find.text(ar.navBookings), findsOneWidget);
+
+    // Leaving a ticket for home and opening another booking from there shows
+    // that booking, not the list.
+    routerOf(tester).go(AppPaths.bookingConfirmed(b.id));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(BookingConfirmedScreen.homeKey));
+    await tester.pumpAndSettle();
+    routerOf(tester).go(AppPaths.bookingDetails('bk-09'));
+    await tester.pumpAndSettle();
+    expect(currentPath(tester), AppPaths.bookingDetails('bk-09'));
 
     // For everyone else the place is gone.
     await containerOf(tester)

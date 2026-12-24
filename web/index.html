@@ -11,7 +11,13 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="حجز ودفع المنشآت الرياضية بجامعة طنطا إلكترونيًا.">
-  <meta name="theme-color" content="#2445e0">
+  <!--
+    The browser's bars: the app's background, `bg` in Light; the script at the
+    top of the body changes it for Dark. The id is the one the Flutter engine
+    looks for, so it updates this tag: with a second one the browser would keep
+    the first.
+  -->
+  <meta id="flutterweb-theme" name="theme-color" content="#f6f7fb">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -46,8 +52,10 @@
   -->
   <style>
     html, body { margin: 0; height: 100%; }
+    /* Not `fixed`: Safari takes the colour of its bars from fixed elements at
+       the edges, and keeps this blue after the splash is gone. */
     #sprint-splash {
-      position: fixed; inset: 0; z-index: 1;
+      position: absolute; inset: 0; z-index: 1;
       display: flex; align-items: center; justify-content: center;
       background: #2445e0;
     }
@@ -61,6 +69,30 @@
   </style>
 </head>
 <body>
+  <script>
+    // The browser's bars take the app's background (the `bg` token) from the
+    // first moment, never the splash blue: Safari tints them from the page
+    // while it loads and often misses a later change. Then they follow the
+    // tag, which the engine updates (or replaces) with the app's own theme.
+    (function () {
+      function bars() { return document.getElementById('flutterweb-theme'); }
+      function paint() {
+        var tag = bars();
+        if (!tag) return;
+        document.documentElement.style.backgroundColor = tag.content;
+        document.body.style.backgroundColor = tag.content;
+      }
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        bars().content = '#0b0f1a';
+      }
+      paint();
+      if (!window.MutationObserver) return;
+      new MutationObserver(paint).observe(document.head, {
+        childList: true, subtree: true,
+        attributes: true, attributeFilter: ['content']
+      });
+    })();
+  </script>
   <div id="sprint-splash" role="status" aria-label="سبرنت">
     <svg viewBox="130 130 764 764" aria-hidden="true" focusable="false">
       <path d="M519.6 243.7 C548.4 212.0 563.4 220.0 552.8 261.6 L521.7 384.0 C513.1 418.1 534.8 446.0 570.0 446.0 L728.0 446.0 C772.0 446.0 783.8 472.7 754.2 505.2 L504.4 780.3 C475.6 812.0 460.6 804.0 471.2 762.4 L502.3 640.0 C510.9 605.9 489.2 578.0 454.0 578.0 L296.0 578.0 C252.0 578.0 240.2 551.3 269.8 518.8Z" fill="#d4f536"/>

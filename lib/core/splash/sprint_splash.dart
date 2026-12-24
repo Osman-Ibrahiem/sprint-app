@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sprint/core/adaptive/is_web.dart';
+import 'package:sprint/core/theme/system_bars.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
@@ -217,118 +219,126 @@ class _SprintSplashState extends State<SprintSplash>
     // splash sits above the Navigator, outside any Scaffold).
     return Material(
       type: MaterialType.transparency,
-      child: ColoredBox(
-        color: bg,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final centerY = box.maxHeight / 2;
-            final top3 =
-                centerY - SprintSplash.boltSize / 2 - SprintSplash._boltRise;
-            return AnimatedBuilder(
-              animation: _intro,
-              builder: (context, _) {
-                final move = _span(
-                  0,
-                  SprintMotion.durationSlow.inMilliseconds.toDouble(),
-                  SprintMotion.easeEnter,
-                );
-                final content = _span(
-                  SprintMotion.durationSlow.inMilliseconds.toDouble(),
-                  (SprintMotion.durationSlow + SprintMotion.durationBase)
-                      .inMilliseconds
-                      .toDouble(),
-                  Curves.linear,
-                );
-                final boltTop =
-                    centerY -
-                    SprintSplash.boltSize / 2 -
-                    SprintSplash._boltRise * move;
-                final wordmarkTop =
-                    top3 + SprintSplash.boltSize + SprintSplash._wordmarkGap;
-                // The wordmark starts at 40% and settles 10px lower than step 3.
-                final wordmarkOpacity =
-                    math.min(1.0, move * 8) * 0.4 + 0.6 * move;
-                final wordmarkShift = 10 * (1 - move);
-                return Stack(
-                  children: [
-                    Positioned(
-                      top: boltTop,
-                      left: 0,
-                      right: 0,
-                      child: Center(
-                        child: SvgPicture.asset(
-                          SprintSplash.markAsset,
-                          width: SprintSplash.boltSize,
-                          height: SprintSplash.boltSize,
-                          excludeFromSemantics: true,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: wordmarkTop + wordmarkShift,
-                      left: 0,
-                      right: 0,
-                      child: Opacity(
-                        opacity: wordmarkOpacity,
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.appName,
-                            textAlign: TextAlign.center,
-                            style: text.display,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        // White clock and battery on the brand blue. In a browser the bars
+        // keep the app's colour: Safari can hold on to a blue it saw once.
+        value: SystemBars.styleFor(
+          Brightness.dark,
+          color: runsInBrowser ? context.colors.bg : Colors.transparent,
+        ),
+        child: ColoredBox(
+          color: bg,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final centerY = box.maxHeight / 2;
+              final top3 =
+                  centerY - SprintSplash.boltSize / 2 - SprintSplash._boltRise;
+              return AnimatedBuilder(
+                animation: _intro,
+                builder: (context, _) {
+                  final move = _span(
+                    0,
+                    SprintMotion.durationSlow.inMilliseconds.toDouble(),
+                    SprintMotion.easeEnter,
+                  );
+                  final content = _span(
+                    SprintMotion.durationSlow.inMilliseconds.toDouble(),
+                    (SprintMotion.durationSlow + SprintMotion.durationBase)
+                        .inMilliseconds
+                        .toDouble(),
+                    Curves.linear,
+                  );
+                  final boltTop =
+                      centerY -
+                      SprintSplash.boltSize / 2 -
+                      SprintSplash._boltRise * move;
+                  final wordmarkTop =
+                      top3 + SprintSplash.boltSize + SprintSplash._wordmarkGap;
+                  // The wordmark starts at 40% and settles 10px lower than step 3.
+                  final wordmarkOpacity =
+                      math.min(1.0, move * 8) * 0.4 + 0.6 * move;
+                  final wordmarkShift = 10 * (1 - move);
+                  return Stack(
+                    children: [
+                      Positioned(
+                        top: boltTop,
+                        left: 0,
+                        right: 0,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            SprintSplash.markAsset,
+                            width: SprintSplash.boltSize,
+                            height: SprintSplash.boltSize,
+                            excludeFromSemantics: true,
                           ),
                         ),
                       ),
-                    ),
-                    Positioned(
-                      top: wordmarkTop + 44 + SprintSplash._taglineGap,
-                      left: 0,
-                      right: 0,
-                      child: Opacity(
-                        opacity: content,
-                        child: Text(
-                          l10n.splashTagline,
-                          textAlign: TextAlign.center,
-                          style: text.body,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      // Always at the bottom, above the caption (Osman's call).
-                      bottom: SprintSplash.loaderBottom,
-                      left: 0,
-                      right: 0,
-                      child: Opacity(
-                        opacity: content,
-                        child: ExcludeSemantics(
-                          child: Center(
-                            child: _LaneLoader(
-                              key: SprintSplash.loaderKey,
-                              animation: _loader,
+                      Positioned(
+                        top: wordmarkTop + wordmarkShift,
+                        left: 0,
+                        right: 0,
+                        child: Opacity(
+                          opacity: wordmarkOpacity,
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.appName,
+                              textAlign: TextAlign.center,
+                              style: text.display,
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    Positioned(
-                      bottom: SprintSplash.captionBottom,
-                      left: 0,
-                      right: 0,
-                      child: Opacity(
-                        opacity: content,
-                        child: Text(
-                          l10n.splashCaption,
-                          key: SprintSplash.captionKey,
-                          textAlign: TextAlign.center,
-                          style: text.micro.copyWith(color: soft),
+                      Positioned(
+                        top: wordmarkTop + 44 + SprintSplash._taglineGap,
+                        left: 0,
+                        right: 0,
+                        child: Opacity(
+                          opacity: content,
+                          child: Text(
+                            l10n.splashTagline,
+                            textAlign: TextAlign.center,
+                            style: text.body,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
-            );
-          },
+                      Positioned(
+                        // Always at the bottom, above the caption (Osman's call).
+                        bottom: SprintSplash.loaderBottom,
+                        left: 0,
+                        right: 0,
+                        child: Opacity(
+                          opacity: content,
+                          child: ExcludeSemantics(
+                            child: Center(
+                              child: _LaneLoader(
+                                key: SprintSplash.loaderKey,
+                                animation: _loader,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        bottom: SprintSplash.captionBottom,
+                        left: 0,
+                        right: 0,
+                        child: Opacity(
+                          opacity: content,
+                          child: Text(
+                            l10n.splashCaption,
+                            key: SprintSplash.captionKey,
+                            textAlign: TextAlign.center,
+                            style: text.micro.copyWith(color: soft),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );

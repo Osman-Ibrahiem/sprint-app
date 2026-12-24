@@ -60,6 +60,8 @@ Future<T?> showSprintSheet<T>({
     case AdaptiveStyle.android:
       return showModalBottomSheet<T>(
         context: context,
+        // Over the tab bar too, as on iOS: a tab must not work under a sheet.
+        useRootNavigator: true,
         isScrollControlled: builder != null,
         showDragHandle: true,
         builder: (ctx) => CallbackShortcuts(

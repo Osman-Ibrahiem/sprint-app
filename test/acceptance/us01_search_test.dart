@@ -4,6 +4,7 @@ import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/features/catalogue/presentation/search/search_field.dart';
+import 'package:sprint/features/catalogue/presentation/search/search_providers.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -47,8 +48,14 @@ void main() {
     await t.pumpAndSettle();
     routerOf(t).go(AppPaths.facilities);
     await t.pumpAndSettle();
-    await t.tap(find.byKey(SprintTextField.cancelKey), warnIfMissed: false);
-    expect(find.byType(FacilitySearchField), findsOneWidget);
+    // Back on the list the field is at rest, with the word still in it.
+    expect(find.byKey(SprintTextField.cancelKey), findsNothing);
+    await t.tap(find.byKey(SprintTextField.clearKey));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(TextField).first);
+    await t.pumpAndSettle();
+    expect(find.byKey(FacilitySearchField.recentsKey), findsOneWidget);
+    expect(containerOf(t).read(recentSearchesProvider), ['سباحة']);
   });
 
   testWidgets('?q= filters, typing writes it back, refresh and detail keep it',

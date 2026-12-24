@@ -26,6 +26,21 @@ final searchQueryProvider = NotifierProvider<SearchQuery, String>(
   SearchQuery.new,
 );
 
+/// Home's search field was tapped, so the field in Facilities takes the focus
+/// once it is on screen. `?focus=search` alone is read only when that field is
+/// first built, and the facilities tab stays alive after its first visit.
+class SearchFocusRequest extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void ask() => state = true;
+  void done() => state = false;
+}
+
+final searchFocusRequestProvider = NotifierProvider<SearchFocusRequest, bool>(
+  SearchFocusRequest.new,
+);
+
 /// The recent terms, live: `add` and `clear` write the device store and update
 /// every listener (the suggestions), so nothing needs a manual invalidate.
 class RecentSearches extends Notifier<List<String>> {
@@ -51,19 +66,18 @@ final recentSearchesProvider = NotifierProvider<RecentSearches, List<String>>(
 
 /// The filtered facilities with the search applied: names, type labels and
 /// owning units, open ones first by places available today.
-final searchedSummariesProvider = FutureProvider.autoDispose<
-  List<FacilitySummary>
->((ref) async {
-  final all = await ref.watch(facilitySummariesProvider.future);
-  final query = ref.watch(searchQueryProvider);
-  if (query.trim().isEmpty) return all;
-  final l10n = lookupAppLocalizations(ref.watch(localeProvider));
-  return FacilitySearch.filter(
-    all,
-    query,
-    typeLabelOf: (t) => typeLabelOf(t, l10n),
-  );
-});
+final searchedSummariesProvider =
+    FutureProvider.autoDispose<List<FacilitySummary>>((ref) async {
+      final all = await ref.watch(facilitySummariesProvider.future);
+      final query = ref.watch(searchQueryProvider);
+      if (query.trim().isEmpty) return all;
+      final l10n = lookupAppLocalizations(ref.watch(localeProvider));
+      return FacilitySearch.filter(
+        all,
+        query,
+        typeLabelOf: (t) => typeLabelOf(t, l10n),
+      );
+    });
 
 /// What the empty focused field offers: two most-booked facilities and the
 /// recent terms.

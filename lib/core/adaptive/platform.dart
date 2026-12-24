@@ -21,13 +21,22 @@ AdaptiveStyle adaptiveStyleFor(TargetPlatform platform, {required bool isWeb}) {
     TargetPlatform.macOS => isWeb ? AdaptiveStyle.desktop : AdaptiveStyle.apple,
     TargetPlatform.windows ||
     TargetPlatform.linux ||
-    TargetPlatform.fuchsia =>
-      AdaptiveStyle.desktop,
+    TargetPlatform.fuchsia => AdaptiveStyle.desktop,
   };
 }
 
 AdaptiveStyle adaptiveStyleOf(BuildContext context) =>
     adaptiveStyleFor(Theme.of(context).platform, isWeb: kIsWeb);
+
+/// Whether pages slide in and can be swiped or predicted back: iOS and Android
+/// apps. The browser has its own back gesture, and the web and desktop change
+/// pages with no transition (`adaptive.md`).
+bool hasPageTransitions(BuildContext context) =>
+    !kIsWeb &&
+    switch (Theme.of(context).platform) {
+      TargetPlatform.iOS || TargetPlatform.android => true,
+      _ => false,
+    };
 
 /// For code that has no [BuildContext], such as `preferredSize`.
 AdaptiveStyle adaptiveStyleOfHost() =>
