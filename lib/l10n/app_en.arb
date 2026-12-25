@@ -204,6 +204,7 @@
   "dayToday": "Today",
   "dayTodayShort": "Today",
   "dayHasRoom": "Places available",
+  "dayNoRoom": "No places available",
   "dayClosed": "Closed",
   "daySpoken": "Day {day}, {state}",
   "statusSpoken": "Status: {status}",

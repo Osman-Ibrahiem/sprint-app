@@ -474,6 +474,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dayHasRoom => 'فيه أماكن';
 
   @override
+  String get dayNoRoom => 'مفيش أماكن';
+
+  @override
   String get dayClosed => 'مقفول';
 
   @override

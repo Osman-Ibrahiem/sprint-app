@@ -339,6 +339,23 @@ void main() {
     }
   });
 
+  for (final (lang, room, noRoom, available) in [
+    ('ar', 'فيه أماكن', 'مفيش أماكن', 'متاح'),
+    ('en', 'Places available', 'No places available', ', Available'),
+  ]) {
+    testWidgets('a day with no places is never spoken as available ($lang)', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      // Seven days: the first (today) and the third have no places.
+      await pump(tester, week(firstHasRoom: false), locale: Locale(lang));
+      expect(find.bySemanticsLabel(RegExp('$noRoom\$')), findsNWidgets(2));
+      expect(find.bySemanticsLabel(RegExp('[،,] $room\$')), findsNWidgets(5));
+      expect(find.bySemanticsLabel(RegExp('$available\$')), findsNothing);
+      handle.dispose();
+    });
+  }
+
   testWidgets('a closed day is not pressable and is spoken "مقفول"', (
     tester,
   ) async {
