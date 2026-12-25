@@ -20,6 +20,17 @@ const seedInsideCutoffBookingId = 'bk-y01';
 /// The demo booker's own cancel, with its refund (US-13).
 const seedOwnerCancelledBookingId = 'bk-y02';
 
+/// [t] itself on the hour, otherwise the next whole hour. Cairo is a whole
+/// number of hours from UTC, so this is the hour on its clocks too.
+DateTime _wholeHourFrom(DateTime t) {
+  const hour = Duration.microsecondsPerHour;
+  final us = t.microsecondsSinceEpoch;
+  return DateTime.fromMicrosecondsSinceEpoch(
+    (us + hour - 1) ~/ hour * hour,
+    isUtc: t.isUtc,
+  );
+}
+
 SeedBookingSet seedBooking007(DateTime now) {
   final today = CairoTime.toCairo(now);
   DateTime at(int days, int hour) =>
@@ -118,11 +129,13 @@ SeedBookingSet seedBooking007(DateTime now) {
     }
   }
 
-  // bk-y01: starts in an hour, inside any cutoff.
+  // bk-y01: starts on the whole hour that is 30 to 90 minutes away, inside any
+  // cutoff. A booking at 12:34 would not look real.
+  final soon = _wholeHourFrom(now.add(const Duration(minutes: 30)));
   add(
     SeedIds.tennis1,
-    now.add(const Duration(hours: 1)),
-    now.add(const Duration(hours: 2)),
+    soon,
+    soon.add(const Duration(hours: 1)),
     BookingStatus.confirmed,
     55,
   );

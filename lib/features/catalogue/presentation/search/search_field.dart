@@ -43,6 +43,7 @@ class _State extends ConsumerState<FacilitySearchField> {
     _focus.addListener(() {
       if (widget.openFacilitiesOnFocus && _focus.hasFocus) {
         _focus.unfocus();
+        ref.read(searchFocusRequestProvider.notifier).ask();
         context.go('${AppPaths.facilities}?focus=search');
         return;
       }
@@ -57,8 +58,13 @@ class _State extends ConsumerState<FacilitySearchField> {
       } on Object {
         focus = null; // Shown without a router (tests, previews).
       }
-      if (focus == 'search') _focus.requestFocus();
+      if (focus == 'search') _takeFocus();
     });
+  }
+
+  void _takeFocus() {
+    ref.read(searchFocusRequestProvider.notifier).done();
+    _focus.requestFocus();
   }
 
   bool _addressRead = false;
@@ -66,6 +72,15 @@ class _State extends ConsumerState<FacilitySearchField> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // The tab was already open: it comes back on screen with the request.
+    final shown = TickerMode.valuesOf(context).enabled;
+    if (shown && !widget.openFacilitiesOnFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !ref.read(searchFocusRequestProvider)) return;
+        // Not the list of a details page that is on its way out.
+        if (ModalRoute.of(context)?.isCurrent ?? true) _takeFocus();
+      });
+    }
     if (_addressRead) return;
     _addressRead = true;
     // `?q=` in the address fills the field and the filter (refresh, shared
@@ -96,7 +111,8 @@ class _State extends ConsumerState<FacilitySearchField> {
     }
   }
 
-  /// Writes the text to `?q=` with replace, so typing never fills history.
+  /// Writes the text to `?q=` without a browser history entry, so one press
+  /// of Back leaves the search instead of undoing it letter by letter.
   void _writeAddress(String value) {
     try {
       final uri = GoRouterState.of(context).uri;
@@ -106,9 +122,12 @@ class _State extends ConsumerState<FacilitySearchField> {
       } else {
         params['q'] = value;
       }
-      context.replace(
-        uri.replace(queryParameters: params.isEmpty ? null : params).toString(),
-      );
+      // A new Uri: `replace` with no parameters would keep the old ones.
+      final location = Uri(
+        path: uri.path,
+        queryParameters: params.isEmpty ? null : params,
+      ).toString();
+      Router.neglect(context, () => context.replace(location));
     } on Object {
       // No router (tests, previews): the provider alone holds the text.
     }
@@ -123,35 +142,41 @@ class _State extends ConsumerState<FacilitySearchField> {
     final query = ref.watch(searchQueryProvider);
     final showSuggestions =
         !widget.openFacilitiesOnFocus && _focused && query.trim().isEmpty;
+    // Under another page the field gives up its focus, so coming back never
+    // opens the keyboard by itself.
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SprintTextField(
-          label: l10n.facilitiesSearchHint,
-          placeholder: l10n.facilitiesSearchPlaceholder,
-          showLabel: false,
-          type: SprintTextFieldType.search,
-          controller: _controller,
-          focusNode: _focus,
-          textInputAction: TextInputAction.search,
-          onChanged: (v) {
-            ref.read(searchQueryProvider.notifier).set(v);
-            _writeAddress(v);
-          },
-          onSubmitted: (v) {
-            if (v.trim().isNotEmpty) _remember(v);
-          },
-          onClear: () {
-            ref.read(searchQueryProvider.notifier).set('');
-            _writeAddress('');
-          },
-          cancelLabel: _focused ? l10n.searchCancel : null,
-          onCancel: () {
-            _controller.clear();
-            ref.read(searchQueryProvider.notifier).set('');
-            _writeAddress('');
-            _focus.unfocus();
-          },
+        ExcludeFocus(
+          excluding: covered,
+          child: SprintTextField(
+            label: l10n.facilitiesSearchHint,
+            placeholder: l10n.facilitiesSearchPlaceholder,
+            showLabel: false,
+            type: SprintTextFieldType.search,
+            controller: _controller,
+            focusNode: _focus,
+            textInputAction: TextInputAction.search,
+            onChanged: (v) {
+              ref.read(searchQueryProvider.notifier).set(v);
+              _writeAddress(v);
+            },
+            onSubmitted: (v) {
+              if (v.trim().isNotEmpty) _remember(v);
+            },
+            onClear: () {
+              ref.read(searchQueryProvider.notifier).set('');
+              _writeAddress('');
+            },
+            cancelLabel: _focused ? l10n.searchCancel : null,
+            onCancel: () {
+              _controller.clear();
+              ref.read(searchQueryProvider.notifier).set('');
+              _writeAddress('');
+              _focus.unfocus();
+            },
+          ),
         ),
         if (showSuggestions) _Suggestions(onPick: _apply),
       ],

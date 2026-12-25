@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:sprint/core/adaptive/adaptive_back_button.dart';
 import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_blur.g.dart';
@@ -38,11 +39,25 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
     final canPop = ModalRoute.of(context)?.canPop ?? false;
 
     if (adaptiveStyleOf(context) == AdaptiveStyle.apple) {
+      // The same back button on every screen: the bar's own one is blue, sits
+      // nearer the edge and adds a second, unnamed button for screen readers.
+      final back =
+          leading ??
+          (canPop
+              ? AdaptiveBackButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
+              : null);
       return _AppleBar(
         bar: CupertinoNavigationBar(
           middle: Text(title),
-          leading: leading,
-          automaticallyImplyLeading: leading == null && canPop,
+          leading: back,
+          automaticallyImplyLeading: false,
+          // The bar moves with its page; two bars can share a wide window.
+          transitionBetweenRoutes: false,
+          // The bar would read its transparent colour as dark and turn the
+          // clock and battery white on our white surface.
+          brightness: Theme.of(context).brightness,
           trailing: actions.isEmpty
               ? null
               : Row(mainAxisSize: MainAxisSize.min, children: actions),

@@ -300,9 +300,13 @@ class _SprintTextFieldState extends State<SprintTextField> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (widget.showLabel) ...[
-            Text(
-              widget.label,
-              style: context.text.label.copyWith(color: labelColor),
+            // The field already carries the label (and the error below) for
+            // screen readers; read here too, they would be heard twice.
+            ExcludeSemantics(
+              child: Text(
+                widget.label,
+                style: context.text.label.copyWith(color: labelColor),
+              ),
             ),
             const SizedBox(height: SprintSpacing.space1),
           ],
@@ -324,7 +328,6 @@ class _SprintTextFieldState extends State<SprintTextField> {
                 child: Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: SprintSpacing.space3,
-                    vertical: SprintSpacing.space2,
                   ),
                   child: Row(
                     children: [
@@ -336,7 +339,16 @@ class _SprintTextFieldState extends State<SprintTextField> {
                         ),
                         const SizedBox(width: SprintSpacing.space2),
                       ],
-                      Expanded(child: field),
+                      // Only the text is padded: the 48 targets beside it
+                      // would otherwise make their field taller than others.
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                            vertical: SprintSpacing.space2,
+                          ),
+                          child: field,
+                        ),
+                      ),
                       if (search && widget.onClear != null)
                         ListenableBuilder(
                           listenable: _controller,
@@ -382,10 +394,13 @@ class _SprintTextFieldState extends State<SprintTextField> {
                   const SizedBox(width: SprintSpacing.space1),
                 ],
                 Expanded(
-                  child: Text(
-                    hasError ? widget.error! : widget.helper!,
-                    style: context.text.caption.copyWith(
-                      color: hasError ? colors.danger : colors.inkMuted,
+                  child: ExcludeSemantics(
+                    excluding: hasError,
+                    child: Text(
+                      hasError ? widget.error! : widget.helper!,
+                      style: context.text.caption.copyWith(
+                        color: hasError ? colors.danger : colors.inkMuted,
+                      ),
                     ),
                   ),
                 ),

@@ -7,6 +7,7 @@ import 'package:sprint/core/scroll/sprint_scroll_behavior.dart';
 import 'package:sprint/core/splash/sprint_splash.dart';
 import 'package:sprint/core/theme/bold_text.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
+import 'package:sprint/core/theme/system_bars.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/theme/theme_mode_notifier.dart';
 import 'package:sprint/features/booking/presentation/providers/checkout_providers.dart';
@@ -68,7 +69,7 @@ class SprintApp extends ConsumerWidget {
           child: SprintSplashGate(
             enabled: showSplash,
             ready: ready,
-            child: child ?? const SizedBox.shrink(),
+            child: SystemBars(child: child ?? const SizedBox.shrink()),
           ),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:sprint/core/l10n/sprint_icon.dart';
 
 import 'package:flutter/material.dart';
@@ -74,119 +75,124 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
     final horizontal = size.isCompact;
     final showSelection = !size.isCompact;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Columns follow the list's own width, so a narrow pane never squeezes
-        // a card (FR-030).
-        final columns = horizontal
-            ? 1
-            : (constraints.maxWidth / _minColumnWidth).floor().clamp(1, 3);
-        return NotificationListener<ScrollEndNotification>(
-          onNotification: (_) {
-            _offsetStore.save(_controller.offset);
-            return false;
-          },
-          child: CustomScrollView(
-            controller: _controller,
-            slivers: [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: SprintSpacing.space4,
-                    end: SprintSpacing.space4,
-                    top: SprintSpacing.space4,
-                  ),
-                  child: RootHeader(
-                    title: Text(
-                      AppLocalizations.of(context).catalogueFacilitiesTitle,
-                      style: context.text.title,
-                    ),
-                  ),
-                ),
-              ),
-              const SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
-                    horizontal: SprintSpacing.space4,
-                  ),
-                  child: FacilitySearchField(),
-                ),
-              ),
-              const SliverToBoxAdapter(child: FacilityFilterBar()),
-              ...switch (summaries) {
-                AsyncData(:final value) when value.isEmpty => [
-                  const SliverToBoxAdapter(child: _Empty()),
-                ],
-                AsyncData(:final value) => [
-                  SliverPadding(
+    // The title starts under the clock, as on the other root screens.
+    return SafeArea(
+      bottom: false,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Columns follow the list's own width, so a narrow pane never squeezes
+          // a card (FR-030).
+          final columns = horizontal
+              ? 1
+              : (constraints.maxWidth / _minColumnWidth).floor().clamp(1, 3);
+          return NotificationListener<ScrollEndNotification>(
+            onNotification: (_) {
+              _offsetStore.save(_controller.offset);
+              return false;
+            },
+            child: CustomScrollView(
+              controller: _controller,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
                     padding: const EdgeInsetsDirectional.only(
                       start: SprintSpacing.space4,
                       end: SprintSpacing.space4,
-                      bottom: SprintSpacing.space8,
+                      top: SprintSpacing.space4,
                     ),
-                    sliver: SliverList.separated(
-                      itemCount: (value.length / columns).ceil(),
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: SprintSpacing.space4),
-                      itemBuilder: (context, row) => IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (var c = 0; c < columns; c++) ...[
-                              if (c > 0)
-                                const SizedBox(width: SprintSpacing.space4),
-                              Expanded(
-                                child: row * columns + c < value.length
-                                    ? _Card(
-                                        summary: value[row * columns + c],
-                                        session: session,
-                                        horizontal: horizontal,
-                                        selected:
-                                            showSelection &&
-                                            value[row * columns + c]
-                                                    .facility
-                                                    .id ==
-                                                widget.selectedId,
-                                      )
-                                    : const SizedBox.shrink(),
-                              ),
+                    child: RootHeader(
+                      title: Text(
+                        AppLocalizations.of(context).catalogueFacilitiesTitle,
+                        style: context.text.title,
+                      ),
+                    ),
+                  ),
+                ),
+                const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.symmetric(
+                      horizontal: SprintSpacing.space4,
+                    ),
+                    child: FacilitySearchField(),
+                  ),
+                ),
+                const SliverToBoxAdapter(child: FacilityFilterBar()),
+                ...switch (summaries) {
+                  AsyncData(:final value) when value.isEmpty => [
+                    const SliverToBoxAdapter(child: _Empty()),
+                  ],
+                  AsyncData(:final value) => [
+                    SliverPadding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: SprintSpacing.space4,
+                        end: SprintSpacing.space4,
+                        bottom: SprintSpacing.space8,
+                      ),
+                      sliver: SliverList.separated(
+                        itemCount: (value.length / columns).ceil(),
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: SprintSpacing.space4),
+                        itemBuilder: (context, row) => IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var c = 0; c < columns; c++) ...[
+                                if (c > 0)
+                                  const SizedBox(width: SprintSpacing.space4),
+                                Expanded(
+                                  child: row * columns + c < value.length
+                                      ? _Card(
+                                          summary: value[row * columns + c],
+                                          session: session,
+                                          horizontal: horizontal,
+                                          selected:
+                                              showSelection &&
+                                              value[row * columns + c]
+                                                      .facility
+                                                      .id ==
+                                                  widget.selectedId,
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-                AsyncError() => [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: CatalogueErrorView(
-                      onRetry: () => ref.invalidate(facilitySummariesProvider),
-                    ),
-                  ),
-                ],
-                _ => [
-                  SliverPadding(
-                    padding: const EdgeInsetsDirectional.all(
-                      SprintSpacing.space4,
-                    ),
-                    sliver: SliverList.separated(
-                      itemCount: 3,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: SprintSpacing.space4),
-                      itemBuilder: (_, _) => FacilityCard.loading(
-                        layout: horizontal
-                            ? FacilityCardLayout.horizontal
-                            : FacilityCardLayout.vertical,
+                  ],
+                  AsyncError() => [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: CatalogueErrorView(
+                        onRetry: () =>
+                            ref.invalidate(facilitySummariesProvider),
                       ),
                     ),
-                  ),
-                ],
-              },
-            ],
-          ),
-        );
-      },
+                  ],
+                  _ => [
+                    SliverPadding(
+                      padding: const EdgeInsetsDirectional.all(
+                        SprintSpacing.space4,
+                      ),
+                      sliver: SliverList.separated(
+                        itemCount: 3,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: SprintSpacing.space4),
+                        itemBuilder: (_, _) => FacilityCard.loading(
+                          layout: horizontal
+                              ? FacilityCardLayout.horizontal
+                              : FacilityCardLayout.vertical,
+                        ),
+                      ),
+                    ),
+                  ],
+                },
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
