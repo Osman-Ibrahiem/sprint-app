@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayHasRoom => 'Places available';
 
   @override
+  String get dayNoRoom => 'No places available';
+
+  @override
   String get dayClosed => 'Closed';
 
   @override

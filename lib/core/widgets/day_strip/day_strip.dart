@@ -396,7 +396,7 @@ class _DayItem extends StatelessWidget {
         ? l10n.dayClosed
         : day.hasAvailability
         ? l10n.dayHasRoom
-        : l10n.slotAvailableWord;
+        : l10n.dayNoRoom;
     // Screen readers always hear the full name, whatever fits on screen.
     final spoken = l10n.daySpoken(
       isToday ? l10n.dayToday : format.dayStripName(day.date),

@@ -208,6 +208,7 @@
   "dayToday": "النهارده",
   "dayTodayShort": "اليوم",
   "dayHasRoom": "فيه أماكن",
+  "dayNoRoom": "مفيش أماكن",
   "dayClosed": "مقفول",
   "daySpoken": "يوم {day}، {state}",
   "statusSpoken": "الحالة: {status}",

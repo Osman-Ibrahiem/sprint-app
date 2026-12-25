@@ -908,6 +908,12 @@ abstract class AppLocalizations {
   /// **'فيه أماكن'**
   String get dayHasRoom;
 
+  /// No description provided for @dayNoRoom.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش أماكن'**
+  String get dayNoRoom;
+
   /// No description provided for @dayClosed.
   ///
   /// In ar, this message translates to:
