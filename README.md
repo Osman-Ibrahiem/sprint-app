@@ -41,7 +41,7 @@ dart run build_runner build --delete-conflicting-outputs
 flutter gen-l10n
 ```
 
-`docs/design-system/tokens.json` is the source of truth for tokens; change it first, then regenerate.
+The code is still generated from `docs/design-system/tokens.json` (v1). The adopted design is [`docs/design-system-v2/`](docs/design-system-v2/README.md), and the move is planned step by step in its [`handoff.md`](docs/design-system-v2/handoff.md).
 
 ## Check
 
@@ -66,7 +66,7 @@ CI runs the same three checks on every pull request into `develop` and `main`, a
 | `lib/app/` | App, router, adaptive shell, placeholders |
 | `lib/core/` | Tokens, theme, l10n, adaptive controls, time, seed data, providers |
 | `lib/features/` | Feature-first domain, data and presentation (settings, catalogue, identity, booking, payments, ...) |
-| `docs/` | BRD, decisions, design system |
+| `docs/` | BRD, decisions, design system (`design-system-v2/` is the adopted one, `design-system/` is what the code still runs on) |
 | `specs/` | Spec Kit specs, plans and tasks |
 
 ## Hiding reviewer tools
