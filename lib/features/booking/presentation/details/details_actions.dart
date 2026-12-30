@@ -55,7 +55,7 @@ class DetailsActions extends ConsumerWidget {
             SprintButton(
               key: cancelKey,
               label: l10n.bookingDetailsCancel,
-              variant: SprintButtonVariant.ghost,
+              variant: SprintButtonVariant.text,
               expand: true,
               onPressed: cancel,
             ),

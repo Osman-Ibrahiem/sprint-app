@@ -259,7 +259,7 @@ class _Body extends StatelessWidget {
             SprintButton(
               key: ReceiptScreen.shareKey,
               label: l10n.receiptShare,
-              variant: SprintButtonVariant.ghost,
+              variant: SprintButtonVariant.text,
               expand: true,
               onPressed: () => onShare(doc),
             ),

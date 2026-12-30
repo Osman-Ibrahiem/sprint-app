@@ -94,7 +94,7 @@ class SprintToast extends StatelessWidget {
                   const SizedBox(width: SprintSpacing.space2),
                   SprintButton(
                     label: actionLabel!,
-                    variant: SprintButtonVariant.ghost,
+                    variant: SprintButtonVariant.text,
                     size: SprintButtonSize.sm,
                     onPressed: onAction,
                   ),

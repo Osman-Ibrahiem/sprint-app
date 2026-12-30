@@ -377,7 +377,7 @@ class _DetailBody extends ConsumerWidget {
                 SprintButton(
                   key: VerificationRequestDetail.rejectKey,
                   label: l10n.verifRevReject,
-                  variant: SprintButtonVariant.secondary,
+                  variant: SprintButtonVariant.danger,
                   icon: const SprintButtonIcon(PhosphorIconsRegular.x),
                   onPressed: busy ? null : onReject,
                 ),

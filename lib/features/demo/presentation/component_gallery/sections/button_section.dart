@@ -77,7 +77,7 @@ class ButtonSection extends StatelessWidget {
               ),
               SprintButton(
                 label: l10n.galleryButtonSection,
-                variant: SprintButtonVariant.secondary,
+                variant: SprintButtonVariant.surface,
                 icon: const SprintButtonIcon(
                   Icons.arrow_forward,
                   position: SprintButtonIconPosition.end,

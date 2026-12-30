@@ -264,7 +264,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     SprintButton(
                       key: SignUpScreen.takenSignInKey,
                       label: l10n.signInButton,
-                      variant: SprintButtonVariant.ghost,
+                      variant: SprintButtonVariant.text,
                       onPressed: () => context.pushReplacement(
                         AppPaths.keepingFrom(AppPaths.signIn, widget.from),
                         extra: widget.gate ? const GateExtra() : null,
@@ -273,7 +273,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     SprintButton(
                       key: SignUpScreen.takenResetKey,
                       label: l10n.signInForgot,
-                      variant: SprintButtonVariant.ghost,
+                      variant: SprintButtonVariant.text,
                       onPressed: () => context.push(
                         AppPaths.keepingFrom(
                           AppPaths.forgotPassword,
@@ -292,7 +292,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ),
           SprintButton(
             label: l10n.signInButton,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             onPressed: _loading
                 ? null
                 : () => context.pushReplacement(

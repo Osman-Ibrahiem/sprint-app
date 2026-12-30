@@ -34,6 +34,8 @@
   --warning-soft: #f1f4f4;
   --danger: #a50d2d;
   --danger-soft: #fde7ec;
+  --danger-soft-hover: #fbd5dd;
+  --danger-soft-pressed: #f8c2cd;
   --danger-hover: #910b27;
   --danger-pressed: #7c0921;
   --on-danger: #ffffff;
@@ -107,6 +109,8 @@
   --warning-soft: #222c2e;
   --danger: #ffb3c1;
   --danger-soft: #3d1820;
+  --danger-soft-hover: #4c202a;
+  --danger-soft-pressed: #5c2935;
   --danger-hover: #ffc4cf;
   --danger-pressed: #ffd5dd;
   --on-danger: #3d1820;
@@ -180,6 +184,8 @@
   --warning-soft: #222c2e;
   --danger: #ffb3c1;
   --danger-soft: #3d1820;
+  --danger-soft-hover: #4c202a;
+  --danger-soft-pressed: #5c2935;
   --danger-hover: #ffc4cf;
   --danger-pressed: #ffd5dd;
   --on-danger: #3d1820;
@@ -238,7 +244,8 @@
   --radius-full: 999px;
   --control-height-lg: 56px;
   --control-height: 48px;
-  --control-height-sm: 36px;
+  --control-height-sm: 44px;
+  --code-box-height: 60px;
   --field-height: 50px;
   --slot-height: 56px;
   --day-width: 47px;
@@ -268,7 +275,7 @@
   --bp-expanded: 840px;
   --bp-large: 1200px;
   --blur-bar: 10px;
-  --opacity-pressed: 0.7;
+  --opacity-pressed: 0.55;
   --opacity-ripple: 0.4;
   --stroke-hairline: 1px;
   --font-heading: "Cairo", system-ui, sans-serif;
@@ -287,11 +294,15 @@
   --type-body: 400 14px/23px var(--font-text);
   --type-body-strong: 700 15px/24px var(--font-text);
   --type-label: 700 14px/22px var(--font-text);
+  --type-field-label: 700 13px/21px var(--font-text);
+  --type-field: 600 15.5px/26px var(--font-text);
+  --type-field-error: 600 12.5px/19px var(--font-text);
   --type-caption: 400 13px/21px var(--font-text);
   --type-micro: 600 12px/19px var(--font-text);
   --type-tab-label: 700 11px/17px var(--font-text);
   --type-day-name: 600 10px/16px var(--font-text);
   --type-code: 700 13px/20px var(--font-code);
+  --type-code-digit: 800 27px/34px var(--font-code);
   --duration-press: 120ms;
   --duration-fast: 150ms;
   --duration-base: 250ms;

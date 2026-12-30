@@ -98,7 +98,7 @@ class ExpiredView extends StatelessWidget {
                         expand: true,
                         key: homeKey,
                         label: l10n.backToHome,
-                        variant: SprintButtonVariant.ghost,
+                        variant: SprintButtonVariant.text,
                         onPressed: onHome,
                       ),
                     ],

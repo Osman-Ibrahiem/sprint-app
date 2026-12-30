@@ -47,7 +47,7 @@ void main() {
   });
 
   testWidgets('an error replaces the helper with an icon and message, a 2px '
-      'danger border and danger-soft fill, and is in the semantics', (
+      'danger line on the same grey, and is in the semantics', (
     tester,
   ) async {
     await pump(
@@ -63,7 +63,7 @@ void main() {
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
 
     final decoration = fieldDecoration(tester);
-    expect(decoration.color, colors.dangerSoft);
+    expect(decoration.color, colors.surfaceSunken);
     final border = decoration.border! as Border;
     expect(border.top.color, colors.danger);
     expect(border.top.width, SprintExtras.focusRingWidth);
@@ -83,6 +83,24 @@ void main() {
     final border = fieldDecoration(tester).border! as Border;
     expect(border.top.color, colors.focusRing);
     expect(border.top.width, SprintExtras.focusRingWidth);
+  });
+
+  testWidgets('under Increase Contrast a resting field gets its border', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(highContrast: true),
+          child: const SprintTextField(label: 'الاسم'),
+        ),
+      ),
+    );
+    expect(
+      (fieldDecoration(tester).border! as Border).top.color,
+      colors.controlBorder,
+    );
   });
 
   testWidgets('the inner text field draws no border of its own, so the '
@@ -158,7 +176,8 @@ void main() {
     );
   });
 
-  testWidgets('search is a pill on surface-sunken with a search icon', (
+  testWidgets('search stands on the page: white with the card shadow, no '
+      'border, and a search icon', (
     tester,
   ) async {
     await pump(
@@ -166,10 +185,10 @@ void main() {
       const SprintTextField(label: 'بحث', type: SprintTextFieldType.search),
     );
     final decoration = fieldDecoration(tester);
-    expect(decoration.color, colors.surfaceSunken);
-    expect(decoration.borderRadius, SprintRadius.fullBorder);
-    // The pill keeps a control-border edge like every control (X11).
-    expect((decoration.border! as Border).top.color, colors.controlBorder);
+    expect(decoration.color, colors.surface);
+    expect(decoration.boxShadow, colors.shadowCard);
+    expect(decoration.borderRadius, SprintRadius.smBorder);
+    expect(decoration.border, isNull);
     expect(find.byIcon(Icons.search), findsOneWidget);
   });
 
@@ -270,7 +289,7 @@ void main() {
       testWidgets('${type.name}: resting, filled, focused, error, locked and '
           'disabled each draw their look', (tester) async {
         final search = type == SprintTextFieldType.search;
-        final restingFill = search ? colors.surfaceSunken : colors.surface;
+        final restingFill = search ? colors.surface : colors.surfaceSunken;
 
         // Resting.
         final controller = TextEditingController();
@@ -280,6 +299,7 @@ void main() {
           SprintTextField(label: 'حقل', type: type, controller: controller),
         );
         expect(fieldDecoration(tester).color, restingFill);
+        expect(fieldDecoration(tester).border, isNull);
 
         // Filled: same container, the value in ink.
         controller.text = 'قيمة';
@@ -299,15 +319,16 @@ void main() {
           ),
         );
 
-        // Error: danger-soft, except on search (decision U2).
+        // Error: a danger line, except on search (decision U2).
         await tester.pumpWidget(const SizedBox());
         await pump(
           tester,
           SprintTextField(label: 'حقل', type: type, error: 'غلط'),
         );
+        expect(fieldDecoration(tester).color, restingFill);
         expect(
-          fieldDecoration(tester).color,
-          search ? restingFill : colors.dangerSoft,
+          (fieldDecoration(tester).border as Border?)?.top.color,
+          search ? isNull : colors.danger,
         );
         expect(find.text('غلط'), search ? findsNothing : findsOneWidget);
 
@@ -328,12 +349,12 @@ void main() {
           type == SprintTextFieldType.password ? findsNothing : findsOneWidget,
         );
 
-        // Disabled: sunken and not editable.
+        // Disabled: the same fill, greyed text and not editable.
         await pump(
           tester,
           SprintTextField(label: 'حقل', type: type, enabled: false),
         );
-        expect(fieldDecoration(tester).color, colors.surfaceSunken);
+        expect(fieldDecoration(tester).color, restingFill);
         expect(tester.widget<TextField>(find.byType(TextField)).enabled, false);
       });
     }

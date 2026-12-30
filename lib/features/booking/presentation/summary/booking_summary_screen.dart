@@ -265,7 +265,7 @@ class _Body extends StatelessWidget {
                   SprintButton(
                     key: BookingSummaryScreen.verifyKey,
                     label: l10n.bookingVerifyAction,
-                    variant: SprintButtonVariant.secondary,
+                    variant: SprintButtonVariant.surface,
                     size: SprintButtonSize.sm,
                     onPressed: () => context.push(AppPaths.profileVerification),
                   ),

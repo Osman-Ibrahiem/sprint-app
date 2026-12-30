@@ -136,7 +136,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         children: [
           SprintButton(
             label: l10n.signInForgot,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             onPressed: _loading
                 ? null
                 : () => context.push(
@@ -145,7 +145,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           ),
           SprintButton(
             label: l10n.signInCreateAccount,
-            variant: SprintButtonVariant.secondary,
+            variant: SprintButtonVariant.soft,
             onPressed: _loading
                 ? null
                 : () async {

@@ -79,6 +79,8 @@ void main() {
     ('warning on warning-soft', c.warning, c.warningSoft, text),
     ('danger on surface', c.danger, c.surface, text),
     ('danger on danger-soft', c.danger, c.dangerSoft, text),
+    ('danger on danger-soft-hover', c.danger, c.dangerSoftHover, text),
+    ('danger on danger-soft-pressed', c.danger, c.dangerSoftPressed, text),
     // Focus ring and the selected fill are controls.
     ('focus-ring on bg', c.focusRing, c.bg, control),
     ('focus-ring on surface', c.focusRing, c.surface, control),

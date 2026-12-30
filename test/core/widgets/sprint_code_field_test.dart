@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/widgets/code_field/sprint_code_field.dart';
 
@@ -24,7 +25,7 @@ void main() {
   EditableText editable(WidgetTester tester) =>
       tester.widget<EditableText>(find.byType(EditableText));
 
-  testWidgets('six boxes, 48 high at least, with a numeric keyboard and the '
+  testWidgets('six boxes, 60 high at least, with a numeric keyboard and the '
       'one-time-code autofill hint', (tester) async {
     await pumpWidgetUnderAndSettle(
       tester,
@@ -34,7 +35,7 @@ void main() {
       expect(find.byKey(SprintCodeField.boxKey(i)), findsOneWidget);
       expect(
         tester.getSize(find.byKey(SprintCodeField.boxKey(i))).height,
-        greaterThanOrEqualTo(48),
+        greaterThanOrEqualTo(60),
       );
     }
     expect(editable(tester).keyboardType, TextInputType.number);
@@ -111,7 +112,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('states: control-border at rest, 2px primary on the next box '
+  testWidgets('states: no border at rest, a 2px focus-ring on the next box '
       'when focused, danger on every box with an error', (tester) async {
     final node = FocusNode();
     addTearDown(node.dispose);
@@ -119,8 +120,8 @@ void main() {
       tester,
       SprintCodeField(label: 'كود التأكيد', focusNode: node),
     );
-    expect(box(tester, 0).color, colors.surface);
-    expect((box(tester, 0).border! as Border).top.color, colors.controlBorder);
+    expect(box(tester, 0).color, colors.surfaceSunken);
+    expect(box(tester, 0).border, isNull);
 
     node.requestFocus();
     await tester.pumpAndSettle();
@@ -131,9 +132,24 @@ void main() {
       const SprintCodeField(label: 'كود التأكيد', error: 'غلط'),
     );
     for (var i = 0; i < sprintCodeLength; i++) {
-      expect(box(tester, i).color, colors.dangerSoft);
+      expect((box(tester, i).border! as Border).top.color, colors.danger);
     }
     expect(find.text('غلط'), findsOneWidget);
+  });
+
+  testWidgets('the boxes are three and three, with the perforation in the '
+      'middle', (tester) async {
+    await pumpWidgetUnderAndSettle(
+      tester,
+      const SprintCodeField(label: 'كود التأكيد'),
+    );
+    double gap(int i) =>
+        tester.getRect(find.byKey(SprintCodeField.boxKey(i + 1))).left -
+        tester.getRect(find.byKey(SprintCodeField.boxKey(i))).right;
+    for (final i in [0, 1, 3, 4]) {
+      expect(gap(i), closeTo(SprintExtras.codeBoxGap, 0.01), reason: '$i');
+    }
+    expect(gap(2), closeTo(SprintExtras.codePerforationWidth, 0.01));
   });
 
   testWidgets('reduced motion drops the digit entrance', (tester) async {

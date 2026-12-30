@@ -503,7 +503,7 @@ class _DayItem extends StatelessWidget {
                 color: closed || !day.hasAvailability
                     ? Colors.transparent
                     : selected
-                    ? colors.onPrimary
+                    ? colors.onSelected
                     : colors.success,
               ),
             ),

@@ -6,9 +6,12 @@ import 'package:sprint/core/tokens/sprint_opacity.g.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
+import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
+
+import '../../helpers/widget_harness.dart';
 
 void main() {
   final colors = SprintColors.light;
@@ -55,18 +58,42 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Apple fades to applePressedOpacity with no ripple', (
-    tester,
-  ) async {
+  testWidgets('Apple darkens to the pressed colour, with no ripple and no '
+      'fade', (tester) async {
     await pump(tester, TargetPlatform.iOS);
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(AdaptivePressable)),
     );
     await tester.pumpAndSettle();
-    final fade = find.byKey(AdaptivePressable.fadeKey);
-    expect(fade, findsOneWidget);
-    expect(tester.widget<Opacity>(fade).opacity, SprintOpacity.pressed);
+    final surface = tester.widget<DecoratedBox>(
+      find.byKey(AdaptivePressable.surfaceKey),
+    );
+    expect((surface.decoration as BoxDecoration).color, colors.primaryPressed);
+    expect(find.byKey(AdaptivePressable.fadeKey), findsNothing);
     expect(find.byKey(AdaptivePressable.rippleKey), findsNothing);
+    await gesture.up();
+  });
+
+  testWidgets('a control with no pressed colour fades on press', (
+    tester,
+  ) async {
+    await pumpWidgetUnderAndSettle(
+      tester,
+      AdaptivePressable(
+        label: 'link',
+        onTap: () {},
+        builder: (context, state) => const Text('link'),
+      ),
+      style: AdaptiveStyle.apple,
+    );
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(AdaptivePressable)),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Opacity>(find.byKey(AdaptivePressable.fadeKey)).opacity,
+      SprintOpacity.pressed,
+    );
     await gesture.up();
   });
 

@@ -1,5 +1,6 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
 import 'package:pinput/pinput.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
@@ -10,6 +11,7 @@ import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// How many digits a confirmation code has.
@@ -47,7 +49,7 @@ class CodeDigitsFormatter extends TextInputFormatter {
 }
 
 /// The confirmation code as six boxes side by side (decision 2 of refactor
-/// 000, Figma `CodeEntry`: default, focused, error, ready).
+/// 000), three and three with the ticket's perforation between them.
 ///
 /// Built on `pinput` (one hidden text input behind the boxes), so typing,
 /// paste from the context menu and the `oneTimeCode` autofill (iOS fills a
@@ -97,18 +99,19 @@ class SprintCodeField extends StatelessWidget {
       container: true,
       label: hasError ? '$label، $error' : label,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
           ExcludeSemantics(
             child: Text(
               label,
-              style: context.text.label.copyWith(
+              textAlign: TextAlign.center,
+              style: context.text.fieldLabel.copyWith(
                 color: enabled ? colors.ink : colors.inkDisabled,
               ),
             ),
           ),
-          const SizedBox(height: SprintSpacing.space1),
+          const SizedBox(height: SprintSpacing.space2),
           // Codes read left to right in both languages (README § الأرقام).
           Directionality(
             textDirection: TextDirection.ltr,
@@ -127,8 +130,9 @@ class SprintCodeField extends StatelessWidget {
               enableSuggestions: false,
               closeKeyboardWhenCompleted: false,
               mainAxisAlignment: MainAxisAlignment.start,
-              separatorBuilder: (_) =>
-                  const SizedBox(width: SprintSpacing.space2),
+              separatorBuilder: (index) => index == sprintCodeLength ~/ 2 - 1
+                  ? const _Perforation()
+                  : const SizedBox(width: SprintExtras.codeBoxGap),
               onChanged: onChanged,
               onCompleted: onCompleted,
               onSubmitted: onSubmitted,
@@ -148,9 +152,10 @@ class SprintCodeField extends StatelessWidget {
             ),
           ),
           if (hasError) ...[
-            const SizedBox(height: SprintSpacing.space1),
+            const SizedBox(height: SprintSpacing.space2),
             ExcludeSemantics(
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SprintIcon(
                     Icons.error_outline,
@@ -158,10 +163,10 @@ class SprintCodeField extends StatelessWidget {
                     color: colors.danger,
                   ),
                   const SizedBox(width: SprintSpacing.space1),
-                  Expanded(
+                  Flexible(
                     child: Text(
                       error!,
-                      style: context.text.caption.copyWith(
+                      style: context.text.fieldError.copyWith(
                         color: colors.danger,
                       ),
                     ),
@@ -176,9 +181,46 @@ class SprintCodeField extends StatelessWidget {
   }
 }
 
-/// One box: 48 high at least, `radius-sm`, the same border rules as the text
-/// field (control-border at rest, 2px primary on the next box to fill, 2px
-/// danger on error).
+/// The dashed line between the third box and the fourth, where the ticket
+/// tears. Decoration only.
+class _Perforation extends StatelessWidget {
+  const _Perforation();
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: const Size(SprintExtras.codePerforationWidth, SprintSize.codeBoxHeight),
+    painter: _PerforationPainter(context.colors.dayRing),
+  );
+}
+
+class _PerforationPainter extends CustomPainter {
+  const _PerforationPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = SprintExtras.focusRingWidth;
+    const dash = SprintSpacing.space1;
+    final x = size.width / 2;
+    for (var y = 0.0; y < size.height; y += dash * 2) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(x, math.min(y + dash, size.height)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PerforationPainter old) => old.color != color;
+}
+
+/// One box: 60 high at least, `radius-sm`, the same rules as the text field
+/// (no border at rest, a 2px line on the next box to fill, 2px danger on
+/// error).
 class _CodeBox extends StatelessWidget {
   const _CodeBox({required this.item, required this.spoken, super.key});
 
@@ -188,34 +230,20 @@ class _CodeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final (fill, border, width, ink) = switch (item.type) {
-      PinItemStateType.disabled => (
-        colors.surfaceSunken,
-        colors.controlBorder,
-        SprintStroke.hairline,
-        colors.inkDisabled,
+    final border = switch (item.type) {
+      PinItemStateType.error => Border.all(
+        color: colors.danger,
+        width: SprintExtras.focusRingWidth,
       ),
-      PinItemStateType.error => (
-        colors.dangerSoft,
-        colors.danger,
-        SprintExtras.focusRingWidth,
-        colors.ink,
+      PinItemStateType.focused => Border.all(
+        color: colors.focusRing,
+        width: SprintExtras.focusRingWidth,
       ),
-      PinItemStateType.focused => (
-        colors.surface,
-        colors.focusRing,
-        SprintExtras.focusRingWidth,
-        colors.ink,
-      ),
-      PinItemStateType.submitted ||
-      PinItemStateType.following ||
-      PinItemStateType.initial => (
-        colors.surface,
-        colors.controlBorder,
-        SprintStroke.hairline,
-        colors.ink,
-      ),
+      _ => fieldRestingBorder(context),
     };
+    final ink = item.type == PinItemStateType.disabled
+        ? colors.inkDisabled
+        : colors.ink;
 
     return Semantics(
       container: true,
@@ -225,16 +253,16 @@ class _CodeBox extends StatelessWidget {
           duration: ReducedMotion.fade(context, SprintMotion.durationFast),
           curve: SprintMotion.easeStandard,
           constraints: const BoxConstraints(
-            minHeight: SprintSize.controlHeight,
+            minHeight: SprintSize.codeBoxHeight,
           ),
           padding: const EdgeInsetsDirectional.symmetric(
             vertical: SprintSpacing.space2,
           ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: fill,
+            color: colors.surfaceSunken,
             borderRadius: SprintRadius.smBorder,
-            border: Border.all(color: border, width: width),
+            border: border,
           ),
           child: AnimatedSwitcher(
             duration: ReducedMotion.skip(context, SprintMotion.durationFast),
@@ -244,10 +272,15 @@ class _CodeBox extends StatelessWidget {
               opacity: animation,
               child: ScaleTransition(scale: animation, child: child),
             ),
-            child: Text(
-              item.value,
+            // Six boxes share the width, so at large text the digit stops
+            // growing at its box.
+            child: FittedBox(
               key: ValueKey<String>('${item.index}-${item.value}'),
-              style: context.text.number.copyWith(color: ink),
+              fit: BoxFit.scaleDown,
+              child: Text(
+                item.value,
+                style: context.text.codeDigit.copyWith(color: ink),
+              ),
             ),
           ),
         ),

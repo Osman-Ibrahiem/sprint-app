@@ -194,7 +194,7 @@ class _MarkAllButton extends StatelessWidget {
     child: SprintButton(
       key: NotificationsScreen.markAllKey,
       label: AppLocalizations.of(context).notificationsMarkAllRead,
-      variant: SprintButtonVariant.ghost,
+      variant: SprintButtonVariant.text,
       onPressed: onPressed,
     ),
   );
@@ -237,7 +237,7 @@ class NotificationTile extends ConsumerWidget {
           actions = SprintButton(
             key: reminderCancelKey,
             label: AppLocalizations.of(context).notifCancelBooking,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             onPressed: () => runCancelFlow(
               context,
               ref,

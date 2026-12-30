@@ -95,6 +95,27 @@ abstract final class SprintText {
     fontWeight: FontWeight.w700,
     height: 1.5714285714285714,
   );
+  static const TextStyle fieldLabel = TextStyle(
+    fontFamily: 'Cairo',
+    fontFamilyFallback: ['system-ui', 'sans-serif'],
+    fontSize: 13.0,
+    fontWeight: FontWeight.w700,
+    height: 1.6153846153846154,
+  );
+  static const TextStyle field = TextStyle(
+    fontFamily: 'Cairo',
+    fontFamilyFallback: ['system-ui', 'sans-serif'],
+    fontSize: 15.5,
+    fontWeight: FontWeight.w600,
+    height: 1.6774193548387097,
+  );
+  static const TextStyle fieldError = TextStyle(
+    fontFamily: 'Cairo',
+    fontFamilyFallback: ['system-ui', 'sans-serif'],
+    fontSize: 12.5,
+    fontWeight: FontWeight.w600,
+    height: 1.52,
+  );
   static const TextStyle caption = TextStyle(
     fontFamily: 'Cairo',
     fontFamilyFallback: ['system-ui', 'sans-serif'],
@@ -129,5 +150,12 @@ abstract final class SprintText {
     fontSize: 13.0,
     fontWeight: FontWeight.w700,
     height: 1.5384615384615385,
+  );
+  static const TextStyle codeDigit = TextStyle(
+    fontFamily: 'Cairo',
+    fontFamilyFallback: ['system-ui', 'sans-serif'],
+    fontSize: 27.0,
+    fontWeight: FontWeight.w800,
+    height: 1.2592592592592593,
   );
 }

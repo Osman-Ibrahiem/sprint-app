@@ -40,6 +40,10 @@ class SprintTextStyles {
   TextStyle get label => _c(SprintText.label);
   TextStyle get caption => _c(SprintText.caption);
   TextStyle get micro => _c(SprintText.micro);
+  TextStyle get fieldLabel => _c(SprintText.fieldLabel);
+  TextStyle get field => _c(SprintText.field);
+  TextStyle get fieldError => _c(SprintText.fieldError);
+  TextStyle get codeDigit => _c(SprintText.codeDigit);
   TextStyle get tabLabel => _c(SprintText.tabLabel);
   TextStyle get dayName => _c(SprintText.dayName);
   TextStyle get code => _c(SprintText.code);

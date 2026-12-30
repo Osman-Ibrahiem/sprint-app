@@ -153,7 +153,7 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
     final home = SprintButton(
       key: BookingConfirmedScreen.homeKey,
       label: l10n.backToHome,
-      variant: SprintButtonVariant.ghost,
+      variant: SprintButtonVariant.text,
       expand: true,
       onPressed: _goHome,
     );

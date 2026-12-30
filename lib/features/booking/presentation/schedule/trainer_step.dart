@@ -162,7 +162,7 @@ class ChosenTrainerRow extends StatelessWidget {
         SprintButton(
           key: changeKey,
           label: l10n.bookingTrainerChange,
-          variant: SprintButtonVariant.ghost,
+          variant: SprintButtonVariant.text,
           size: SprintButtonSize.sm,
           onPressed: onChange,
         ),

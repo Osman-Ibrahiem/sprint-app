@@ -21,9 +21,9 @@ void main() {
         expect(text.style!.color, colors.inkDisabled);
         final fill = tester
             .widgetList<Material>(find.byType(Material))
-            .any((m) => m.color == colors.surfaceSunken);
+            .any((m) => m.color == colors.surfaceTrack);
         final box = tester.widgetList<Container>(find.byType(Container)).any(
-              (c) => c.color == colors.surfaceSunken,
+              (c) => c.color == colors.surfaceTrack,
             );
         expect(fill || box || _hasSunkenDecoration(tester, colors), isTrue);
         expect(find.bySemanticsLabel(RegExp('حفظ')), findsWidgets);
@@ -44,4 +44,4 @@ void main() {
 
 bool _hasSunkenDecoration(WidgetTester tester, SprintColors colors) => tester
     .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-    .any((d) => (d.decoration as BoxDecoration).color == colors.surfaceSunken);
+    .any((d) => (d.decoration as BoxDecoration).color == colors.surfaceTrack);

@@ -10,8 +10,10 @@ import 'package:sprint/core/tokens/sprint_size.g.dart';
 /// focused (contracts/adaptive-additions.md).
 enum AdaptivePressState { resting, pressed, hovered, focused }
 
-/// One pressable wrapper for every widget: Apple fades, Android ripples,
-/// desktop and web swap the colour on hover. The focus ring is shared with the
+/// One pressable wrapper for every widget. A press darkens the fill to its
+/// pressed colour (design system v2); a control with no pressed colour, a link
+/// or a bare icon, fades instead. Android adds its own ripple, and desktop and
+/// web also change on hover. The focus ring is shared with the
 /// Foundation's keyboard behaviour.
 class AdaptivePressable extends StatefulWidget {
   const AdaptivePressable({
@@ -106,7 +108,7 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
       var background = hovered
           ? (widget.hoverColor ?? widget.restingColor)
           : widget.restingColor;
-      if (pressed && feedback == PressFeedback.hover) {
+      if (pressed && feedback != PressFeedback.ripple) {
         background = widget.pressedColor ?? background;
       }
 
@@ -145,7 +147,9 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
         child: child,
       );
 
-      if (pressed && feedback == PressFeedback.fade) {
+      if (pressed &&
+          widget.pressedColor == null &&
+          feedback != PressFeedback.ripple) {
         surface = Opacity(
           key: AdaptivePressable.fadeKey,
           opacity: SprintOpacity.pressed,

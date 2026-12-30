@@ -73,7 +73,7 @@ class SignInPrompt extends ConsumerWidget {
           SprintButton(
             key: signUpKey,
             label: l10n.gateSignUp,
-            variant: SprintButtonVariant.secondary,
+            variant: SprintButtonVariant.soft,
             onPressed: () => requireAccount(
               context,
               ref,

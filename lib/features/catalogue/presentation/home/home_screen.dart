@@ -116,7 +116,7 @@ class _Loaded extends ConsumerWidget {
           alignment: AlignmentDirectional.centerStart,
           child: SprintButton(
             label: l10n.catalogueHomeSeeAll,
-            variant: SprintButtonVariant.secondary,
+            variant: SprintButtonVariant.surface,
             icon: const SprintButtonIcon(
               PhosphorIconsRegular.arrowRight,
               position: SprintButtonIconPosition.end,

@@ -23,14 +23,14 @@ enum SprintTextFieldState {
   /// Empty, not focused: the placeholder in `ink-muted`.
   resting,
 
-  /// Has the keyboard: a 2px `primary` border.
+  /// Has the keyboard: a 2px `focus-ring` line inside.
   focused,
 
   /// Not focused and holds a value: the value in `ink` on the resting
   /// container (search adds its clear button).
   filled,
 
-  /// A wrong input: `danger-soft`, a 2px `danger` border and the message.
+  /// A wrong input: a 2px `danger` line inside, and the message.
   /// Never on `search` (decision U2: "no results" is not an input error).
   error,
 
@@ -62,6 +62,11 @@ SprintTextFieldState resolveTextFieldState({
 }
 
 /// The design system's input field (TextField README, FR-018 – FR-022).
+///
+/// A field is grey (`surface-sunken`) and has no border, so it belongs inside a
+/// card, a sheet or a ticket: on the page itself the grey would not show. The
+/// search field is the one that stands on the page, white with the card
+/// shadow. Under Increase Contrast every field gets its `control-border` back.
 ///
 /// The label is always above the field; validation belongs to the caller and
 /// runs on [onLeave], never on every character.
@@ -114,8 +119,8 @@ class SprintTextField extends StatefulWidget {
   /// placeholder); the label still names it for screen readers.
   final bool showLabel;
 
-  /// Read-only value that is still readable (FR-MYB-03): `ink-muted` on
-  /// `surface-sunken` with a lock icon; [helper] says why. Not "disabled",
+  /// Read-only value that is still readable (FR-MYB-03): `ink-muted` with no
+  /// fill and a lock icon; [helper] says why. Not "disabled",
   /// which means "not available right now". Shows [lockedValue] (masked on
   /// the password shape).
   final bool locked;
@@ -140,6 +145,21 @@ class SprintTextField extends StatefulWidget {
 }
 
 const String _passwordMask = '•';
+
+/// The label and the messages start a little inside the field's corner.
+const EdgeInsetsDirectional _besideField = EdgeInsetsDirectional.symmetric(
+  horizontal: SprintSpacing.space1,
+);
+
+/// A field at rest has no border; under Increase Contrast it gets one, because
+/// its grey is close to the card behind it.
+Border? fieldRestingBorder(BuildContext context) =>
+    MediaQuery.highContrastOf(context)
+    ? Border.all(
+        color: context.colors.controlBorder,
+        width: SprintStroke.hairline,
+      )
+    : null;
 
 class _SprintTextFieldState extends State<SprintTextField> {
   late final TextEditingController _controller =
@@ -226,29 +246,19 @@ class _SprintTextFieldState extends State<SprintTextField> {
       return _buildLocked(context, l10n, colors);
     }
 
-    final (fill, borderColor, borderWidth) = switch (state) {
-      SprintTextFieldState.disabled => (
-        colors.surfaceSunken,
-        colors.controlBorder,
-        SprintStroke.hairline,
+    final fill = search ? colors.surface : colors.surfaceSunken;
+    final border = switch (state) {
+      SprintTextFieldState.error => Border.all(
+        color: colors.danger,
+        width: SprintExtras.focusRingWidth,
       ),
-      SprintTextFieldState.error => (
-        colors.dangerSoft,
-        colors.danger,
-        SprintExtras.focusRingWidth,
-      ),
-      SprintTextFieldState.focused => (
-        colors.surface,
-        colors.focusRing,
-        SprintExtras.focusRingWidth,
+      SprintTextFieldState.focused => Border.all(
+        color: colors.focusRing,
+        width: SprintExtras.focusRingWidth,
       ),
       // Resting and filled share the container; filled differs by its value
       // in `ink` (and the clear button on search).
-      _ => (
-        search ? colors.surfaceSunken : colors.surface,
-        colors.controlBorder,
-        SprintStroke.hairline,
-      ),
+      _ => fieldRestingBorder(context),
     };
 
     final labelColor = widget.enabled ? colors.ink : colors.inkDisabled;
@@ -268,7 +278,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       textAlign: _ltr
           ? (rtl ? TextAlign.right : TextAlign.left)
           : TextAlign.start,
-      style: context.text.body.copyWith(color: textColor),
+      style: context.text.field.copyWith(color: textColor),
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       // The container above draws the one border and focus ring. Every border
@@ -278,7 +288,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       decoration:
           InputDecoration.collapsed(
             hintText: widget.placeholder,
-            hintStyle: context.text.body.copyWith(color: colors.inkMuted),
+            hintStyle: context.text.field.copyWith(color: colors.inkMuted),
           ).copyWith(
             // A long placeholder takes up to three lines at large text instead
             // of an ellipsis (decision T1).
@@ -303,9 +313,12 @@ class _SprintTextFieldState extends State<SprintTextField> {
             // The field already carries the label (and the error below) for
             // screen readers; read here too, they would be heard twice.
             ExcludeSemantics(
-              child: Text(
-                widget.label,
-                style: context.text.label.copyWith(color: labelColor),
+              child: Padding(
+                padding: _besideField,
+                child: Text(
+                  widget.label,
+                  style: context.text.fieldLabel.copyWith(color: labelColor),
+                ),
               ),
             ),
             const SizedBox(height: SprintSpacing.space1),
@@ -316,18 +329,17 @@ class _SprintTextFieldState extends State<SprintTextField> {
               key: SprintTextField.fieldKey,
               decoration: BoxDecoration(
                 color: fill,
-                borderRadius: search
-                    ? SprintRadius.fullBorder
-                    : SprintRadius.smBorder,
-                border: Border.all(color: borderColor, width: borderWidth),
+                borderRadius: SprintRadius.smBorder,
+                border: border,
+                boxShadow: search ? colors.shadowCard : null,
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
-                  minHeight: SprintSize.controlHeight,
+                  minHeight: SprintSize.fieldHeight,
                 ),
                 child: Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: SprintSpacing.space3,
+                    horizontal: SprintSpacing.space4,
                   ),
                   child: Row(
                     children: [
@@ -383,28 +395,35 @@ class _SprintTextFieldState extends State<SprintTextField> {
           ),
           if (hasError || widget.helper != null) ...[
             const SizedBox(height: SprintSpacing.space1),
-            Row(
-              children: [
-                if (hasError) ...[
-                  SprintIcon(
-                    Icons.error_outline,
-                    size: SprintSize.iconSm,
-                    color: colors.danger,
-                  ),
-                  const SizedBox(width: SprintSpacing.space1),
-                ],
-                Expanded(
-                  child: ExcludeSemantics(
-                    excluding: hasError,
-                    child: Text(
-                      hasError ? widget.error! : widget.helper!,
-                      style: context.text.caption.copyWith(
-                        color: hasError ? colors.danger : colors.inkMuted,
+            Padding(
+              padding: _besideField,
+              child: Row(
+                children: [
+                  if (hasError) ...[
+                    SprintIcon(
+                      Icons.error_outline,
+                      size: SprintSize.iconSm,
+                      color: colors.danger,
+                    ),
+                    const SizedBox(width: SprintSpacing.space1),
+                  ],
+                  Expanded(
+                    child: ExcludeSemantics(
+                      excluding: hasError,
+                      child: Text(
+                        hasError ? widget.error! : widget.helper!,
+                        style: hasError
+                            ? context.text.fieldError.copyWith(
+                                color: colors.danger,
+                              )
+                            : context.text.micro.copyWith(
+                                color: colors.inkMuted,
+                              ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ],
@@ -426,8 +445,9 @@ class _SprintTextFieldState extends State<SprintTextField> {
       onTap: widget.enabled
           ? () => setState(() => _revealed = !_revealed)
           : null,
-      hoverColor: colors.surfaceSunken,
-      pressedColor: colors.surfaceSunken,
+      // A step darker than the field's own grey.
+      hoverColor: colors.primarySoftHover,
+      pressedColor: colors.primarySoftPressed,
       builder: (context, _) => Padding(
         padding: const EdgeInsetsDirectional.symmetric(
           horizontal: SprintSpacing.space2,
@@ -476,7 +496,9 @@ class _SprintTextFieldState extends State<SprintTextField> {
             onPressed: widget.onCancel,
             child: Text(
               widget.cancelLabel!,
-              style: context.text.label.copyWith(color: context.colors.primaryInk),
+              style: context.text.label.copyWith(
+                color: context.colors.primaryInk,
+              ),
             ),
           ),
       ],
@@ -505,9 +527,12 @@ class _SprintTextFieldState extends State<SprintTextField> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              widget.label,
-              style: context.text.label.copyWith(color: colors.inkMuted),
+            Padding(
+              padding: _besideField,
+              child: Text(
+                widget.label,
+                style: context.text.fieldLabel.copyWith(color: colors.inkMuted),
+              ),
             ),
             const SizedBox(height: SprintSpacing.space1),
             Container(
@@ -515,16 +540,10 @@ class _SprintTextFieldState extends State<SprintTextField> {
               constraints: const BoxConstraints(
                 minHeight: SprintSize.controlHeight,
               ),
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: SprintSpacing.space4,
-                vertical: SprintSpacing.space2,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceSunken,
-                borderRadius: SprintRadius.smBorder,
-                border: Border.all(
-                  color: colors.line,
-                  width: SprintStroke.hairline,
+              // No fill: it reads as text on the card, not as a box to fill.
+              padding: _besideField.add(
+                const EdgeInsetsDirectional.symmetric(
+                  vertical: SprintSpacing.space2,
                 ),
               ),
               child: Row(
@@ -534,7 +553,9 @@ class _SprintTextFieldState extends State<SprintTextField> {
                       value,
                       textDirection: ltr ? TextDirection.ltr : null,
                       textAlign: ltr ? TextAlign.left : TextAlign.start,
-                      style: context.text.body.copyWith(color: colors.inkMuted),
+                      style: context.text.field.copyWith(
+                        color: colors.inkMuted,
+                      ),
                     ),
                   ),
                   const SizedBox(width: SprintSpacing.space2),
@@ -549,9 +570,12 @@ class _SprintTextFieldState extends State<SprintTextField> {
             ),
             if (widget.helper != null) ...[
               const SizedBox(height: SprintSpacing.space1),
-              Text(
-                widget.helper!,
-                style: context.text.caption.copyWith(color: colors.inkMuted),
+              Padding(
+                padding: _besideField,
+                child: Text(
+                  widget.helper!,
+                  style: context.text.micro.copyWith(color: colors.inkMuted),
+                ),
               ),
             ],
           ],

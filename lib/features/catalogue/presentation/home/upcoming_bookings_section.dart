@@ -50,7 +50,7 @@ class UpcomingBookingsSection extends StatelessWidget {
             SprintButton(
               key: seeAllKey,
               label: l10n.catalogueUpcomingSeeAll,
-              variant: SprintButtonVariant.secondary,
+              variant: SprintButtonVariant.surface,
               onPressed: () => context.go(AppPaths.bookings),
             ),
           ],

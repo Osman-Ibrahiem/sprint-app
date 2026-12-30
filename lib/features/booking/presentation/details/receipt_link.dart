@@ -20,7 +20,7 @@ class ReceiptLink extends StatelessWidget {
     child: SprintButton(
       key: key0,
       label: AppLocalizations.of(context).bookingDetailsReceipt,
-      variant: SprintButtonVariant.secondary,
+      variant: SprintButtonVariant.surface,
       icon: const SprintButtonIcon(PhosphorIconsRegular.receipt),
       onPressed: () => context.go(AppPaths.bookingReceipt(bookingId)),
     ),

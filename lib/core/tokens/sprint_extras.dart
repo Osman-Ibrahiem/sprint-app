@@ -39,6 +39,11 @@ abstract final class SprintExtras {
   /// The availability dot under the day name (Figma: 6).
   static const double dayDotSize = 6;
 
+  /// The confirmation code: between two boxes, and around the perforation in
+  /// the middle.
+  static const double codeBoxGap = 6;
+  static const double codePerforationWidth = 18;
+
   /// The narrowest day item: the tap target, `control-height` (48); at large
   /// text the circle plus `space-1` on each side.
   static const double dayItemMinWidth = SprintSize.controlHeight;

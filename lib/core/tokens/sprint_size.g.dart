@@ -4,7 +4,8 @@
 abstract final class SprintSize {
   static const double controlHeightLg = 56.0;
   static const double controlHeight = 48.0;
-  static const double controlHeightSm = 36.0;
+  static const double controlHeightSm = 44.0;
+  static const double codeBoxHeight = 60.0;
   static const double fieldHeight = 50.0;
   static const double slotHeight = 56.0;
   static const double dayWidth = 47.0;

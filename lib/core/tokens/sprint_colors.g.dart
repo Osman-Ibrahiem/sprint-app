@@ -40,6 +40,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.warningSoft,
     required this.danger,
     required this.dangerSoft,
+    required this.dangerSoftHover,
+    required this.dangerSoftPressed,
     required this.dangerHover,
     required this.dangerPressed,
     required this.onDanger,
@@ -113,6 +115,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color warningSoft;
   final Color danger;
   final Color dangerSoft;
+  final Color dangerSoftHover;
+  final Color dangerSoftPressed;
   final Color dangerHover;
   final Color dangerPressed;
   final Color onDanger;
@@ -186,6 +190,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     warningSoft: Color(0xFFF1F4F4),
     danger: Color(0xFFA50D2D),
     dangerSoft: Color(0xFFFDE7EC),
+    dangerSoftHover: Color(0xFFFBD5DD),
+    dangerSoftPressed: Color(0xFFF8C2CD),
     dangerHover: Color(0xFF910B27),
     dangerPressed: Color(0xFF7C0921),
     onDanger: Color(0xFFFFFFFF),
@@ -268,6 +274,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     warningSoft: Color(0xFF222C2E),
     danger: Color(0xFFFFB3C1),
     dangerSoft: Color(0xFF3D1820),
+    dangerSoftHover: Color(0xFF4C202A),
+    dangerSoftPressed: Color(0xFF5C2935),
     dangerHover: Color(0xFFFFC4CF),
     dangerPressed: Color(0xFFFFD5DD),
     onDanger: Color(0xFF3D1820),
@@ -346,8 +354,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     successSoft: Color(0xFFE3F1EC),
     warning: Color(0xFF86250B),
     warningSoft: Color(0xFFF1F4F4),
-    danger: Color(0xFF850A24),
+    danger: Color(0xFF7A081F),
     dangerSoft: Color(0xFFFDE7EC),
+    dangerSoftHover: Color(0xFFFBD5DD),
+    dangerSoftPressed: Color(0xFFF8C2CD),
     dangerHover: Color(0xFF72081E),
     dangerPressed: Color(0xFF5F0719),
     onDanger: Color(0xFFFFFFFF),
@@ -430,6 +440,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     warningSoft: Color(0xFF222C2E),
     danger: Color(0xFFFFCCD6),
     dangerSoft: Color(0xFF3D1820),
+    dangerSoftHover: Color(0xFF4C202A),
+    dangerSoftPressed: Color(0xFF5C2935),
     dangerHover: Color(0xFFFFDBE2),
     dangerPressed: Color(0xFFFFE9ED),
     onDanger: Color(0xFF2A0F15),
@@ -511,6 +523,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? warningSoft,
     Color? danger,
     Color? dangerSoft,
+    Color? dangerSoftHover,
+    Color? dangerSoftPressed,
     Color? dangerHover,
     Color? dangerPressed,
     Color? onDanger,
@@ -584,6 +598,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
       warningSoft: warningSoft ?? this.warningSoft,
       danger: danger ?? this.danger,
       dangerSoft: dangerSoft ?? this.dangerSoft,
+      dangerSoftHover: dangerSoftHover ?? this.dangerSoftHover,
+      dangerSoftPressed: dangerSoftPressed ?? this.dangerSoftPressed,
       dangerHover: dangerHover ?? this.dangerHover,
       dangerPressed: dangerPressed ?? this.dangerPressed,
       onDanger: onDanger ?? this.onDanger,
@@ -662,6 +678,8 @@ class SprintColors extends ThemeExtension<SprintColors> {
       warningSoft: Color.lerp(warningSoft, other.warningSoft, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       dangerSoft: Color.lerp(dangerSoft, other.dangerSoft, t)!,
+      dangerSoftHover: Color.lerp(dangerSoftHover, other.dangerSoftHover, t)!,
+      dangerSoftPressed: Color.lerp(dangerSoftPressed, other.dangerSoftPressed, t)!,
       dangerHover: Color.lerp(dangerHover, other.dangerHover, t)!,
       dangerPressed: Color.lerp(dangerPressed, other.dangerPressed, t)!,
       onDanger: Color.lerp(onDanger, other.onDanger, t)!,

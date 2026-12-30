@@ -83,7 +83,7 @@ class WideDialog extends StatelessWidget {
                       label: a.label,
                       variant: a.destructive
                           ? SprintButtonVariant.danger
-                          : SprintButtonVariant.ghost,
+                          : SprintButtonVariant.text,
                       onPressed: a.onPressed,
                     ),
                 ],

@@ -105,7 +105,7 @@ class AwaitingView extends StatelessWidget {
                       expand: true,
                       key: bookingsKey,
                       label: l10n.awaitingBackToBookings,
-                      variant: SprintButtonVariant.ghost,
+                      variant: SprintButtonVariant.text,
                       onPressed: () => context.go(AppPaths.bookings),
                     ),
                   ],

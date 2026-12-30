@@ -95,7 +95,7 @@ class _VerificationQueueScreenState
         SprintButton(
           key: VerificationQueueScreen.uploadKey,
           label: l10n.verifRevUpload,
-          variant: SprintButtonVariant.tonal,
+          variant: SprintButtonVariant.surface,
           size: SprintButtonSize.sm,
           icon: const SprintButtonIcon(PhosphorIconsRegular.uploadSimple),
           onPressed: () => context.push(AppPaths.verificationUpload),

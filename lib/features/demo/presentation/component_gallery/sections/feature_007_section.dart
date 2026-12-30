@@ -140,7 +140,7 @@ class _Feature007SectionState extends State<Feature007Section> {
         ),
         SprintButton(
           label: l.gallery007OpenDialog,
-          variant: SprintButtonVariant.secondary,
+          variant: SprintButtonVariant.surface,
           onPressed: () => showSprintDialog<void>(
             context: context,
             title: l.gallery007DialogTitle,
@@ -157,7 +157,7 @@ class _Feature007SectionState extends State<Feature007Section> {
         Builder(
           builder: (anchor) => SprintButton(
             label: l.gallery007OpenPopover,
-            variant: SprintButtonVariant.secondary,
+            variant: SprintButtonVariant.surface,
             onPressed: () => showSprintPopover<String>(
               anchorContext: anchor,
               options: [
