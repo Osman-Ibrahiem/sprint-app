@@ -103,6 +103,8 @@ void main() {
     // Sign out from Profile, through the confirmation.
     routerOf(tester).go('/profile');
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(AccountCard.signOutKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(AccountCard.signOutKey));
     await tester.pumpAndSettle();
     expect(find.text(ar.signOutTitle), findsOneWidget);
@@ -110,6 +112,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(containerOf(tester).read(currentSessionProvider).isGuest, isFalse);
 
+    await tester.ensureVisible(find.byKey(AccountCard.signOutKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(AccountCard.signOutKey));
     await tester.pumpAndSettle();
     await tester.tap(
