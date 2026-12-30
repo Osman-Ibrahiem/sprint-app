@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:sprint/core/adaptive/adaptive_haptics.dart';
@@ -6,6 +7,7 @@ import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/adaptive/adaptive_sheet.dart';
 import 'package:sprint/core/l10n/directional_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
+import 'package:sprint/core/tokens/sprint_blur.g.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
@@ -17,9 +19,8 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
 
 /// The floating bar of phones and tablets: a capsule over the content, with
-/// the page showing around and under it. It has no blur: it is 94% opaque, and
-/// a blur is heavy on weak phones. On wider windows it stops at
-/// `tabbar-width`, in the middle.
+/// the page showing around it and blurred under it. On wider windows it stops
+/// at `tabbar-width`, in the middle. Under Increase Contrast it is solid (H1).
 class SprintTabBar extends StatelessWidget {
   const SprintTabBar({required this.data, super.key});
 
@@ -41,13 +42,12 @@ class SprintTabBar extends StatelessWidget {
         ? SprintSize.tabbarBottom
         : SprintSpacing.space6;
 
-    final capsule = DecoratedBox(
+    Widget capsule = DecoratedBox(
       key: capsuleKey,
       decoration: BoxDecoration(
         color: solid ? colors.surfaceRaised : colors.navSurface,
         borderRadius: SprintRadius.fullBorder,
         border: Border.all(color: solid ? colors.controlBorder : colors.line),
-        boxShadow: colors.shadowNav,
       ),
       // Labels stop growing at `tabLabelMaxTextScale` and the icons keep their
       // size, so the bar grows a little at most (decision T2).
@@ -85,6 +85,36 @@ class SprintTabBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    if (!solid) {
+      capsule = ClipRRect(
+        borderRadius: SprintRadius.fullBorder,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: SprintBlur.barSigma,
+            sigmaY: SprintBlur.barSigma,
+          ),
+          child: capsule,
+        ),
+      );
+    }
+    capsule = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: SprintRadius.fullBorder,
+        boxShadow: [
+          // Only outside the capsule: under it the shadow would show through.
+          for (final shadow in colors.shadowNav)
+            BoxShadow(
+              color: shadow.color,
+              offset: shadow.offset,
+              blurRadius: shadow.blurRadius,
+              spreadRadius: shadow.spreadRadius,
+              blurStyle: BlurStyle.outer,
+            ),
+        ],
+      ),
+      child: capsule,
     );
 
     return StickyBottomBar(

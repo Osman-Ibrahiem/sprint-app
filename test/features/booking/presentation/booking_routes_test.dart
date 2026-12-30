@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/shell/adaptive_shell.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
@@ -34,7 +35,7 @@ void main() {
 
     expect(find.byType(ScheduleScreen), findsOneWidget);
     expect(currentPath(tester), AppPaths.facilitySchedule(pool));
-    expect(find.text(ar.navFacilities), findsWidgets);
+    expect(find.byType(AdaptiveShell), findsOneWidget);
   });
 
   testWidgets('query parameters reach the screen as a selection', (

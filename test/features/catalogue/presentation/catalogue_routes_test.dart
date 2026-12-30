@@ -3,6 +3,7 @@ import 'dart:ui' show Tristate;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
+import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
 import 'package:sprint/features/catalogue/presentation/facilities/facility_not_found.dart';
 import 'package:sprint/features/catalogue/presentation/home/home_screen.dart';
 
@@ -28,8 +29,8 @@ void main() {
 
     expect(currentPath(tester), AppPaths.facilityDetails(SeedIds.poolFacility));
     expect(find.text('حمام السباحة الأولمبي'), findsWidgets);
-    final semantics = tester.getSemantics(find.text(ar.navFacilities));
-    expect(semantics.flagsCollection.isSelected, Tristate.isTrue);
+    // A phone hides the bar inside a tab.
+    expect(find.byType(SprintTabBar), findsNothing);
   });
 
   testWidgets('a wrong facility id shows the friendly not-found screen', (

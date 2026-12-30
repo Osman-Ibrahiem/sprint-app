@@ -130,6 +130,7 @@ class FacilityCard extends StatelessWidget {
                   child: PlacePhoto(
                     key: photoKey,
                     place: place,
+                    across: !form.isLead,
                     close: !form.roomy,
                   ),
                 ),

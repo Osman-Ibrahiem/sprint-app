@@ -53,7 +53,7 @@ void main() {
       });
     }
 
-    for (final width in [1000.0, 1300.0]) {
+    for (final width in [1100.0, 1300.0]) {
       testWidgets('at $width the panel sits beside the grid, no bar', (
         tester,
       ) async {

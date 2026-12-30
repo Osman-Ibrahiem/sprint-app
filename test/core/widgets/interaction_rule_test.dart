@@ -161,6 +161,9 @@ void main() {
       );
       // The last pressable of the family (an unselected one where it matters).
       final target = find.byType(AdaptivePressable).last;
+      // The words of the top bar scroll in a narrow box.
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
       final read = switch (name) {
         'booking row' => ownFill,
         'facility card' => veil,

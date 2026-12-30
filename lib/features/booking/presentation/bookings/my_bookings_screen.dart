@@ -131,7 +131,12 @@ class MyBookingsScreen extends ConsumerWidget {
     final listWidth = switch (size) {
       WindowSize.expanded => SprintExtras.bookingsListPaneExpanded,
       WindowSize.large => SprintExtras.bookingsListPaneLarge,
-      _ => SprintExtras.medium007ListPane,
+      // A narrow tablet leaves the ticket the larger half.
+      _ => (MediaQuery.sizeOf(context).width * SprintExtras.listPaneShare)
+          .clamp(
+            SprintExtras.medium007ListPane,
+            SprintExtras.mediumListPaneMax,
+          ),
     };
     final detail = KeyedSubtree(
       key: detailPaneKey,

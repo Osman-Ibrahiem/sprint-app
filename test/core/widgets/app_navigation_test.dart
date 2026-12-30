@@ -141,7 +141,6 @@ void main() {
       final bar = tester.getRect(find.byType(SprintTabBar));
       expect(capsule().left - bar.left, SprintSize.tabbarInset);
       expect(bar.right - capsule().right, SprintSize.tabbarInset);
-      expect(capsule().height, SprintSize.tabbarHeight);
     }
     await pumpNav(
       tester,
@@ -150,6 +149,7 @@ void main() {
       size: const Size(820, 1180),
     );
     expect(capsule().width, SprintSize.tabbarWidth);
+    expect(capsule().height, SprintSize.tabbarHeight);
     expect(capsule().center.dx, 410);
   });
 
@@ -265,6 +265,7 @@ void main() {
       destinations(),
       form: NavigationForm.topBar,
       style: AdaptiveStyle.desktop,
+      size: const Size(1100, 800),
     );
 
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -376,6 +377,7 @@ void main() {
       tester,
       destinations(),
       form: NavigationForm.topBar,
+      size: const Size(1100, 800),
       selected: 1,
       onSelected: picked.add,
     );

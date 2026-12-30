@@ -234,6 +234,10 @@ abstract final class SprintExtras {
   /// Medium-class pane widths: list pane of My bookings and Notifications,
   /// Account column, edit-profile column and the wide dialog.
   static const double medium007ListPane = 300;
+
+  /// The list takes this much of a tablet's width, up to the drawn 361.
+  static const double listPaneShare = 0.44;
+  static const double mediumListPaneMax = 361;
   static const double mediumFacilitiesPane = 260;
   static const double mediumAccountColumn = 360;
   static const double wideDialogWidth = 400;
