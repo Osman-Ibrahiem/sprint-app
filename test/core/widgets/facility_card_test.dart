@@ -120,6 +120,10 @@ void main() {
     final spans = (line.textSpan! as TextSpan).children!.cast<TextSpan>();
     expect(spans.first.text, '120 ج.م');
     expect(spans.first.style!.decoration, TextDecoration.lineThrough);
+    expect(
+      spans.first.style!.decorationColor,
+      SprintColors.light.onPhotoLight,
+    );
     expect(spans.last.text, '96 ج.م');
     expect(spans.last.style, isNull);
   });

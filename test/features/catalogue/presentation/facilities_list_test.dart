@@ -122,18 +122,6 @@ void main() {
     expect(find.textContaining('أقرب ميعاد '), findsWidgets);
   });
 
-  testWidgets('a list wide enough for two cards is a grid', (tester) async {
-    await open(tester, size: const Size(2000, 1600));
-    final a = tester.getTopLeft(
-      find.byKey(FacilityListView.cardKey(SeedIds.poolFacility)),
-    );
-    final b = tester.getTopLeft(
-      find.byKey(FacilityListView.cardKey(SeedIds.futsalFacility)),
-    );
-    expect(a.dy, b.dy);
-    expect(a.dx, isNot(b.dx));
-  });
-
   testWidgets('filter notifier is shared state', (tester) async {
     await open(tester);
     containerOf(tester).read(facilityFilterProvider.notifier).setFree(true);

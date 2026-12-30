@@ -10,6 +10,7 @@ import 'package:sprint/core/theme/sprint_theme.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/features/catalogue/presentation/facilities/facilities_screen.dart';
+import 'package:sprint/features/catalogue/presentation/facilities/facility_list_view.dart';
 import 'package:sprint/features/catalogue/presentation/facilities/facility_not_found.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
@@ -99,6 +100,21 @@ void main() {
         expect(find.byKey(FacilitiesScreen.detailsSlotKey), findsOneWidget);
         expect(find.text('حمام السباحة الأولمبي'), findsWidgets);
       }
+    });
+
+    testWidgets('a list wide enough for two cards is a grid', (tester) async {
+      // The list takes half of the window.
+      await pumpScreen(tester, size: const Size(1600, 1600));
+      final a = tester.getRect(
+        find.byKey(FacilityListView.cardKey(SeedIds.poolFacility)),
+      );
+      final b = tester.getRect(
+        find.byKey(FacilityListView.cardKey(SeedIds.futsalFacility)),
+      );
+      expect(a.top, b.top);
+      expect(a.width, moreOrLessEquals(b.width));
+      // Arabic: the first one is on the right.
+      expect(a.left, greaterThan(b.right));
     });
 
     testWidgets('a missing id shows the not-found screen in the pane', (

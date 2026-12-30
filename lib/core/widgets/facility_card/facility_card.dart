@@ -350,8 +350,10 @@ class _Words extends StatelessWidget {
                 if (card.price.oldAmount != null) ...[
                   TextSpan(
                     text: card.price.oldAmount,
-                    style: const TextStyle(
+                    // Without its own colour the line comes out black on web.
+                    style: style.copyWith(
                       decoration: TextDecoration.lineThrough,
+                      decorationColor: style.color,
                     ),
                   ),
                   const TextSpan(text: '  '),
