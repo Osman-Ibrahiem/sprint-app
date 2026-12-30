@@ -65,6 +65,8 @@ void main() {
     double inset = 0,
   }) async {
     chosen = 'unset';
+    // A menu left open by the step before goes with its tree.
+    await tester.pumpWidget(const SizedBox());
     setWindow(tester, size: size, textScale: textScale);
     await tester.pumpWidget(
       MaterialApp(
@@ -205,7 +207,11 @@ void main() {
       find.bySemanticsLabel('حارة 1، مكتملة'),
     );
     expect(full.flagsCollection.isChecked, CheckedState.isFalse);
-    expect(full.flagsCollection.isEnabled, Tristate.isFalse);
+    // The row's own part of the merged node says that it is closed.
+    expect(
+      full.getSemanticsData().flagsCollection.isEnabled,
+      Tristate.isFalse,
+    );
     handle.dispose();
   });
 

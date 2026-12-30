@@ -99,21 +99,8 @@ class SprintTabBar extends StatelessWidget {
         ),
       );
     }
-    capsule = DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: SprintRadius.fullBorder,
-        boxShadow: [
-          // Only outside the capsule: under it the shadow would show through.
-          for (final shadow in colors.shadowNav)
-            BoxShadow(
-              color: shadow.color,
-              offset: shadow.offset,
-              blurRadius: shadow.blurRadius,
-              spreadRadius: shadow.spreadRadius,
-              blurStyle: BlurStyle.outer,
-            ),
-        ],
-      ),
+    capsule = CustomPaint(
+      painter: _CapsuleShadow(colors.shadowNav),
       child: capsule,
     );
 
@@ -171,6 +158,37 @@ class SprintTabBar extends StatelessWidget {
     NavDestination destination,
     AppLocalizations l10n,
   ) => _spoken(destination, l10n);
+}
+
+/// The bar's shadow, drawn only outside the capsule: the capsule is a little
+/// transparent, so a whole shadow would show through it as grey. (A box
+/// shadow with an outer blur cuts out its own offset shape instead, which
+/// leaves a pale crescent under the bar.)
+class _CapsuleShadow extends CustomPainter {
+  const _CapsuleShadow(this.shadows);
+
+  final List<BoxShadow> shadows;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final capsule = SprintRadius.fullBorder.toRRect(Offset.zero & size);
+    for (final shadow in shadows) {
+      final shape = capsule.inflate(shadow.spreadRadius).shift(shadow.offset);
+      canvas
+        ..save()
+        ..clipPath(
+          Path()
+            ..fillType = PathFillType.evenOdd
+            ..addRect(shape.outerRect.inflate(shadow.blurRadius * 2))
+            ..addRRect(capsule),
+        )
+        ..drawRRect(shape, shadow.toPaint())
+        ..restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CapsuleShadow old) => old.shadows != shadows;
 }
 
 class _TabItem extends StatelessWidget {
