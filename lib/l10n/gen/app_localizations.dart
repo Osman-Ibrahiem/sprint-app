@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @slotAvailablePlaces.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{مكان واحد} =2{مكانين} other{{count} أماكن}}'**
+  /// **'{count, plural, =1{مكان واحد} =2{مكانين} few{{count} أماكن} other{{count} مكان}}'**
   String slotAvailablePlaces(int count);
 
   /// No description provided for @slotSelected.
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @slotFewLeftSpoken.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} other{فاضل {count} أماكن}}'**
+  /// **'{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} few{فاضل {count} أماكن} other{فاضل {count} مكان}}'**
   String slotFewLeftSpoken(int count);
 
   /// No description provided for @slotFull.
@@ -5067,7 +5067,7 @@ abstract class AppLocalizations {
   /// No description provided for @dayWindowLimit.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} other{الحجز لحد {count} أيام من النهارده}}'**
+  /// **'{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} few{الحجز لحد {count} أيام من النهارده} other{الحجز لحد {count} يوم من النهارده}}'**
   String dayWindowLimit(int count);
 
   /// No description provided for @dayLockedSpoken.

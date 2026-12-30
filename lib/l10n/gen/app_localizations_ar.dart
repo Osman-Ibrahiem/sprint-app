@@ -411,7 +411,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count أماكن',
+      other: '$count مكان',
+      few: '$count أماكن',
       two: 'مكانين',
       one: 'مكان واحد',
     );
@@ -438,7 +439,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'فاضل $count أماكن',
+      other: 'فاضل $count مكان',
+      few: 'فاضل $count أماكن',
       two: 'فاضل مكانين',
       one: 'فاضل مكان واحد',
     );
@@ -3014,7 +3016,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'الحجز لحد $count أيام من النهارده',
+      other: 'الحجز لحد $count يوم من النهارده',
+      few: 'الحجز لحد $count أيام من النهارده',
       two: 'الحجز لحد يومين من النهارده',
       one: 'الحجز للنهارده بس',
     );

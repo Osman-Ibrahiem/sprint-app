@@ -145,6 +145,9 @@ void main() {
     await pump(tester, remaining: 5);
     expect(find.text('5 أماكن'), findsOneWidget);
 
+    await pump(tester, remaining: 30);
+    expect(find.text('30 مكان'), findsOneWidget);
+
     await pump(tester, remaining: null);
     expect(find.textContaining('أماكن'), findsNothing);
     expect(find.text('فاضي'), findsOneWidget);

@@ -40,10 +40,10 @@ class PlaceMaterial extends StatelessWidget {
                 at(0)
               else
                 TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
+                  tween: Tween(begin: 1, end: 0),
                   duration: SprintExtras.materialDrift,
                   curve: Curves.easeInOut,
-                  builder: (context, t, _) => at(t),
+                  builder: (context, left, _) => at(1 - left),
                 ),
               ColoredBox(color: color.withValues(alpha: shade)),
             ],

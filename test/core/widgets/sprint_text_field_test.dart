@@ -360,8 +360,8 @@ void main() {
     }
   });
 
-  testWidgets('password: the toggle shows a word with the icon, 48 high, and '
-      'the word is the spoken label (decision V3)', (tester) async {
+  testWidgets('password: the toggle is the eye alone, 48 high, and its action '
+      'is spoken', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(
       tester,
@@ -378,22 +378,26 @@ void main() {
 
     await tester.tap(find.byKey(SprintTextField.revealKey));
     await tester.pump();
-    expect(find.text('إخفاء'), findsOneWidget);
-    expect(find.bySemanticsLabel('إخفاء'), findsOneWidget);
+    expect(find.textContaining('إخفاء'), findsNothing);
+    expect(find.bySemanticsLabel('إخفاء الباسورد'), findsOneWidget);
     expect(tester.widget<TextField>(find.byType(TextField)).obscureText, false);
     handle.dispose();
   });
 
-  testWidgets('password toggle reads Show / Hide in English', (tester) async {
+  testWidgets('password toggle is spoken as Show / Hide password in English', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
     await pump(
       tester,
       const SprintTextField(label: 'Password', type: SprintTextFieldType.password),
       locale: const Locale('en'),
     );
-    expect(find.text('Show'), findsOneWidget);
+    expect(find.bySemanticsLabel('Show password'), findsOneWidget);
     await tester.tap(find.byKey(SprintTextField.revealKey));
     await tester.pump();
-    expect(find.text('Hide'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hide password'), findsOneWidget);
+    handle.dispose();
   });
 
   testWidgets('the password field sets no placeholder by default (U8)', (

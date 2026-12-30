@@ -196,10 +196,10 @@
     }
   },
   "fieldSearchHint": "البحث",
-  "slotAvailablePlaces": "{count, plural, =1{مكان واحد} =2{مكانين} other{{count} أماكن}}",
+  "slotAvailablePlaces": "{count, plural, =1{مكان واحد} =2{مكانين} few{{count} أماكن} other{{count} مكان}}",
   "slotSelected": "مختار",
   "slotFewLeft": "{count, plural, =1{فاضل 1} =2{فاضل مكانين} other{فاضل {count}}}",
-  "slotFewLeftSpoken": "{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} other{فاضل {count} أماكن}}",
+  "slotFewLeftSpoken": "{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} few{فاضل {count} أماكن} other{فاضل {count} مكان}}",
   "slotFull": "مكتمل",
   "slotPast": "فات",
   "slotInRange": "ضمن النطاق",
@@ -1855,7 +1855,7 @@
       }
     }
   },
-  "dayWindowLimit": "{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} other{الحجز لحد {count} أيام من النهارده}}",
+  "dayWindowLimit": "{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} few{الحجز لحد {count} أيام من النهارده} other{الحجز لحد {count} يوم من النهارده}}",
   "@dayWindowLimit": {
     "placeholders": {
       "count": {
