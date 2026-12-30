@@ -184,7 +184,7 @@ void main() {
         expectKept(tester);
         expect(tester.takeException(), isNull);
 
-        setWindow(tester, size: const Size(1000, 900));
+        setWindow(tester, size: const Size(1100, 900));
         await tester.pumpAndSettle();
         expectKept(tester);
       },

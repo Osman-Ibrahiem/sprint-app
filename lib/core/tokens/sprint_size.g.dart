@@ -20,6 +20,7 @@ abstract final class SprintSize {
   static const double iconLg = 24.0;
   static const double tabbarHeight = 64.0;
   static const double tabbarInset = 22.0;
+  static const double tabbarWidth = 430.0;
   static const double tabbarBottom = 30.0;
   static const double headerHeight = 64.0;
   static const double notch = 12.0;
@@ -28,11 +29,9 @@ abstract final class SprintSize {
   static const double listPane = 400.0;
   static const double formMax = 620.0;
   static const double authWidth = 440.0;
-  static const double railWidth = 88.0;
-  static const double sidebarWidth = 280.0;
   static const double contentMax = 1240.0;
 
   static const double bpMedium = 600.0;
-  static const double bpExpanded = 840.0;
+  static const double bpExpanded = 1024.0;
   static const double bpLarge = 1200.0;
 }

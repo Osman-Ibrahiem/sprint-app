@@ -66,7 +66,7 @@ void main() {
   testWidgets('a verifier signing in gains Verification', (tester) async {
     await pumpSprintApp(
       tester,
-      size: const Size(1000, 800),
+      size: const Size(1100, 800),
       overrides: overrides,
     );
     await signIn(tester, '01000000007');
@@ -92,7 +92,7 @@ void main() {
   ) async {
     await pumpSprintApp(
       tester,
-      size: const Size(1000, 800),
+      size: const Size(1100, 800),
       overrides: overrides,
     );
     await signIn(tester, '01000000007');

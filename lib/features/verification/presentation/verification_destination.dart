@@ -17,7 +17,7 @@ final ShellDestination verificationDestination = ShellDestination(
   name: AppRouteNames.verification,
   path: AppPaths.verification,
   icon: PhosphorIconsRegular.sealCheck,
-  selectedIcon: PhosphorIconsFill.sealCheck,
+  selectedIcon: PhosphorIconsBold.sealCheck,
   label: (l) => l.verifRevSection,
   builder: VerificationQueueScreen.new,
   access: _reviewerAccess,

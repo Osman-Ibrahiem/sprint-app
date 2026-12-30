@@ -151,7 +151,7 @@ class TokenGallery extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: SprintSize.railWidth,
+                  width: SprintSpacing.space10 * 2,
                   child: Text(name, style: context.text.caption),
                 ),
                 Container(
@@ -171,8 +171,8 @@ class TokenGallery extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: SprintSize.railWidth,
-                    height: SprintSize.railWidth,
+                    width: SprintSpacing.space10 * 2,
+                    height: SprintSpacing.space10 * 2,
                     decoration: BoxDecoration(
                       color: colors.primarySoft,
                       border: Border.all(color: colors.controlBorder),
@@ -221,7 +221,7 @@ class _SwatchCard extends StatelessWidget {
       label: l10n.demoSwatchLabel(name),
       child: ExcludeSemantics(
         child: SizedBox(
-          width: SprintSize.sidebarWidth,
+          width: SprintSize.controlHeight * 6,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

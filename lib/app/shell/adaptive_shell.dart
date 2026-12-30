@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/shell/root_header.dart';
 import 'package:sprint/app/shell/shell_keys.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
@@ -10,11 +10,10 @@ import 'package:sprint/core/widgets/app_navigation/app_navigation.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
 import 'package:sprint/core/window/display_feature_layout.dart';
 import 'package:sprint/core/window/window_size.dart';
-import 'package:sprint/features/notifications/presentation/providers/notification_providers.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
-/// The app shell: tab bar, rail or sidebar chosen by window width, around one
-/// shared [StatefulNavigationShell] (FR-002 – FR-006).
+/// The app shell: the floating tab bar, or the fixed top bar of a wide web
+/// window, around one shared [StatefulNavigationShell] (FR-002 – FR-006).
 ///
 /// The shell body lives under a [GlobalKey], so a change of form (resize, fold,
 /// unfold) re-parents it instead of rebuilding it. The selected branch, typed
@@ -36,9 +35,8 @@ class AdaptiveShell extends ConsumerStatefulWidget {
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
   final _bodyKey = GlobalKey(debugLabel: 'shell-body');
 
-  /// The last branch that is a tab in every form. The notifications
-  /// destination has none on compact (the bell opens it), so while it is open
-  /// the tab the person came from stays highlighted (R1).
+  /// The last branch that is a tab. Notifications is never one, the bell opens
+  /// it, so while it is open the tab the person came from stays highlighted.
   /// A direct load of `/notifications` has no earlier tab, so "الرئيسية" (the
   /// first branch) is the documented default.
   int _lastVisibleBranch = 0;
@@ -62,10 +60,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
     _rememberBranch();
   }
 
-  /// The sidebar's collapsed state lives here, so it survives a fold, an
-  /// unfold and a window resize (decision H5).
-  bool _sidebarCollapsed = false;
-
   void _select(int branch) {
     widget.navigationShell.goBranch(
       branch,
@@ -73,10 +67,15 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
     );
   }
 
-  /// Notifications is a destination only for a signed-in person on medium and
-  /// up; on compact the bell opens it (FR-NTF-02).
-  bool _isVisible(ShellDestination d, WindowSize size, bool guest) =>
-      d.name != AppRouteNames.notifications || (!guest && !size.isCompact);
+  /// The address on screen, a pushed one too.
+  static String _pathOf(BuildContext context) {
+    final config = GoRouter.of(context).routerDelegate.currentConfiguration;
+    if (config.isEmpty) return config.uri.path;
+    return switch (config.last) {
+      final ImperativeRouteMatch pushed => pushed.matches.uri.path,
+      _ => config.uri.path,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,11 +87,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
   Widget _buildUi(BuildContext context) {
     final size = WindowSize.of(context);
     final l10n = AppLocalizations.of(context);
-    final guest = ref.watch(currentSessionProvider).isGuest;
-    final unread = ref.watch(unreadCountProvider);
+    final signedIn = !ref.watch(currentSessionProvider).isGuest;
     final branches = [
       for (var i = 0; i < widget.destinations.length; i++)
-        if (_isVisible(widget.destinations[i], size, guest)) i,
+        if (widget.destinations[i].name != AppRouteNames.notifications) i,
     ];
     final current = widget.navigationShell.currentIndex;
     final shown = branches.contains(current) ? current : _lastVisibleBranch;
@@ -104,23 +102,15 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
           icon: widget.destinations[i].icon,
           selectedIcon: widget.destinations[i].selectedIcon,
           mirrorInRtl: widget.destinations[i].mirrorInRtl,
-          badgeCount: widget.destinations[i].name == AppRouteNames.notifications
-              ? unread
-              : null,
         ),
     ];
-    final form = AppNavigation.formFor(
-      size,
-      mediumTabBar: AdaptiveTraits.of(context).mediumTabBar,
-    );
+    final form = AppNavigation.formOf(context);
     final navigation = AppNavigation(
       destinations: destinations,
       selected: selected,
       onSelected: (v) => _select(branches[v]),
       form: form,
-      sidebarCollapsed: _sidebarCollapsed,
-      onToggleSidebar: () =>
-          setState(() => _sidebarCollapsed = !_sidebarCollapsed),
+      trailing: signedIn ? const ShellBell() : null,
     );
 
     final body = KeyedSubtree(key: _bodyKey, child: widget.navigationShell);
@@ -135,32 +125,28 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
           )
         : SizedBox.expand(key: shellContentKey, child: body);
 
-    // Checkout, the ticket and the receipt stand alone on compact: no tab
-    // bar to leave the payment by (BR-47); the rail and sidebar stay.
-    final path = GoRouter.of(context)
-        .routerDelegate
-        .currentConfiguration
-        .uri
-        .path;
-    final standAlone = AppPaths.isPaymentFlow(path);
     return switch (form) {
+      // The page goes on under the floating bar. Its lists end with
+      // `bottomClearance`, so the last item can be scrolled above the bar.
       NavigationForm.tabBar => Scaffold(
+        extendBody: true,
         body: content,
-        bottomNavigationBar: standAlone ? null : navigation,
+        bottomNavigationBar:
+            AppPaths.showsTabBar(_pathOf(context), compact: size.isCompact)
+            ? navigation
+            : null,
       ),
-      NavigationForm.rail => Scaffold(
-        body: Row(
+      NavigationForm.topBar => Scaffold(
+        body: Column(
           children: [
             navigation,
-            Expanded(child: content),
-          ],
-        ),
-      ),
-      NavigationForm.sidebar => Scaffold(
-        body: Row(
-          children: [
-            navigation,
-            Expanded(child: content),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: content,
+              ),
+            ),
           ],
         ),
       ),

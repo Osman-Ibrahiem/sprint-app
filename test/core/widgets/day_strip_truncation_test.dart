@@ -110,7 +110,7 @@ void main() {
       await pumpWidgetUnderAndSettle(
         tester,
         DayStrip(days: week, today: today, onSelected: (_) {}),
-        size: const Size(1000, 800),
+        size: const Size(1100, 800),
       );
       expect(find.text('النهارده'), findsOneWidget);
     });
@@ -137,7 +137,7 @@ void main() {
       await pumpWidgetUnderAndSettle(
         tester,
         DayStrip(days: week, today: today, onSelected: (_) {}),
-        size: const Size(1000, 800),
+        size: const Size(1100, 800),
       );
       expect(find.text('النهارده'), findsOneWidget);
       expect(find.text('الاتنين'), findsOneWidget);

@@ -90,7 +90,7 @@ void main() {
     (tester) async {
       await pumpSprintApp(
         tester,
-        size: const Size(1000, 900),
+        size: const Size(1100, 900),
         features: const [feature],
       );
       routerOf(tester).go('/facilities/${SeedIds.poolFacility}');
@@ -114,19 +114,19 @@ void main() {
   testWidgets('folding and unfolding keeps the filter and the selection', (
     tester,
   ) async {
-    await pumpSprintApp(tester, size: const Size(1000, 900));
+    await pumpSprintApp(tester, size: const Size(1100, 900));
     routerOf(tester).go('/facilities/${SeedIds.gymFacility}');
     await tester.pumpAndSettle();
     final c = containerOf(tester);
     c.read(facilityFilterProvider.notifier).setType(FacilityType.gym);
     await tester.pumpAndSettle();
 
-    setWindow(tester, size: const Size(1000, 900), features: const [feature]);
+    setWindow(tester, size: const Size(1100, 900), features: const [feature]);
     await tester.pumpAndSettle();
     expect(c.read(facilityFilterProvider).type, FacilityType.gym);
     expect(currentPath(tester), '/facilities/${SeedIds.gymFacility}');
 
-    setWindow(tester, size: const Size(1000, 900));
+    setWindow(tester, size: const Size(1100, 900));
     await tester.pumpAndSettle();
     expect(c.read(facilityFilterProvider).type, FacilityType.gym);
     expect(currentPath(tester), '/facilities/${SeedIds.gymFacility}');

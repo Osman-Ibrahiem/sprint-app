@@ -17,6 +17,7 @@ import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/content_column/content_column.dart';
 import 'package:sprint/core/widgets/settings_row/settings_row.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/account/presentation/pickers.dart';
 import 'package:sprint/features/account/presentation/sign_out_flow.dart';
 import 'package:sprint/features/auth/domain/masking.dart';
@@ -73,14 +74,15 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         : ref.watch(profilePhotoProvider(user!.id)).value;
 
     return SafeArea(
+      bottom: false,
       child: ContentColumn(
         maxWidth: SprintExtras.accountColumnMax,
         child: SingleChildScrollView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             SprintSpacing.space4,
             SprintSpacing.space4,
             SprintSpacing.space4,
-            SprintExtras.screenBottomPadding,
+            bottomClearance(context),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

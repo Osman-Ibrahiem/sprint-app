@@ -174,7 +174,7 @@ void main() {
 
   final sizes = {
     'compact': const Size(400, 800),
-    'expanded': const Size(1000, 800),
+    'expanded': const Size(1100, 800),
   };
   for (final lang in ['ar', 'en']) {
     for (final mode in [ThemeMode.light, ThemeMode.dark]) {

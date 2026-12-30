@@ -16,6 +16,7 @@ import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/catalogue/domain/facility_summary.dart';
 import 'package:sprint/features/catalogue/presentation/facilities/facility_filter_bar.dart';
@@ -180,10 +181,10 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
                   ],
                   AsyncData(:final value) => [
                     SliverPadding(
-                      padding: const EdgeInsetsDirectional.only(
+                      padding: EdgeInsetsDirectional.only(
                         start: SprintSpacing.space4,
                         end: SprintSpacing.space4,
-                        bottom: SprintSpacing.space8,
+                        bottom: bottomClearance(context),
                       ),
                       sliver: _rows(
                         gridOf(value.length),

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/app_navigation/app_navigation.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
+import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/features/demo/presentation/component_gallery/gallery_section.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
-/// Each navigation form forced, for guest and for a signed-in booker with a
-/// notification badge (FR-048 – FR-056).
+/// Both forms forced: the four tabs, one with a badge, and six, where the
+/// floating bar folds the rest behind "المزيد" (FR-048 – FR-056).
 class AppNavigationSection extends StatelessWidget {
   const AppNavigationSection({required this.l10n, super.key});
 
@@ -36,28 +39,17 @@ class AppNavigationSection extends StatelessWidget {
         for (final form in NavigationForm.values) ...[
           GalleryRow(
             label: '${form.name} · ${l10n.demoGuest}',
-            child: _box(
-              form,
-              guest,
-              height: form == NavigationForm.tabBar ? 120 : 320,
-            ),
+            child: _box(form, guest),
           ),
           GalleryRow(
             label: '${form.name} · ${l10n.navAccount}',
             child: _box(
               form,
               booker,
-              height: form == NavigationForm.tabBar ? 120 : 360,
+              trailing: NotificationBell(unread: 3, onTap: () {}),
             ),
           ),
-          GalleryRow(
-            label: '${form.name} · 6',
-            child: _box(
-              form,
-              six,
-              height: form == NavigationForm.tabBar ? 120 : 400,
-            ),
-          ),
+          GalleryRow(label: '${form.name} · 6', child: _box(form, six)),
         ],
       ],
     );
@@ -90,17 +82,25 @@ class AppNavigationSection extends StatelessWidget {
   Widget _box(
     NavigationForm form,
     List<NavDestination> destinations, {
-    required double height,
+    Widget? trailing,
   }) {
-    return SizedBox(
-      width: form == NavigationForm.sidebar ? 260 : 400,
-      height: height,
-      child: AppNavigation(
-        destinations: destinations,
-        selected: 0,
-        onSelected: (_) {},
-        form: form,
-      ),
+    final bar = AppNavigation(
+      destinations: destinations,
+      selected: 0,
+      onSelected: (_) {},
+      form: form,
+      trailing: trailing,
     );
+    return switch (form) {
+      NavigationForm.tabBar => SizedBox(
+        width: SprintExtras.ticketWidth,
+        child: bar,
+      ),
+      // Wider than a phone: it scrolls sideways there.
+      NavigationForm.topBar => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: SizedBox(width: SprintSize.bpExpanded, child: bar),
+      ),
+    };
   }
 }

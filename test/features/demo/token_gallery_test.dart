@@ -7,7 +7,7 @@ import 'package:sprint/core/theme/theme_mode_notifier.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
-  for (final size in [const Size(360, 800), const Size(1000, 800)]) {
+  for (final size in [const Size(360, 800), const Size(1100, 800)]) {
     for (final mode in [ThemeMode.light, ThemeMode.dark]) {
       for (final lang in ['ar', 'en']) {
         testWidgets('token gallery: $size $mode $lang renders without overflow',

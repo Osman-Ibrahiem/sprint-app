@@ -77,8 +77,7 @@ void main() {
                 tester,
                 SizedBox(
                   width: width,
-                  // The rail and the sidebar need a bounded height.
-                  height: name == 'AppNavigation' ? 600 : null,
+                  height: name == 'AppNavigation' ? 120 : null,
                   child: widget,
                 ),
                 locale: Locale(lang),

@@ -124,7 +124,7 @@ void main() {
     testWidgets('expanded: the list and the request side by side', (
       tester,
     ) async {
-      await open(tester, '/verification', size: const Size(1000, 800));
+      await open(tester, '/verification', size: const Size(1100, 800));
       expect(find.text(ar.verifRevPickPrompt), findsOneWidget);
       await tester.tap(
         find.byKey(VerificationQueueScreen.rowKey(SeedIds.verEngPending)),
@@ -157,7 +157,7 @@ void main() {
       await open(
         tester,
         '/verification/${SeedIds.verUnverified}',
-        size: const Size(1000, 800),
+        size: const Size(1100, 800),
       );
       expect(find.byKey(VerificationQueueScreen.listKey), findsOneWidget);
       expect(
@@ -170,7 +170,7 @@ void main() {
       await open(
         tester,
         '/verification/${SeedIds.verUnverified}',
-        size: const Size(1000, 800),
+        size: const Size(1100, 800),
       );
       tester.view.physicalSize = const Size(400, 800);
       await tester.pumpAndSettle();
@@ -285,7 +285,7 @@ void main() {
   // The cross-cutting matrix as the sign-in form (T039).
   final sizes = {
     'compact': const Size(400, 800),
-    'expanded': const Size(1000, 800),
+    'expanded': const Size(1100, 800),
   };
   final screens = {
     'queue': '/verification',

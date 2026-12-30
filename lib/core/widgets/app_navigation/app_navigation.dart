@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
+import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
-import 'package:sprint/core/widgets/app_navigation/sprint_nav_rail.dart';
-import 'package:sprint/core/widgets/app_navigation/sprint_sidebar.dart';
 import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
+import 'package:sprint/core/widgets/app_navigation/sprint_top_bar.dart';
 import 'package:sprint/core/window/window_size.dart';
 
-/// One navigation component, three forms: tab bar on compact windows, rail on
-/// medium and sidebar on expanded and large. The form follows the available
-/// width, so a hinge pane gets the form for its own width (FR-048 – FR-056).
+/// One navigation component, two forms, the same destinations in the same
+/// order in both: a floating tab bar on phones and tablets, and a fixed top bar
+/// on the web from the expanded class (AppNavigation README). The form follows
+/// the available width, so a hinge pane gets the form for its own width.
 class AppNavigation extends StatelessWidget {
   const AppNavigation({
     required this.destinations,
     required this.selected,
     required this.onSelected,
     this.form,
-    this.sidebarCollapsed = false,
-    this.onToggleSidebar,
+    this.trailing,
     super.key,
   }) : assert(destinations.length >= 2, 'navigation needs two destinations');
 
@@ -25,25 +25,19 @@ class AppNavigation extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
 
-  /// Forces a form for the gallery; the shell leaves it null.
+  /// Forces a form for the gallery and the shell; null follows the window.
   final NavigationForm? form;
 
-  /// The sidebar shrinks to icons when collapsed (decision H5); the shell
-  /// keeps the state across a fold and a window resize.
-  final bool sidebarCollapsed;
-  final VoidCallback? onToggleSidebar;
+  /// The end of the top bar: the notification bell. The floating bar has no
+  /// room for it, there it sits in the screen's own header.
+  final Widget? trailing;
 
-  /// The form a width class uses.
-  ///
-  /// On Apple platforms the medium class keeps the bottom tab bar, like
-  /// iPadOS; the rail stays on Android, the web and desktop (decision H5).
-  static NavigationForm formFor(WindowSize size, {bool mediumTabBar = false}) =>
-      switch (size) {
-        WindowSize.compact => NavigationForm.tabBar,
-        WindowSize.medium =>
-          mediumTabBar ? NavigationForm.tabBar : NavigationForm.rail,
-        WindowSize.expanded || WindowSize.large => NavigationForm.sidebar,
-      };
+  static NavigationForm formFor(WindowSize size, {required bool topBar}) =>
+      topBar && size.isWide ? NavigationForm.topBar : NavigationForm.tabBar;
+
+  /// The form of the window (or hinge pane) around [context].
+  static NavigationForm formOf(BuildContext context) =>
+      formFor(WindowSize.of(context), topBar: usesTopBar(context));
 
   @override
   Widget build(BuildContext context) {
@@ -52,20 +46,9 @@ class AppNavigation extends StatelessWidget {
       selectedIndex: selected,
       onSelect: onSelected,
     );
-    final chosen =
-        form ??
-        formFor(
-          WindowSize.of(context),
-          mediumTabBar: AdaptiveTraits.of(context).mediumTabBar,
-        );
-    final navigation = switch (chosen) {
+    final navigation = switch (form ?? formOf(context)) {
       NavigationForm.tabBar => SprintTabBar(data: data),
-      NavigationForm.rail => SprintNavRail(data: data),
-      NavigationForm.sidebar => SprintSidebar(
-        data: data,
-        collapsed: sidebarCollapsed,
-        onToggle: onToggleSidebar,
-      ),
+      NavigationForm.topBar => SprintTopBar(data: data, trailing: trailing),
     };
 
     final traits = AdaptiveTraits.of(context);

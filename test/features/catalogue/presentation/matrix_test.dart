@@ -14,7 +14,7 @@ import '../../../helpers/pump_app.dart';
 /// overflow, no error and every tap target at least 48 (FR-030 – FR-032,
 /// SC-005).
 void main() {
-  const widths = [400.0, 700.0, 1000.0, 1300.0];
+  const widths = [400.0, 700.0, 1100.0, 1300.0];
   final paths = [
     '/home',
     '/facilities',

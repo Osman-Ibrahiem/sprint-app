@@ -30,7 +30,7 @@ void main() {
         routerOf(t).go(e.key);
         await t.pumpAndSettle();
         final column = find.byType(ContentColumn);
-        if (width < 840) {
+        if (width < 1024) {
           // Compact: untouched (the full width, no side padding).
           final w = column.evaluate().isEmpty ? width : t.getSize(column).width;
           expect(w, width);

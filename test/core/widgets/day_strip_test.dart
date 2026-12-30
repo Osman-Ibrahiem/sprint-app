@@ -557,7 +557,7 @@ void main() {
 
   group('the week that is not open yet', () {
     testWidgets('a wide window shows both weeks side by side', (tester) async {
-      await pump(tester, week(), size: const Size(1000, 800), lockedDays: 7);
+      await pump(tester, week(), size: const Size(1100, 800), lockedDays: 7);
       expect(find.byType(Scrollable).evaluate().length, 1); // the harness's
       expect(find.text('الحجز لحد 7 أيام من النهارده'), findsOneWidget);
       final panel = tester.getRect(find.byKey(DayStrip.lockedKey));
@@ -596,7 +596,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await pump(tester, week(), size: const Size(1000, 800), lockedDays: 7);
+      await pump(tester, week(), size: const Size(1100, 800), lockedDays: 7);
       expect(find.byType(AdaptivePressable), findsNWidgets(7));
       expect(
         find.bySemanticsLabel(RegExp(r'^يوم \S+ 2\d، لسه ما فتحش$')),

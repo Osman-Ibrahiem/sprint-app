@@ -25,8 +25,9 @@ class NavDestination {
   bool get hasBadge => (badgeCount ?? 0) > 0;
 }
 
-/// The three forms the same destinations can take.
-enum NavigationForm { tabBar, rail, sidebar }
+/// The two forms the same destinations take: a bar floating at the foot of
+/// phones and tablets, and a fixed bar at the top of a wide web window.
+enum NavigationForm { tabBar, topBar }
 
 /// What every navigation form needs: the list, the selection and a callback.
 class NavData {

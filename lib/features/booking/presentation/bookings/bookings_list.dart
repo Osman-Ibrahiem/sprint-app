@@ -13,6 +13,7 @@ import 'package:sprint/features/booking/presentation/bookings/booking_row_data.d
 import 'package:sprint/features/booking/presentation/providers/my_bookings_providers.dart';
 import 'package:sprint/features/booking/presentation/widgets/empty_state.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// The rows of one segment, or its empty state (US-14, FR-MYB-02): skeletons
@@ -54,8 +55,8 @@ class BookingsList extends ConsumerWidget {
       onRefresh: refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsetsDirectional.only(
-          bottom: SprintExtras.screenBottomPadding,
+        padding: EdgeInsetsDirectional.only(
+          bottom: bottomClearance(context),
         ),
         children: [...header, ...children],
       ),

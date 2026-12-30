@@ -81,7 +81,7 @@ void main() {
     });
 
     testWidgets('1000 shows list and the pane prompt', (tester) async {
-      await pumpScreen(tester, size: const Size(1000, 900));
+      await pumpScreen(tester, size: const Size(1100, 900));
       expect(find.byKey(FacilitiesScreen.listSlotKey), findsOneWidget);
       expect(find.byKey(FacilitiesScreen.detailsSlotKey), findsOneWidget);
       expect(find.text('اختيار منشأة لعرض تفاصيلها'), findsOneWidget);
@@ -120,7 +120,7 @@ void main() {
     testWidgets('a missing id shows the not-found screen in the pane', (
       tester,
     ) async {
-      await pumpScreen(tester, selectedId: 'nope', size: const Size(1000, 900));
+      await pumpScreen(tester, selectedId: 'nope', size: const Size(1100, 900));
       expect(find.byKey(FacilitiesScreen.listSlotKey), findsOneWidget);
       expect(find.byType(FacilityNotFound), findsOneWidget);
     });

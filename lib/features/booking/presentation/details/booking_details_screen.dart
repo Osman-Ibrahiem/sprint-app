@@ -15,6 +15,7 @@ import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
 import 'package:sprint/features/booking/presentation/bookings/booking_row_data.dart';
@@ -154,11 +155,11 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
 
     final trainer = d.trainerUser?.name;
     return SingleChildScrollView(
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         SprintSpacing.space4,
         SprintSpacing.space4,
         SprintSpacing.space4,
-        SprintSpacing.space6,
+        bottomClearance(context),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -1,9 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:sprint/core/adaptive/adaptive_bar_surface.dart';
 import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/adaptive/adaptive_sheet.dart';
-import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/l10n/directional_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
@@ -12,12 +12,14 @@ import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
 import 'package:sprint/core/widgets/toast/sticky_bottom_bar.dart';
+import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
 
-/// Bottom tab bar for compact windows. Solid `surface` on Android and the web,
-/// translucent with a blur on Apple platforms (adaptive.md). It extends behind
-/// the bottom safe area while its items stay inside it.
+/// The floating bar of phones and tablets: a capsule over the content, with
+/// the page showing around and under it. It has no blur: it is 94% opaque, and
+/// a blur is heavy on weak phones. On wider windows it stops at
+/// `tabbar-width`, in the middle.
 class SprintTabBar extends StatelessWidget {
   const SprintTabBar({required this.data, super.key});
 
@@ -26,24 +28,36 @@ class SprintTabBar extends StatelessWidget {
   /// At most five items; a sixth onward becomes four plus "المزيد".
   static const maxVisible = 5;
 
+  static const capsuleKey = ValueKey<String>('tab-bar-capsule');
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final overflow = data.destinations.length > maxVisible;
+    final solid = MediaQuery.highContrastOf(context);
+    final safe = MediaQuery.viewPaddingOf(context).bottom;
+    final gap = WindowSize.of(context).isCompact
+        ? SprintSize.tabbarBottom
+        : SprintSpacing.space6;
 
-    final bar = AdaptiveBarSurface(
-      border: BorderDirectional(top: BorderSide(color: colors.line)),
-      child: SafeArea(
-        top: false,
-        // Labels stay visible at every text size; their scale stops at
-        // `navLabelMaxTextScale` and the icons keep their size, so the bar
-        // grows a little at most (decision T2 of refactor 000).
-        child: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: SprintExtras.navLabelMaxTextScale,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: SprintSize.tabbarHeight,
+    final capsule = DecoratedBox(
+      key: capsuleKey,
+      decoration: BoxDecoration(
+        color: solid ? colors.surfaceRaised : colors.navSurface,
+        borderRadius: SprintRadius.fullBorder,
+        border: Border.all(color: solid ? colors.controlBorder : colors.line),
+        boxShadow: colors.shadowNav,
+      ),
+      // Labels stop growing at `tabLabelMaxTextScale` and the icons keep their
+      // size, so the bar grows a little at most (decision T2).
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: SprintExtras.tabLabelMaxTextScale,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: SprintSize.tabbarHeight),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(
+              SprintExtras.tabBarPadding,
             ),
             child: Row(
               children: [
@@ -61,7 +75,10 @@ class SprintTabBar extends StatelessWidget {
                   ),
                 if (overflow)
                   Expanded(
-                    child: _MoreItem(onTap: () => _openMore(context, l10n)),
+                    child: _MoreItem(
+                      selected: data.selectedIndex >= maxVisible - 1,
+                      onTap: () => _openMore(context, l10n),
+                    ),
                   ),
               ],
             ),
@@ -71,7 +88,25 @@ class SprintTabBar extends StatelessWidget {
     );
 
     return StickyBottomBar(
-      child: Semantics(container: true, label: l10n.navMainLabel, child: bar),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: SprintSize.tabbarInset,
+          end: SprintSize.tabbarInset,
+          bottom: math.max(gap, safe),
+        ),
+        child: Align(
+          heightFactor: 1,
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: SprintSize.tabbarWidth),
+            child: Semantics(
+              container: true,
+              label: l10n.navMainLabel,
+              child: capsule,
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -120,104 +155,99 @@ class _TabItem extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
-    final traits = AdaptiveTraits.of(context);
-    final color = selected ? colors.primaryInk : colors.inkMuted;
-
-    return AdaptivePressable(
-      label: SprintTabBar.spokenLabel(destination, l10n),
-      selected: selected,
-      liveRegion: destination.hasBadge,
-      onTap: () {
-        AdaptiveHaptics.selection(context);
-        onTap();
-      },
-      restingColor: Colors.transparent,
-      hoverColor: colors.surfaceSunken,
-      borderRadius: SprintRadius.mdBorder,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          vertical: SprintSpacing.space2,
-          horizontal: SprintSpacing.space1,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: SprintSpacing.space3,
-              ),
-              decoration: BoxDecoration(
-                color: selected && traits.tabBarPill
-                    ? colors.primarySoft
-                    : Colors.transparent,
-                borderRadius: SprintRadius.fullBorder,
-              ),
-              child: NavIconWithBadge(
-                icon: DirectionalIcon(
-                  selected ? destination.selectedIcon : destination.icon,
-                  mirror: destination.mirrorInRtl,
-                  size: SprintSize.iconLg,
-                  color: color,
-                ),
-                count: destination.badgeCount,
-              ),
-            ),
-            const SizedBox(height: SprintSpacing.space1),
-            Text(
-              destination.label,
-              style: context.text.micro.copyWith(color: color),
-              textAlign: TextAlign.center,
-              // A long label ("My bookings" in a narrow item) takes a second
-              // line instead of an ellipsis (decision T1 of refactor 000).
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => _Tab(
+    label: destination.label,
+    spoken: SprintTabBar.spokenLabel(
+      destination,
+      AppLocalizations.of(context),
+    ),
+    selected: selected,
+    liveRegion: destination.hasBadge,
+    onTap: onTap,
+    icon: (color) => NavIconWithBadge(
+      icon: DirectionalIcon(
+        selected ? destination.selectedIcon : destination.icon,
+        mirror: destination.mirrorInRtl,
+        size: SprintSize.iconLg,
+        color: color,
       ),
-    );
-  }
+      count: destination.badgeCount,
+    ),
+  );
 }
 
 class _MoreItem extends StatelessWidget {
-  const _MoreItem({required this.onTap});
+  const _MoreItem({required this.selected, required this.onTap});
 
+  /// One of the sections behind it is open.
+  final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
-    return AdaptivePressable(
-      label: l10n.navMore,
+    final label = AppLocalizations.of(context).navMore;
+    return _Tab(
+      label: label,
+      spoken: label,
+      selected: selected,
       onTap: onTap,
-      restingColor: Colors.transparent,
-      hoverColor: colors.surfaceSunken,
-      borderRadius: SprintRadius.mdBorder,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          vertical: SprintSpacing.space2,
-          horizontal: SprintSpacing.space1,
+      icon: (color) =>
+          SprintIcon(Icons.more_horiz, size: SprintSize.iconLg, color: color),
+    );
+  }
+}
+
+/// One item of the bar: the open one is a `nav-active` capsule.
+class _Tab extends StatelessWidget {
+  const _Tab({
+    required this.label,
+    required this.spoken,
+    required this.selected,
+    required this.onTap,
+    required this.icon,
+    this.liveRegion = false,
+  });
+
+  final String label;
+  final String spoken;
+  final bool selected;
+  final bool liveRegion;
+  final VoidCallback onTap;
+  final Widget Function(Color color) icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final color = selected ? colors.primaryInk : colors.ink;
+    return AdaptivePressable(
+      label: spoken,
+      selected: selected,
+      liveRegion: liveRegion,
+      onTap: () {
+        AdaptiveHaptics.selection(context);
+        onTap();
+      },
+      expand: true,
+      restingColor: selected ? colors.navActive : Colors.transparent,
+      hoverColor: colors.navActive,
+      pressedColor: colors.navActive,
+      borderRadius: SprintRadius.fullBorder,
+      builder: (context, _) => Container(
+        constraints: const BoxConstraints(
+          minHeight: SprintSize.tabbarHeight - SprintExtras.tabBarPadding * 2,
         ),
+        padding: const EdgeInsetsDirectional.all(SprintSpacing.space1),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            SprintIcon(
-              Icons.more_horiz,
-              size: SprintSize.iconLg,
-              color: colors.inkMuted,
-            ),
-            const SizedBox(height: SprintSpacing.space1),
+            icon(color),
             Text(
-              l10n.navMore,
-              style: context.text.micro.copyWith(color: colors.inkMuted),
-              // A long label ("My bookings" in a narrow item) takes a second
-              // line instead of an ellipsis (decision T1 of refactor 000).
+              label,
+              style: context.text.tabLabel.copyWith(color: color),
+              textAlign: TextAlign.center,
+              // A long label takes a second line instead of an ellipsis
+              // (decision T1 of refactor 000).
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

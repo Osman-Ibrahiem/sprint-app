@@ -11,6 +11,7 @@ import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
 import 'package:sprint/core/widgets/facility_card/facility_mosaic.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/catalogue/domain/facility.dart';
 import 'package:sprint/features/catalogue/domain/home_content.dart';
 import 'package:sprint/features/catalogue/presentation/home/suggestions_section.dart';
@@ -36,12 +37,13 @@ class HomeScreen extends ConsumerWidget {
     final session = ref.watch(currentSessionProvider);
 
     return SafeArea(
+      bottom: false,
       child: ListView(
-        padding: const EdgeInsetsDirectional.only(
+        padding: EdgeInsetsDirectional.only(
           start: SprintSpacing.space4,
           end: SprintSpacing.space4,
           top: SprintSpacing.space6,
-          bottom: SprintSpacing.space8,
+          bottom: bottomClearance(context),
         ),
         children: [
           RootHeader(

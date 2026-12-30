@@ -51,12 +51,12 @@ Map<String, Widget> plainWidgets() => {
           NavDestination(
             label: 'الرئيسية',
             icon: PhosphorIconsRegular.house,
-            selectedIcon: PhosphorIconsFill.house,
+            selectedIcon: PhosphorIconsBold.house,
           ),
           NavDestination(
             label: 'حجوزاتي',
             icon: PhosphorIconsRegular.calendar,
-            selectedIcon: PhosphorIconsFill.calendar,
+            selectedIcon: PhosphorIconsBold.calendar,
           ),
         ],
         selected: 0,

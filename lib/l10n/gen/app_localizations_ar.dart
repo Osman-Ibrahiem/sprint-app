@@ -589,12 +589,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navMore => 'المزيد';
 
   @override
-  String get navSidebarCollapse => 'طي الشريط الجانبي';
-
-  @override
-  String get navSidebarExpand => 'توسيع الشريط الجانبي';
-
-  @override
   String navBadgeSpoken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

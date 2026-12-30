@@ -23,6 +23,7 @@ import 'package:sprint/features/verification/presentation/verification_request_s
 import 'package:sprint/features/verification/presentation/verification_texts.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 
 /// The Verification section: pending requests in the reviewer's scope, oldest
 /// first, with type, faculty or department, waiting time and how the person
@@ -111,7 +112,7 @@ class _VerificationQueueScreenState
             margin,
             SprintSpacing.space6,
             margin,
-            SprintSpacing.space6,
+            bottomClearance(context),
           ),
           children: [
             header,
@@ -134,7 +135,7 @@ class _VerificationQueueScreenState
                 margin,
                 SprintSpacing.space6,
                 SprintSpacing.space4,
-                SprintSpacing.space6,
+                bottomClearance(context),
               ),
               children: [
                 header,

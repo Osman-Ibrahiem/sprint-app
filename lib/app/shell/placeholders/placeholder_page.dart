@@ -3,6 +3,7 @@ import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
@@ -45,7 +46,7 @@ class PlaceholderPage extends StatelessWidget {
           m,
           SprintSpacing.space6,
           m,
-          SprintSpacing.space6,
+          bottomClearance(context),
         ),
         children: [
           Text(title, style: context.text.titleLg),

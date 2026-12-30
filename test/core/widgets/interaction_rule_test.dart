@@ -126,22 +126,13 @@ void main() {
         form: NavigationForm.tabBar,
       ),
     ),
-    'rail item': () => SizedBox(
-      height: 400,
+    'top bar item': () => SizedBox(
+      width: 400,
       child: AppNavigation(
         destinations: navItems,
         selected: 0,
         onSelected: (_) {},
-        form: NavigationForm.rail,
-      ),
-    ),
-    'sidebar item': () => SizedBox(
-      height: 400,
-      child: AppNavigation(
-        destinations: navItems,
-        selected: 0,
-        onSelected: (_) {},
-        form: NavigationForm.sidebar,
+        form: NavigationForm.topBar,
       ),
     ),
     'popover row': () => SprintPopover<String>(

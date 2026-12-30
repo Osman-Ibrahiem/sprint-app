@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sprint/core/adaptive/photo_source.dart';
 import 'package:go_router/go_router.dart';
@@ -178,7 +179,12 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           child: ContentColumn(
             maxWidth: SprintExtras.editProfileColumnMax,
             child: SingleChildScrollView(
-              padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+              padding: EdgeInsetsDirectional.fromSTEB(
+                SprintSpacing.space4,
+                SprintSpacing.space4,
+                SprintSpacing.space4,
+                bottomClearance(context),
+              ),
               child: ListenableBuilder(
                 listenable: _name,
                 builder: (context, _) {

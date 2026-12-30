@@ -263,6 +263,7 @@
   --icon-lg: 24px;
   --tabbar-height: 64px;
   --tabbar-inset: 22px;
+  --tabbar-width: 430px;
   --tabbar-bottom: 30px;
   --header-height: 64px;
   --notch: 12px;
@@ -271,11 +272,9 @@
   --list-pane: 400px;
   --form-max: 620px;
   --auth-width: 440px;
-  --rail-width: 88px;
-  --sidebar-width: 280px;
   --content-max: 1240px;
   --bp-medium: 600px;
-  --bp-expanded: 840px;
+  --bp-expanded: 1024px;
   --bp-large: 1200px;
   --blur-bar: 10px;
   --opacity-pressed: 0.55;

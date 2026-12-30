@@ -140,9 +140,20 @@ abstract final class AppPaths {
   static String bookingReceipt(String bookingId) =>
       '$bookings/$bookingId/receipt';
 
+  /// Whether the floating tab bar shows over [path]. On a phone only the tabs
+  /// themselves have it: a screen opened from one has its own way back, and
+  /// its own button where the bar would be. Wider windows show a list beside
+  /// what was opened from it, so the bar stays there too, except over booking
+  /// and paying, which stand alone (BR-47).
+  static bool showsTabBar(String path, {required bool compact}) {
+    if (path == notifications) return !compact;
+    final isTab = Uri.parse(path).pathSegments.length <= 1;
+    if (isTab || compact) return isTab;
+    return !path.startsWith('$facilities/') && !isPaymentFlow(path);
+  }
+
   /// The payment flow's own screens (checkout, the confirmation ticket and the
-  /// receipt). On compact they hide the tab bar, as the design does, so the
-  /// only ways out are the screen's own (BR-47).
+  /// receipt).
   static bool isPaymentFlow(String path) =>
       path.contains('/schedule/checkout/') ||
       RegExp(r'^/bookings/[^/]+/(confirmed|receipt)$').hasMatch(path);
@@ -282,7 +293,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     name: AppRouteNames.home,
     path: AppPaths.home,
     icon: PhosphorIconsRegular.house,
-    selectedIcon: PhosphorIconsFill.house,
+    selectedIcon: PhosphorIconsBold.house,
     label: (l) => l.navHome,
     builder: HomeScreen.new,
   ),
@@ -290,7 +301,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     name: AppRouteNames.facilities,
     path: AppPaths.facilities,
     icon: PhosphorIconsRegular.squaresFour,
-    selectedIcon: PhosphorIconsFill.squaresFour,
+    selectedIcon: PhosphorIconsBold.squaresFour,
     label: (l) => l.navFacilities,
     builder: FacilitiesScreen.new,
     subRoutes: [
@@ -395,7 +406,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     name: AppRouteNames.bookings,
     path: AppPaths.bookings,
     icon: PhosphorIconsRegular.ticket,
-    selectedIcon: PhosphorIconsFill.ticket,
+    selectedIcon: PhosphorIconsBold.ticket,
     label: (l) => l.navBookings,
     builder: () => const MyBookingsScreen(),
     subRoutes: [
@@ -469,7 +480,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     name: AppRouteNames.notifications,
     path: AppPaths.notifications,
     icon: PhosphorIconsRegular.bell,
-    selectedIcon: PhosphorIconsFill.bell,
+    selectedIcon: PhosphorIconsBold.bell,
     label: (l) => l.navNotifications,
     builder: () => const NotificationsScreen(),
     access: const RouteAccess(requiresAccount: true),
@@ -478,7 +489,7 @@ final List<ShellDestination> baseDestinations = <ShellDestination>[
     name: AppRouteNames.profile,
     path: AppPaths.profile,
     icon: PhosphorIconsRegular.user,
-    selectedIcon: PhosphorIconsFill.user,
+    selectedIcon: PhosphorIconsBold.user,
     label: (l) => l.navAccount,
     builder: AccountScreen.new,
     subRoutes: [

@@ -9,11 +9,16 @@ abstract final class SprintExtras {
   static const double focusRingWidth = 2;
   static const double focusRingOffset = 2;
 
-  /// Apple tab bar: translucent over the content (adaptive.md). The blur
+  /// The iOS app bar: translucent over the content (adaptive.md). The blur
   /// strength is the `blur-bar` token (`SprintBlur.barSigma`).
   static const double tabBarTranslucentAlpha = 0.85;
 
-  /// Navigation labels (tab bar and rail) stop growing at this text scale
+  /// AppNavigation README: the room between the capsule and its items, and
+  /// the scale the tab name (11) stops at, 13.
+  static const double tabBarPadding = 5;
+  static const double tabLabelMaxTextScale = 13 / 11;
+
+  /// The words of the top bar and a few fixed labels stop growing at this text scale
   /// and stay visible; the rest of the app scales to 200% (decision T2,
   /// refactor 000).
   static const double navLabelMaxTextScale = 1.3;
@@ -245,9 +250,6 @@ abstract final class SprintExtras {
   static const double popoverRadioSelectedRing = 6;
   static const double popoverRadioRing = 2;
 
-  /// Space below the last item of a scrolling screen so the tab bar or a bar
-  /// never covers it, and the larger spacer above a screen's last action.
-  static const double screenBottomPadding = 140;
   static const double spacer32 = 32;
 
   /// Heights of rows and skeleton shapes drawn in Figma.

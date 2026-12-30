@@ -58,10 +58,14 @@ void main() {
     expect(find.byKey(NotificationsScreen.markAllKey), findsNothing);
   });
 
-  testWidgets('medium: a destination with the badge, no bell', (t) async {
+  testWidgets('medium: the bar stays, and notifications is not one of its '
+      'tabs', (t) async {
     await open(t, size: const Size(900, 900));
     final nav = t.widget<AppNavigation>(find.byType(AppNavigation));
-    expect(nav.destinations[nav.selected].label, ar.navNotifications);
+    expect(
+      nav.destinations.map((d) => d.label),
+      isNot(contains(ar.navNotifications)),
+    );
   });
 
   testWidgets('M6: verification titles are the design ones', (t) async {

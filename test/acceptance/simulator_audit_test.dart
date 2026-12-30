@@ -81,7 +81,7 @@ void main() {
     }, variant: ios);
 
     testWidgets('beside its list a facility appears in place', (t) async {
-      await pumpSprintApp(t, size: const Size(1000, 800));
+      await pumpSprintApp(t, size: const Size(1100, 800));
       routerOf(t).go(AppPaths.facilities);
       await t.pumpAndSettle();
       routerOf(t).go('${AppPaths.facilities}/${SeedIds.poolFacility}');
@@ -272,7 +272,7 @@ void main() {
   }, variant: phones);
 
   testWidgets('beside an open facility the search still takes text', (t) async {
-    await pumpSprintApp(t, size: const Size(1000, 800));
+    await pumpSprintApp(t, size: const Size(1100, 800));
     routerOf(t).go('${AppPaths.facilities}/${SeedIds.poolFacility}');
     await t.pumpAndSettle();
     await t.tap(searchField());
