@@ -76,6 +76,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.chartGrid,
     required this.qrInk,
     required this.qrGround,
+    required this.shadowSegment,
     required this.shadowCard,
     required this.shadowSheet,
     required this.shadowPopover,
@@ -152,6 +153,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color chartGrid;
   final Color qrInk;
   final Color qrGround;
+  final List<BoxShadow> shadowSegment;
   final List<BoxShadow> shadowCard;
   final List<BoxShadow> shadowSheet;
   final List<BoxShadow> shadowPopover;
@@ -228,6 +230,9 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chartGrid: Color(0xFFEAEFEF),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
+    shadowSegment: <BoxShadow>[
+    BoxShadow(offset: Offset(0.0, 1.0), blurRadius: 4.0, color: Color(0x240D282E)),
+  ],
     shadowCard: <BoxShadow>[
     BoxShadow(offset: Offset(0.0, 3.0), blurRadius: 12.0, color: Color(0x140D282E)),
   ],
@@ -313,6 +318,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chartGrid: Color(0xFF263134),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
+    shadowSegment: <BoxShadow>[],
     shadowCard: <BoxShadow>[],
     shadowSheet: <BoxShadow>[
     BoxShadow(offset: Offset(0.0, 16.0), blurRadius: 26.0, color: Color(0x5700141A)),
@@ -396,6 +402,9 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chartGrid: Color(0xFF8F9DA0),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
+    shadowSegment: <BoxShadow>[
+    BoxShadow(offset: Offset(0.0, 1.0), blurRadius: 4.0, color: Color(0x240D282E)),
+  ],
     shadowCard: <BoxShadow>[
     BoxShadow(offset: Offset(0.0, 3.0), blurRadius: 12.0, color: Color(0x140D282E)),
   ],
@@ -481,6 +490,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chartGrid: Color(0xFF5D6C70),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
+    shadowSegment: <BoxShadow>[],
     shadowCard: <BoxShadow>[],
     shadowSheet: <BoxShadow>[
     BoxShadow(offset: Offset(0.0, 16.0), blurRadius: 26.0, color: Color(0x5700141A)),
@@ -565,6 +575,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? chartGrid,
     Color? qrInk,
     Color? qrGround,
+    List<BoxShadow>? shadowSegment,
     List<BoxShadow>? shadowCard,
     List<BoxShadow>? shadowSheet,
     List<BoxShadow>? shadowPopover,
@@ -641,6 +652,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       chartGrid: chartGrid ?? this.chartGrid,
       qrInk: qrInk ?? this.qrInk,
       qrGround: qrGround ?? this.qrGround,
+      shadowSegment: shadowSegment ?? this.shadowSegment,
       shadowCard: shadowCard ?? this.shadowCard,
       shadowSheet: shadowSheet ?? this.shadowSheet,
       shadowPopover: shadowPopover ?? this.shadowPopover,
@@ -722,6 +734,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       chartGrid: Color.lerp(chartGrid, other.chartGrid, t)!,
       qrInk: Color.lerp(qrInk, other.qrInk, t)!,
       qrGround: Color.lerp(qrGround, other.qrGround, t)!,
+      shadowSegment: BoxShadow.lerpList(shadowSegment, other.shadowSegment, t)!,
       shadowCard: BoxShadow.lerpList(shadowCard, other.shadowCard, t)!,
       shadowSheet: BoxShadow.lerpList(shadowSheet, other.shadowSheet, t)!,
       shadowPopover: BoxShadow.lerpList(shadowPopover, other.shadowPopover, t)!,

@@ -1,7 +1,11 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
 import 'package:sprint/core/widgets/popover/popover.dart';
@@ -131,29 +135,120 @@ void main() {
   });
 
   group('SegmentedControl', () {
-    testWidgets('tap and arrow keys change the selection; whole row is 48', (
-      tester,
-    ) async {
-      var value = 0;
-      await pumpWidgetUnder(
+    Future<void> pumpSegments(
+      WidgetTester tester,
+      List<String> labels, {
+      int selected = 0,
+      ValueChanged<int>? onChanged,
+      bool dark = false,
+      Locale locale = const Locale('ar'),
+    }) async {
+      var value = selected;
+      await pumpWidgetUnderAndSettle(
         tester,
         StatefulBuilder(
           builder: (context, set) => SegmentedControl(
-            labels: const ['الجاية (3)', 'اللي فاتت'],
+            semanticLabel: 'حجوزاتي',
+            labels: labels,
             selected: value,
-            onChanged: (v) => set(() => value = v),
+            onChanged: (v) {
+              onChanged?.call(v);
+              set(() => value = v);
+            },
           ),
         ),
+        dark: dark,
+        locale: locale,
+        reduceMotion: false,
       );
-      expect(
-        tester.getSize(find.byKey(SegmentedControl.segmentKey(1))).height,
-        greaterThanOrEqualTo(48),
+    }
+
+    Rect thumb(WidgetTester t) =>
+        t.getRect(find.byKey(SegmentedControl.thumbKey));
+    Rect segment(WidgetTester t, int i) =>
+        t.getRect(find.byKey(SegmentedControl.segmentKey(i)));
+
+    testWidgets('a 44 thumb, 3 inside a 50 track that is all hit area', (
+      tester,
+    ) async {
+      await pumpSegments(tester, const ['الجاية', 'اللي فاتت']);
+      expect(thumb(tester).height, SprintSize.controlHeightSm);
+      expect(segment(tester, 0).height, 50);
+      expect(segment(tester, 0).width, segment(tester, 1).width);
+      expect(thumb(tester), segment(tester, 0).deflate(3));
+    });
+
+    testWidgets('the thumb slides to the tapped one, in both directions', (
+      tester,
+    ) async {
+      for (final locale in const [Locale('ar'), Locale('en')]) {
+        // A new tree for each language.
+        await tester.pumpWidget(const SizedBox());
+        await pumpSegments(
+          tester,
+          const ['أ', 'ب', 'ج'],
+          locale: locale,
+        );
+        await tester.tap(find.byKey(SegmentedControl.segmentKey(2)));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 60));
+        expect(thumb(tester).center.dx, isNot(segment(tester, 0).center.dx));
+        expect(thumb(tester).center.dx, isNot(segment(tester, 2).center.dx));
+        await tester.pumpAndSettle();
+        expect(
+          thumb(tester).center.dx,
+          moreOrLessEquals(segment(tester, 2).center.dx, epsilon: 0.01),
+        );
+      }
+    });
+
+    testWidgets('the arrows move the selection and the focus with it', (
+      tester,
+    ) async {
+      final picked = <int>[];
+      await pumpSegments(
+        tester,
+        const ['أ', 'ب', 'ج'],
+        onChanged: picked.add,
       );
-      await tester.tap(find.text('اللي فاتت'));
-      await tester.pump();
-      expect(value, 1);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
+      await tester.pumpAndSettle();
+      // Arabic: the next one is on the left.
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(picked, [1, 2, 1]);
+    });
+
+    testWidgets('a screen reader meets a named list of tabs', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpSegments(tester, const ['الجاية', 'اللي فاتت']);
+      expect(find.bySemanticsLabel('حجوزاتي'), findsOneWidget);
+      final open = tester.getSemantics(
+        find.byKey(SegmentedControl.segmentKey(0)),
+      );
+      expect(open.role, SemanticsRole.tab);
+      expect(open.flagsCollection.isSelected, Tristate.isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('the raised one has a shadow in Light only', (tester) async {
+      for (final dark in [false, true]) {
+        await pumpSegments(
+          tester,
+          const ['الجاية', 'اللي فاتت'],
+          dark: dark,
+        );
+        final box =
+            tester
+                    .widget<DecoratedBox>(find.byKey(SegmentedControl.thumbKey))
+                    .decoration
+                as BoxDecoration;
+        expect(box.boxShadow, dark ? isEmpty : isNotEmpty);
+      }
     });
   });
 

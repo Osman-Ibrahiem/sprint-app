@@ -70,6 +70,7 @@
   --chart-grid: var(--line);
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
+  --shadow-segment: 0 1px 4px rgba(13, 40, 46, 0.14);
   --shadow-card: 0 3px 12px rgba(13, 40, 46, 0.08);
   --shadow-sheet: 0 16px 26px rgba(0, 20, 26, 0.34);
   --shadow-popover: 0 14px 44px rgba(0, 0, 0, 0.26);
@@ -146,6 +147,7 @@
   --chart-grid: var(--line);
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
+  --shadow-segment: none;
   --shadow-card: none;
   --shadow-sheet: 0 16px 26px rgba(0, 20, 26, 0.34);
   --shadow-popover: 0 14px 44px rgba(0, 0, 0, 0.26);
@@ -222,6 +224,7 @@
   --chart-grid: var(--line);
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
+  --shadow-segment: none;
   --shadow-card: none;
   --shadow-sheet: 0 16px 26px rgba(0, 20, 26, 0.34);
   --shadow-popover: 0 14px 44px rgba(0, 0, 0, 0.26);

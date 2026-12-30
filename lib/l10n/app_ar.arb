@@ -1461,7 +1461,7 @@
   "gallery007SampleTime": "4:00 م",
   "gallery007SampleDate": "الخميس 12 نوفمبر · 6:00 – 8:00 م",
   "gallery007SampleAction": "عرض التذكرة",
-  "gallery007SampleUpcoming": "الجاية (3)",
+  "gallery007SampleUpcoming": "الجاية",
   "gallery007SamplePast": "اللي فاتت",
   "gallery007SampleLanguage": "اللغة",
   "gallery007SampleLanguageValue": "العربية",
@@ -1479,24 +1479,8 @@
   "navNotifications": "الإشعارات",
   "catalogueFacilitiesTitle": "كل المنشآت",
   "bookingsTitle": "حجوزاتي",
-  "bookingsSegmentUpcoming": "الجاية ({count})",
-  "@bookingsSegmentUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "bookingsSegmentUpcomingPlain": "الجاية",
+  "bookingsSegmentUpcoming": "الجاية",
   "bookingsSegmentPast": "اللي فاتت",
-  "bookingsSegmentUpcomingSpoken": "الجاية، {count, plural, =1{حجز واحد} =2{حجزين} other{{count} حجوزات}}",
-  "@bookingsSegmentUpcomingSpoken": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bookingsEmptyTitle": "لسه مفيش حجوزات.",
   "bookingsEmptyBody": "المنشآت مستنياك",
   "bookingsUpcomingEmptyTitle": "مفيش حجوزات جاية",

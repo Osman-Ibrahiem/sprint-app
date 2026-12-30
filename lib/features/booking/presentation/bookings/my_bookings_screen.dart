@@ -80,13 +80,6 @@ class MyBookingsScreen extends ConsumerWidget {
       context.go(wide ? _location(null, next) : _location(null, next));
     }
 
-    final upcomingCount = upcoming.value?.length ?? 0;
-    final labels = [
-      upcomingCount > 0
-          ? l10n.bookingsSegmentUpcoming(upcomingCount)
-          : l10n.bookingsSegmentUpcomingPlain,
-      l10n.bookingsSegmentPast,
-    ];
     final list = Padding(
       key: listPaneKey,
       padding: EdgeInsetsDirectional.only(
@@ -110,13 +103,8 @@ class MyBookingsScreen extends ConsumerWidget {
             const SizedBox(height: SprintSpacing.space5),
             SegmentedControl(
               key: segmentKey,
-              labels: labels,
-              semanticLabels: [
-                upcomingCount > 0
-                    ? l10n.bookingsSegmentUpcomingSpoken(upcomingCount)
-                    : l10n.bookingsSegmentUpcomingPlain,
-                l10n.bookingsSegmentPast,
-              ],
+              semanticLabel: l10n.bookingsTitle,
+              labels: [l10n.bookingsSegmentUpcoming, l10n.bookingsSegmentPast],
               selected: seg == BookingSegment.upcoming ? 0 : 1,
               onChanged: setSegment,
             ),

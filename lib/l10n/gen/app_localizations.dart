@@ -4088,7 +4088,7 @@ abstract class AppLocalizations {
   /// No description provided for @gallery007SampleUpcoming.
   ///
   /// In ar, this message translates to:
-  /// **'الجاية (3)'**
+  /// **'الجاية'**
   String get gallery007SampleUpcoming;
 
   /// No description provided for @gallery007SamplePast.
@@ -4196,26 +4196,14 @@ abstract class AppLocalizations {
   /// No description provided for @bookingsSegmentUpcoming.
   ///
   /// In ar, this message translates to:
-  /// **'الجاية ({count})'**
-  String bookingsSegmentUpcoming(int count);
-
-  /// No description provided for @bookingsSegmentUpcomingPlain.
-  ///
-  /// In ar, this message translates to:
   /// **'الجاية'**
-  String get bookingsSegmentUpcomingPlain;
+  String get bookingsSegmentUpcoming;
 
   /// No description provided for @bookingsSegmentPast.
   ///
   /// In ar, this message translates to:
   /// **'اللي فاتت'**
   String get bookingsSegmentPast;
-
-  /// No description provided for @bookingsSegmentUpcomingSpoken.
-  ///
-  /// In ar, this message translates to:
-  /// **'الجاية، {count, plural, =1{حجز واحد} =2{حجزين} other{{count} حجوزات}}'**
-  String bookingsSegmentUpcomingSpoken(int count);
 
   /// No description provided for @bookingsEmptyTitle.
   ///

@@ -2442,7 +2442,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallery007SampleAction => 'View ticket';
 
   @override
-  String get gallery007SampleUpcoming => 'Upcoming (3)';
+  String get gallery007SampleUpcoming => 'Upcoming';
 
   @override
   String get gallery007SamplePast => 'Past';
@@ -2498,26 +2498,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingsTitle => 'My bookings';
 
   @override
-  String bookingsSegmentUpcoming(int count) {
-    return 'Upcoming ($count)';
-  }
-
-  @override
-  String get bookingsSegmentUpcomingPlain => 'Upcoming';
+  String get bookingsSegmentUpcoming => 'Upcoming';
 
   @override
   String get bookingsSegmentPast => 'Past';
-
-  @override
-  String bookingsSegmentUpcomingSpoken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count bookings',
-      one: '1 booking',
-    );
-    return 'Upcoming, $_temp0';
-  }
 
   @override
   String get bookingsEmptyTitle => 'No bookings yet.';

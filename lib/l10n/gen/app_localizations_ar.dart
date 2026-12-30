@@ -2426,7 +2426,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gallery007SampleAction => 'عرض التذكرة';
 
   @override
-  String get gallery007SampleUpcoming => 'الجاية (3)';
+  String get gallery007SampleUpcoming => 'الجاية';
 
   @override
   String get gallery007SamplePast => 'اللي فاتت';
@@ -2482,27 +2482,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingsTitle => 'حجوزاتي';
 
   @override
-  String bookingsSegmentUpcoming(int count) {
-    return 'الجاية ($count)';
-  }
-
-  @override
-  String get bookingsSegmentUpcomingPlain => 'الجاية';
+  String get bookingsSegmentUpcoming => 'الجاية';
 
   @override
   String get bookingsSegmentPast => 'اللي فاتت';
-
-  @override
-  String bookingsSegmentUpcomingSpoken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count حجوزات',
-      two: 'حجزين',
-      one: 'حجز واحد',
-    );
-    return 'الجاية، $_temp0';
-  }
 
   @override
   String get bookingsEmptyTitle => 'لسه مفيش حجوزات.';

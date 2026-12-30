@@ -52,7 +52,7 @@ void main() {
       onTap: () {},
     ),
     'SegmentedControl': SegmentedControl(
-      labels: const ['الجاية (3)', 'اللي فاتت'],
+      labels: const ['الجاية', 'اللي فاتت'],
       selected: 0,
       onChanged: (_) {},
     ),

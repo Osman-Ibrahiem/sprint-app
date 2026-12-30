@@ -276,9 +276,9 @@ abstract final class SprintExtras {
   static const double avatarLarge = 64;
   static const double avatarSmall = 48;
 
-  /// SegmentedControl: the segment is the track minus its padding; the whole
-  /// track height is the hit area.
-  static const double segmentHeight = 40;
+  /// SegmentedControl: the track around the open segment. It belongs to the
+  /// hit area, which makes 50 of the drawn 44.
+  static const double segmentTrackPadding = 3;
 
   /// Search clear button and its icon.
   static const double searchClearTarget = 48;

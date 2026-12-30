@@ -1457,7 +1457,7 @@
   "gallery007SampleTime": "4:00 PM",
   "gallery007SampleDate": "Thu 12 Nov · 6:00 – 8:00 PM",
   "gallery007SampleAction": "View ticket",
-  "gallery007SampleUpcoming": "Upcoming (3)",
+  "gallery007SampleUpcoming": "Upcoming",
   "gallery007SamplePast": "Past",
   "gallery007SampleLanguage": "Language",
   "gallery007SampleLanguageValue": "Arabic",
@@ -1475,24 +1475,8 @@
   "navNotifications": "Alerts",
   "catalogueFacilitiesTitle": "All facilities",
   "bookingsTitle": "My bookings",
-  "bookingsSegmentUpcoming": "Upcoming ({count})",
-  "@bookingsSegmentUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "bookingsSegmentUpcomingPlain": "Upcoming",
+  "bookingsSegmentUpcoming": "Upcoming",
   "bookingsSegmentPast": "Past",
-  "bookingsSegmentUpcomingSpoken": "Upcoming, {count, plural, =1{1 booking} other{{count} bookings}}",
-  "@bookingsSegmentUpcomingSpoken": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bookingsEmptyTitle": "No bookings yet.",
   "bookingsEmptyBody": "The facilities are waiting for you",
   "bookingsUpcomingEmptyTitle": "No upcoming bookings",

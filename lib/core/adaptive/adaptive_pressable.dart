@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:sprint/core/tokens/sprint_opacity.g.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/a11y/sprint_focus_ring.dart';
@@ -29,6 +30,7 @@ class AdaptivePressable extends StatefulWidget {
     this.liveRegion = false,
     this.focusNode,
     this.expand = false,
+    this.role = SemanticsRole.none,
     super.key,
   });
 
@@ -55,6 +57,9 @@ class AdaptivePressable extends StatefulWidget {
 
   /// The caller's node, used by the day strip to move focus with arrow keys.
   final FocusNode? focusNode;
+
+  /// What a screen reader calls it when it is more than a button (a tab).
+  final SemanticsRole role;
 
   static const fadeKey = ValueKey<String>('adaptive-fade');
   static const rippleKey = ValueKey<String>('adaptive-ripple');
@@ -162,6 +167,7 @@ class _AdaptivePressableState extends State<AdaptivePressable> {
 
     return Semantics(
       container: true,
+      role: widget.role,
       button: true,
       enabled: enabled,
       selected: widget.selected,
