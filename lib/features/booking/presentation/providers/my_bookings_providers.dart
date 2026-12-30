@@ -5,6 +5,7 @@ import 'package:sprint/core/providers/data_providers.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/result/result.dart';
 import 'package:sprint/core/time/clock_provider.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/cancel_preview.dart';
 import 'package:sprint/features/booking/domain/unit_settings.dart';
@@ -12,8 +13,10 @@ import 'package:sprint/features/booking/presentation/bookings/booking_row_data.d
 import 'package:sprint/features/catalogue/domain/bookable_unit.dart';
 import 'package:sprint/features/catalogue/domain/facility.dart';
 import 'package:sprint/features/catalogue/domain/trainer.dart';
+import 'package:sprint/features/catalogue/presentation/facility_place_look.dart';
 import 'package:sprint/features/identity/domain/user.dart';
 import 'package:sprint/features/payments/domain/payment.dart';
+import 'package:sprint/features/payments/domain/payment_repository.dart';
 import 'package:sprint/features/payments/domain/refund.dart';
 
 part 'my_bookings_providers.g.dart';
@@ -53,7 +56,8 @@ Future<List<Booking>> myBookings(Ref ref, BookingSegment segment) async {
   return picked;
 }
 
-/// The same lists with the names each row shows: facility, unit and trainer.
+/// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
 @riverpod
 Future<List<BookingRowInfo>> myBookingRows(
   Ref ref,
@@ -62,13 +66,14 @@ Future<List<BookingRowInfo>> myBookingRows(
   final list = await ref.watch(myBookingsProvider(segment).future);
   final catalogue = ref.watch(catalogueRepositoryProvider);
   final identity = ref.watch(identityRepositoryProvider);
-  final facilities = <String, String>{};
+  final payments = ref.watch(paymentRepositoryProvider);
+  final facilities = <String, Facility?>{};
   final units = <String, String>{};
   final trainerNames = <String, String?>{};
   final out = <BookingRowInfo>[];
   for (final b in list) {
-    facilities[b.facilityId] ??=
-        (await catalogue.getFacility(b.facilityId))?.name ?? '';
+    final facility = facilities[b.facilityId] ??=
+        await catalogue.getFacility(b.facilityId);
     units[b.unitId] ??= (await catalogue.getUnit(b.unitId))?.name ?? '';
     String? trainerName;
     if (b.trainerId != null) {
@@ -81,14 +86,38 @@ Future<List<BookingRowInfo>> myBookingRows(
       }
       trainerName = trainerNames[b.trainerId];
     }
+    final (:paid, :refunded) =
+        segment == BookingSegment.past && b.priceAtBooking > 0
+        ? await _moneyOf(payments, b.id)
+        : (paid: 0, refunded: 0);
     out.add(BookingRowInfo(
       booking: b,
-      facilityName: facilities[b.facilityId]!,
+      facilityName: facility?.name ?? '',
       unitName: units[b.unitId]!,
+      place: facility?.type.placeLook ?? PlaceLook.hall,
       trainerName: trainerName,
+      paid: paid,
+      refunded: refunded,
     ));
   }
   return out;
+}
+
+/// The succeeded payments of a booking, and what came back of them.
+Future<({int paid, int refunded})> _moneyOf(
+  PaymentRepository payments,
+  String bookingId,
+) async {
+  var paid = 0;
+  var refunded = 0;
+  for (final p in await payments.payments(bookingId)) {
+    if (p.status != PaymentStatus.succeeded) continue;
+    paid += p.amount;
+    for (final r in await payments.refunds(p.id)) {
+      if (r.status == RefundStatus.succeeded) refunded += r.amount;
+    }
+  }
+  return (paid: paid, refunded: refunded);
 }
 
 /// Everything the details screen shows about one booking.
@@ -151,16 +180,7 @@ Future<BookingDetails?> bookingDetails(Ref ref, String bookingId) async {
   final unit = await catalogue.getUnit(b.unitId);
   if (facility == null || unit == null) return null;
 
-  final all = await payments.payments(bookingId);
-  var paid = 0;
-  var refunded = 0;
-  for (final p in all) {
-    if (p.status != PaymentStatus.succeeded) continue;
-    paid += p.amount;
-    for (final r in await payments.refunds(p.id)) {
-      if (r.status == RefundStatus.succeeded) refunded += r.amount;
-    }
-  }
+  final (:paid, :refunded) = await _moneyOf(payments, bookingId);
 
   Trainer? trainer;
   User? trainerUser;

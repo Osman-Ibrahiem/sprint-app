@@ -60,6 +60,13 @@ abstract final class SprintText {
     fontWeight: FontWeight.w800,
     height: 1.2,
   );
+  static const TextStyle numberDay = TextStyle(
+    fontFamily: 'Cairo',
+    fontFamilyFallback: ['system-ui', 'sans-serif'],
+    fontSize: 32.0,
+    fontWeight: FontWeight.w800,
+    height: 1.25,
+  );
   static const TextStyle price = TextStyle(
     fontFamily: 'Cairo',
     fontFamilyFallback: ['system-ui', 'sans-serif'],

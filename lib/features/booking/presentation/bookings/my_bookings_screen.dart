@@ -82,15 +82,12 @@ class MyBookingsScreen extends ConsumerWidget {
 
     final list = Padding(
       key: listPaneKey,
-      padding: EdgeInsetsDirectional.only(
-        start: wide ? SprintSpacing.space6 : SprintSpacing.space4,
-        end: wide ? SprintSpacing.space6 : SprintSpacing.space4,
-        top: SprintSpacing.space2,
-      ),
+      padding: const EdgeInsetsDirectional.only(top: SprintSpacing.space2),
       child: SafeArea(
         bottom: false,
         child: BookingsList(
           segment: seg,
+          margin: wide ? SprintSpacing.space6 : SprintSpacing.space4,
           selectedId: selected,
           hasUpcoming: hasUpcoming,
           hasPast: hasPast,

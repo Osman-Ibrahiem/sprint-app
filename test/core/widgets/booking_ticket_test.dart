@@ -85,7 +85,11 @@ void main() {
         tester,
         ticket(state: BookingTicketState.past, status: status),
       );
-      expect(paper(tester).torn, isTrue, reason: status.name);
+      expect(
+        paper(tester).tornEdge,
+        TicketEdge.foot,
+        reason: status.name,
+      );
       expect(paper(tester).stub, isNull);
       expect(find.byKey(BookingTicket.qrKey), findsNothing);
       expect(find.byType(StatusBadge), findsOneWidget);
@@ -108,7 +112,7 @@ void main() {
         status: SprintStatus.pendingPayment,
       ),
     );
-    expect(paper(tester).torn, isFalse);
+    expect(paper(tester).tornEdge, isNull);
     expect(paper(tester).stub, isNull);
     expect(find.byKey(BookingTicket.qrKey), findsNothing);
     expect(find.text('في انتظار الدفع'), findsOneWidget);

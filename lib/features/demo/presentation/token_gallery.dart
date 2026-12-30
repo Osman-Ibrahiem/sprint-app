@@ -80,6 +80,7 @@ const _types = <(String, TextStyle)>[
   ('headline', SprintText.headline),
   ('button', SprintText.button),
   ('number-lg', SprintText.numberLg),
+  ('number-day', SprintText.numberDay),
   ('price', SprintText.price),
   ('number', SprintText.number),
   ('body', SprintText.body),

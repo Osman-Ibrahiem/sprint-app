@@ -1,3 +1,4 @@
+import 'package:flutter/painting.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 
 /// Constants that the design docs state in prose but that `tokens.json` does
@@ -222,13 +223,34 @@ abstract final class SprintExtras {
   static const double receiptPdfTitleSize = 20;
   static const double receiptPdfBodySize = 12;
   static const double receiptPdfRowGap = 8;
+  /// BookingCard README: the least height in "حجوزاتي" and the frame around
+  /// the open one. The words keep to this much of the photo, where the place's
+  /// colour is dark enough under them.
+  static const double bookingCardHeight = 118;
+  static const double bookingCardRing = 7;
+  static const double bookingCardWords = 0.82;
+  static const List<double> bookingScrim = [0.9, 0.72, 0.08];
+  static const List<double> bookingScrimOver = [0.9, 0.82, 0.5];
+  static const List<double> bookingScrimStops = [0, 0.72, 1];
+
+  /// The dashes of the cut over a photo.
+  static const double photoCutAlpha = 0.75;
+
+  /// The photo of a booking that is over: 35% of its colour.
+  static const ColorFilter photoOverFilter = ColorFilter.matrix([
+    0.4882, 0.4649, 0.0469, 0, 0, //
+    0.1382, 0.8149, 0.0469, 0, 0, //
+    0.1382, 0.4649, 0.3969, 0, 0, //
+    0, 0, 0, 1, 0, //
+  ]);
+
   static const double receiptPdfSectionGap = 16;
   static const double receiptPdfTagGap = 6;
 
   // Feature 007 layout constants of the design pack (R13). Figma states them
   // as raw numbers with no token; promote them with the others later.
 
-  /// Selected BookingRow border, drawn inside so the height does not change.
+  /// The edge of a selected SlotChip in Dark.
   static const double selectedBorderWidth = 2;
 
   /// Medium-class pane widths: list pane of My bookings and Notifications,
@@ -257,9 +279,6 @@ abstract final class SprintExtras {
   static const double spacer32 = 32;
 
   /// Heights of rows and skeleton shapes drawn in Figma.
-  static const double bookingRowHeight = 190;
-  static const double bookingRowSelectedHeight = 194;
-  static const double bookingRowWrappedHeight = 210;
   static const double notificationCardHeight = 110;
   static const double profileCardHeight = 140;
 

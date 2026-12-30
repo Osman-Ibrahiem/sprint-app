@@ -202,6 +202,7 @@
   "slotSpoken": "At {time}, {state}",
   "slotSpokenWithPrice": "At {time}, {state}, {price}",
   "dayToday": "Today",
+  "dayTomorrow": "Tomorrow",
   "dayTodayShort": "Today",
   "dayHasRoom": "Places available",
   "dayNoRoom": "No places available",
@@ -1501,6 +1502,15 @@
   "bookingsActionDetails": "Details",
   "bookingsToday": "Today",
   "bookingsNoteFree": "Free",
+  "bookingsNoteRefunded": "{amount} refunded",
+  "@bookingsNoteRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsNoteNoRefund": "No refund",
   "bookingsNoteTrainer": "With {name}",
   "@bookingsNoteTrainer": {
     "placeholders": {

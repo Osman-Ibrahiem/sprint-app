@@ -16,18 +16,32 @@ import 'package:sprint/core/widgets/ticket/ticket_path.dart';
 ///   body. With a bounded height the stub keeps its size and the body takes
 ///   the rest, so a long body can scroll above a fixed stub.
 /// - [Axis.horizontal], a wide window: the stub is on the end side.
-/// - With no stub it is one sheet, and [torn] gives it the edge of a ticket
-///   whose stub is gone.
+/// - With no stub it is one sheet, and [tornEdge] gives it the edge of a
+///   ticket whose stub is gone.
+///
+/// [Ticket.card] is the small one of a list: its parts paint themselves.
 class Ticket extends StatelessWidget {
   const Ticket({
     required this.body,
     this.stub,
     this.axis = Axis.vertical,
     this.stubWidth = SprintExtras.ticketStubWidth,
-    this.torn = false,
+    this.tornEdge,
     this.overPhoto = false,
     super.key,
-  }) : assert(!torn || stub == null, 'a torn ticket has no stub');
+  }) : isCard = false,
+       assert(tornEdge == null || stub == null, 'a torn ticket has no stub');
+
+  const Ticket.card({
+    required this.body,
+    this.stub,
+    this.axis = Axis.horizontal,
+    this.tornEdge,
+    super.key,
+  }) : isCard = true,
+       stubWidth = SprintSize.stubWidth,
+       overPhoto = false,
+       assert(tornEdge == null || stub == null, 'a torn ticket has no stub');
 
   final Widget body;
   final Widget? stub;
@@ -35,7 +49,8 @@ class Ticket extends StatelessWidget {
 
   /// The stub's width when [axis] is horizontal.
   final double stubWidth;
-  final bool torn;
+  final TicketEdge? tornEdge;
+  final bool isCard;
 
   /// A photo behind it needs the deep shadow; the page takes the card's.
   final bool overPhoto;
@@ -43,19 +58,36 @@ class Ticket extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final direction = Directionality.of(context);
     return _TicketBox(
       body: body,
       stub: stub,
       axis: axis,
       stubWidth: stubWidth,
-      torn: torn,
-      color: colors.surface,
-      cutColor: colors.ticketCut,
-      shadows: overPhoto ? colors.shadowSheet : colors.shadowCard,
-      textDirection: Directionality.of(context),
+      radius: isCard ? SprintRadius.lg : SprintRadius.xl,
+      tear: switch (tornEdge) {
+        null => null,
+        TicketEdge.foot => TicketTear.foot,
+        TicketEdge.end =>
+          direction == TextDirection.rtl ? TicketTear.left : TicketTear.right,
+      },
+      color: isCard ? null : colors.surface,
+      cutColor: isCard
+          ? colors.onPhotoLight.withValues(alpha: SprintExtras.photoCutAlpha)
+          : colors.ticketCut,
+      shadows: switch (this) {
+        // What is left of a small one lies flat on the page.
+        Ticket(isCard: true, tornEdge: TicketEdge()) => const [],
+        Ticket(overPhoto: true) => colors.shadowSheet,
+        _ => colors.shadowCard,
+      },
+      textDirection: direction,
     );
   }
 }
+
+/// The edge the stub was torn off.
+enum TicketEdge { foot, end }
 
 enum _Slot { body, stub }
 
@@ -65,7 +97,8 @@ class _TicketBox extends SlottedMultiChildRenderObjectWidget<_Slot, RenderBox> {
     required this.stub,
     required this.axis,
     required this.stubWidth,
-    required this.torn,
+    required this.radius,
+    required this.tear,
     required this.color,
     required this.cutColor,
     required this.shadows,
@@ -76,8 +109,11 @@ class _TicketBox extends SlottedMultiChildRenderObjectWidget<_Slot, RenderBox> {
   final Widget? stub;
   final Axis axis;
   final double stubWidth;
-  final bool torn;
-  final Color color;
+  final double radius;
+  final TicketTear? tear;
+
+  /// Null when the parts paint themselves.
+  final Color? color;
   final Color cutColor;
   final List<BoxShadow> shadows;
   final TextDirection textDirection;
@@ -259,10 +295,10 @@ class _RenderTicket extends RenderBox
 
   Path get _path => ticketPath(
     size,
-    radius: SprintRadius.xl,
+    radius: _look.radius,
     notch: _wide ? SprintSize.notchSm : SprintSize.notch,
     cut: _cut,
-    torn: _look.torn,
+    tear: _look.tear,
   );
 
   @override
@@ -272,7 +308,9 @@ class _RenderTicket extends RenderBox
     for (final shadow in _look.shadows) {
       context.canvas.drawPath(placed.shift(shadow.offset), shadow.toPaint());
     }
-    context.canvas.drawPath(placed, Paint()..color = _look.color);
+    if (_look.color case final color?) {
+      context.canvas.drawPath(placed, Paint()..color = color);
+    }
     _clip.layer = context.pushClipPath(
       needsCompositing,
       offset,

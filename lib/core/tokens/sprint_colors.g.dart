@@ -75,6 +75,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.chart4,
     required this.chart5,
     required this.chartGrid,
+    required this.paper,
+    required this.paperInk,
+    required this.paperInkMuted,
+    required this.paperAccent,
     required this.qrInk,
     required this.qrGround,
     required this.shadowSegment,
@@ -153,6 +157,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color chart4;
   final Color chart5;
   final Color chartGrid;
+  final Color paper;
+  final Color paperInk;
+  final Color paperInkMuted;
+  final Color paperAccent;
   final Color qrInk;
   final Color qrGround;
   final List<BoxShadow> shadowSegment;
@@ -231,6 +239,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chart4: Color(0xFF8E24AA),
     chart5: Color(0xFF475569),
     chartGrid: Color(0xFFEAEFEF),
+    paper: Color(0xFFFFFFFF),
+    paperInk: Color(0xFF0D1416),
+    paperInkMuted: Color(0xFF566367),
+    paperAccent: Color(0xFFB83A16),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
     shadowSegment: <BoxShadow>[
@@ -320,6 +332,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chart4: Color(0xFFE57FB4),
     chart5: Color(0xFFF87171),
     chartGrid: Color(0xFF263134),
+    paper: Color(0xFFFFFFFF),
+    paperInk: Color(0xFF0D1416),
+    paperInkMuted: Color(0xFF566367),
+    paperAccent: Color(0xFFB83A16),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
     shadowSegment: <BoxShadow>[],
@@ -405,6 +421,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chart4: Color(0xFF8E24AA),
     chart5: Color(0xFF475569),
     chartGrid: Color(0xFF8F9DA0),
+    paper: Color(0xFFFFFFFF),
+    paperInk: Color(0xFF0D1416),
+    paperInkMuted: Color(0xFF566367),
+    paperAccent: Color(0xFFB83A16),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
     shadowSegment: <BoxShadow>[
@@ -494,6 +514,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     chart4: Color(0xFFE57FB4),
     chart5: Color(0xFFF87171),
     chartGrid: Color(0xFF5D6C70),
+    paper: Color(0xFFFFFFFF),
+    paperInk: Color(0xFF0D1416),
+    paperInkMuted: Color(0xFF566367),
+    paperAccent: Color(0xFFB83A16),
     qrInk: Color(0xFF0D1416),
     qrGround: Color(0xFFFFFFFF),
     shadowSegment: <BoxShadow>[],
@@ -580,6 +604,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? chart4,
     Color? chart5,
     Color? chartGrid,
+    Color? paper,
+    Color? paperInk,
+    Color? paperInkMuted,
+    Color? paperAccent,
     Color? qrInk,
     Color? qrGround,
     List<BoxShadow>? shadowSegment,
@@ -658,6 +686,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
       chart4: chart4 ?? this.chart4,
       chart5: chart5 ?? this.chart5,
       chartGrid: chartGrid ?? this.chartGrid,
+      paper: paper ?? this.paper,
+      paperInk: paperInk ?? this.paperInk,
+      paperInkMuted: paperInkMuted ?? this.paperInkMuted,
+      paperAccent: paperAccent ?? this.paperAccent,
       qrInk: qrInk ?? this.qrInk,
       qrGround: qrGround ?? this.qrGround,
       shadowSegment: shadowSegment ?? this.shadowSegment,
@@ -741,6 +773,10 @@ class SprintColors extends ThemeExtension<SprintColors> {
       chart4: Color.lerp(chart4, other.chart4, t)!,
       chart5: Color.lerp(chart5, other.chart5, t)!,
       chartGrid: Color.lerp(chartGrid, other.chartGrid, t)!,
+      paper: Color.lerp(paper, other.paper, t)!,
+      paperInk: Color.lerp(paperInk, other.paperInk, t)!,
+      paperInkMuted: Color.lerp(paperInkMuted, other.paperInkMuted, t)!,
+      paperAccent: Color.lerp(paperAccent, other.paperAccent, t)!,
       qrInk: Color.lerp(qrInk, other.qrInk, t)!,
       qrGround: Color.lerp(qrGround, other.qrGround, t)!,
       shadowSegment: BoxShadow.lerpList(shadowSegment, other.shadowSegment, t)!,

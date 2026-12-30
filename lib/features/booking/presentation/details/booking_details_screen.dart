@@ -99,7 +99,7 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
       loading: () => _plain(
         const Padding(
           padding: EdgeInsetsDirectional.all(SprintSpacing.space4),
-          child: Skeleton(height: SprintExtras.bookingRowHeight),
+          child: Skeleton(height: SprintExtras.bookingCardHeight),
         ),
       ),
       error: (_, _) => _plain(

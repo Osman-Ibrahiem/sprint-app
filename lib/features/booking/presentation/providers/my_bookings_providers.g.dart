@@ -102,12 +102,14 @@ final class MyBookingsFamily extends $Family
   String toString() => r'myBookingsProvider';
 }
 
-/// The same lists with the names each row shows: facility, unit and trainer.
+/// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
 
 @ProviderFor(myBookingRows)
 final myBookingRowsProvider = MyBookingRowsFamily._();
 
-/// The same lists with the names each row shows: facility, unit and trainer.
+/// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
 
 final class MyBookingRowsProvider
     extends
@@ -119,7 +121,8 @@ final class MyBookingRowsProvider
     with
         $FutureModifier<List<BookingRowInfo>>,
         $FutureProvider<List<BookingRowInfo>> {
-  /// The same lists with the names each row shows: facility, unit and trainer.
+  /// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
   MyBookingRowsProvider._({
     required MyBookingRowsFamily super.from,
     required BookingSegment super.argument,
@@ -166,7 +169,8 @@ final class MyBookingRowsProvider
 
 String _$myBookingRowsHash() => r'092115d95243c18cfd41d5139911be6afb131f40';
 
-/// The same lists with the names each row shows: facility, unit and trainer.
+/// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
 
 final class MyBookingRowsFamily extends $Family
     with
@@ -183,7 +187,8 @@ final class MyBookingRowsFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The same lists with the names each row shows: facility, unit and trainer.
+  /// The same lists with what each card shows: the place, the unit, the trainer,
+/// and for a booking that is over the money paid and returned.
 
   MyBookingRowsProvider call(BookingSegment segment) =>
       MyBookingRowsProvider._(argument: segment, from: this);

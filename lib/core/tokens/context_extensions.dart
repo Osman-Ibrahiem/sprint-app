@@ -33,6 +33,7 @@ class SprintTextStyles {
   TextStyle get headline => _c(SprintText.headline);
   TextStyle get button => _c(SprintText.button);
   TextStyle get numberLg => _c(SprintText.numberLg);
+  TextStyle get numberDay => _c(SprintText.numberDay);
   TextStyle get price => _c(SprintText.price);
   TextStyle get number => _c(SprintText.number);
   TextStyle get body => _c(SprintText.body);

@@ -113,6 +113,9 @@ class SprintFormat {
     return '${today ? _l10n.dayToday : dayStripName(day)} $date';
   }
 
+  /// "نوفمبر" / "November", on the stub of a booking card.
+  String monthName(DateTime day) => DateFormat('MMMM', _lang).format(day);
+
   /// The week day's name in the current language. [short] gives the form the
   /// day strip and the ticket line use.
   String dayName(DateTime day, {bool short = false}) {

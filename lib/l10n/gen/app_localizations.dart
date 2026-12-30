@@ -896,6 +896,12 @@ abstract class AppLocalizations {
   /// **'النهارده'**
   String get dayToday;
 
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بكرة'**
+  String get dayTomorrow;
+
   /// No description provided for @dayTodayShort.
   ///
   /// In ar, this message translates to:
@@ -4306,6 +4312,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مجاني'**
   String get bookingsNoteFree;
+
+  /// No description provided for @bookingsNoteRefunded.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجع {amount}'**
+  String bookingsNoteRefunded(String amount);
+
+  /// No description provided for @bookingsNoteNoRefund.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير استرداد'**
+  String get bookingsNoteNoRefund;
 
   /// No description provided for @bookingsNoteTrainer.
   ///

@@ -14,19 +14,12 @@ import '../../helpers/widget_harness.dart';
 /// keyboard focus.
 void main() {
   /// Families that paint their own fill (the row's container) are read there.
-  Color? ownFill(WidgetTester tester, Finder within) {
-    final c = tester.widget<Container>(
-      find.descendant(of: within, matching: find.byType(Container)).first,
-    );
-    return (c.decoration as BoxDecoration?)?.color;
-  }
-
-  /// A facility card is its photo: hover lays a light veil over it.
-  Color? veil(WidgetTester tester, Finder within) => tester
+  /// A facility or a booking is its photo: hover lays a light veil over it.
+  Color? veil(WidgetTester tester, Finder within, Key key) => tester
       .widget<ColoredBox>(
         find.descendant(
           of: within,
-          matching: find.byKey(FacilityCard.veilKey),
+          matching: find.byKey(key),
         ),
       )
       .color;
@@ -90,15 +83,18 @@ void main() {
         ListRow(title: 'عمر خالد', subtitle: 'طالب', onTap: () {}),
       ],
     ),
-    'booking row': () => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة',
-      notes: 'حارة 2',
-      dateLabel: 'الخميس 12 نوفمبر',
-      isToday: false,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      semanticLabel: 'حجز حمام السباحة',
+    'booking card': () => BookingCard.coming(
+      place: PlaceLook.pool,
+      name: 'حمام السباحة الأولمبي',
+      time: '6:00 – 8:00 م',
+      note: 'حارة 2 · مع كابتن أحمد سالم',
+      day: const BookingCardDay(
+        name: 'النهارده',
+        number: '12',
+        month: 'نوفمبر',
+        soon: true,
+      ),
+      semanticLabel: 'حجز',
       onTap: () {},
     ),
     'notification card': () => NotificationCard(
@@ -172,8 +168,10 @@ void main() {
       await tester.ensureVisible(target);
       await tester.pumpAndSettle();
       final read = switch (name) {
-        'booking row' => ownFill,
-        'facility card' => veil,
+        'booking card' => (WidgetTester t, Finder f) =>
+            veil(t, f, BookingCard.veilKey),
+        'facility card' => (WidgetTester t, Finder f) =>
+            veil(t, f, FacilityCard.veilKey),
         _ => fill,
       };
       final resting = read(tester, target);

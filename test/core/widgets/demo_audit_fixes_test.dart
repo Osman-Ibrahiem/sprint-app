@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip_day.dart';
 import 'package:sprint/core/widgets/list_row/settings_row.dart';
@@ -52,32 +51,6 @@ void main() {
     );
     await tester.pump();
     expect(controller.text, 'سباحة');
-  });
-
-  testWidgets('booking row: the date stays on one line when it fits beside '
-      'the badge', (tester) async {
-    const date = 'السبت 26 ديسمبر · 6:00 – 7:00 م';
-    for (final width in [343.0, 360.0, 420.0]) {
-      await pumpWidgetUnder(
-        tester,
-        SizedBox(
-          width: width,
-          child: BookingRow(
-            status: SprintStatus.confirmed,
-            facilityName: 'حمام السباحة الأوليمبي',
-            notes: 'حارة 1',
-            dateLabel: date,
-            isToday: false,
-            code: 'SP-1009',
-            action: 'عرض التذكرة',
-            semanticLabel: 'حجز',
-            onTap: () {},
-          ),
-        ),
-        size: const Size(500, 800),
-      );
-      expect(lines(tester, find.text(date)), 1, reason: 'width $width');
-    }
   });
 
   testWidgets('settings rows: every arrow is on the same end edge', (

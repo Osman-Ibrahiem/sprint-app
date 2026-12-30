@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
+import 'package:sprint/core/widgets/booking_card/booking_card.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
 import 'package:sprint/features/booking/presentation/bookings/my_bookings_screen.dart';
 import 'package:sprint/features/booking/presentation/cancel/cancel_dialog.dart';
@@ -24,11 +24,12 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testWidgets('upcoming rows carry a status word; past is switchable',
+  testWidgets('coming cards carry the day, past ones their state',
       (t) async {
     await open(t);
-    expect(find.byType(BookingRow), findsWidgets);
-    expect(find.text(ar.statusConfirmed), findsWidgets);
+    expect(find.byType(BookingCard), findsWidgets);
+    expect(find.byKey(BookingCard.stubKey), findsWidgets);
+    expect(find.text(ar.dayToday), findsWidgets);
     await t.tap(find.byKey(SegmentedControl.segmentKey(1)));
     await t.pumpAndSettle();
     expect(find.text(ar.statusAttended), findsWidgets);
@@ -38,13 +39,13 @@ void main() {
     await pumpSprintApp(t);
     routerOf(t).go(AppPaths.bookings);
     await t.pumpAndSettle();
-    expect(find.byType(BookingRow), findsNothing);
+    expect(find.byType(BookingCard), findsNothing);
   });
 
   testWidgets('a row opens the details; wide shows it beside the list',
       (t) async {
     await open(t);
-    await t.tap(find.byType(BookingRow).first);
+    await t.tap(find.byType(BookingCard).first);
     await t.pumpAndSettle();
     expect(find.byType(BookingDetailsScreen), findsOneWidget);
 

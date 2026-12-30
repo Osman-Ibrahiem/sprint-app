@@ -69,6 +69,10 @@
   --chart-4: #8e24aa;
   --chart-5: #475569;
   --chart-grid: var(--line);
+  --paper: #ffffff;
+  --paper-ink: #0d1416;
+  --paper-ink-muted: #566367;
+  --paper-accent: #b83a16;
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
   --shadow-segment: 0 1px 4px rgba(13, 40, 46, 0.14);
@@ -147,6 +151,10 @@
   --chart-4: #e57fb4;
   --chart-5: #f87171;
   --chart-grid: var(--line);
+  --paper: #ffffff;
+  --paper-ink: #0d1416;
+  --paper-ink-muted: #566367;
+  --paper-accent: #b83a16;
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
   --shadow-segment: none;
@@ -225,6 +233,10 @@
   --chart-4: #e57fb4;
   --chart-5: #f87171;
   --chart-grid: var(--line);
+  --paper: #ffffff;
+  --paper-ink: #0d1416;
+  --paper-ink-muted: #566367;
+  --paper-accent: #b83a16;
   --qr-ink: #0d1416;
   --qr-ground: #ffffff;
   --shadow-segment: none;
@@ -297,6 +309,7 @@
   --type-headline: 800 17px/27px var(--font-heading);
   --type-button: 700 16px/24px var(--font-heading);
   --type-number-lg: 800 40px/48px var(--font-text);
+  --type-number-day: 800 32px/40px var(--font-text);
   --type-price: 800 20px/30px var(--font-text);
   --type-number: 600 16px/22px var(--font-text);
   --type-body: 400 14px/23px var(--font-text);

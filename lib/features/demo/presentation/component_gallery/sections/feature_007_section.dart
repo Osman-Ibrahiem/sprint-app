@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_dialog.dart';
+import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
+import 'package:sprint/core/widgets/booking_card/booking_card.dart';
 import 'package:sprint/core/widgets/list_row/list_row.dart';
 import 'package:sprint/core/widgets/list_row/row_card.dart';
 import 'package:sprint/core/widgets/list_row/settings_row.dart';
 import 'package:sprint/core/widgets/menu/sprint_menu.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
-import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/features/demo/presentation/component_gallery/gallery_section.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 const double _frameWidth = SprintExtras.confirmationColumn;
 
 /// The feature 007 components with their states: bell, notification card,
-/// booking row (selected), segmented control, settings rows, avatar, banner
+/// booking card (open, over), segmented control, settings rows, avatar, banner
 /// tones, locked and search fields, dialog, menu and skeletons.
 class Feature007Section extends StatefulWidget {
   const Feature007Section({required this.l10n, super.key});
@@ -69,20 +70,44 @@ class _Feature007SectionState extends State<Feature007Section> {
             onTap: () {},
           ),
         ),
-        for (final selected in [false, true])
+        for (final (place, selected) in const [
+          (PlaceLook.tennis, false),
+          (PlaceLook.pool, true),
+        ])
           SizedBox(
             width: _frameWidth,
-            child: BookingRow(
-              status: SprintStatus.confirmed,
-              facilityName: l.gallery007SampleBody,
-              notes: l.gallery007SampleBody,
-              dateLabel: l.gallery007SampleDate,
-              isToday: selected,
-              code: 'SP-1042',
-              action: l.gallery007SampleAction,
+            child: BookingCard.coming(
+              place: place,
+              name: l.gallery007SampleBody,
+              time: l.gallery007SampleTime,
+              note: selected ? l.bookingsNoteHold(8) : l.gallery007SampleName,
+              urgent: selected,
+              day: BookingCardDay(
+                name: l.dayTomorrow,
+                number: '14',
+                month: SprintFormat.of(context).monthName(DateTime(2026, 11)),
+                soon: true,
+              ),
               onTap: () {},
               semanticLabel: l.gallery007SampleDate,
               selected: selected,
+            ),
+          ),
+        for (final attended in const [true, false])
+          SizedBox(
+            width: _frameWidth,
+            child: BookingCard.over(
+              place: attended ? PlaceLook.pitch : PlaceLook.hall,
+              name: l.gallery007SampleBody,
+              date: l.gallery007SampleDate,
+              time: l.gallery007SampleTime,
+              end: BookingCardEnd(
+                word: attended ? l.statusAttended : l.statusCancelled,
+                attended: attended,
+                note: attended ? l.bookingsNoteFree : l.bookingsNoteNoRefund,
+              ),
+              onTap: () {},
+              semanticLabel: l.gallery007SampleDate,
             ),
           ),
         SizedBox(

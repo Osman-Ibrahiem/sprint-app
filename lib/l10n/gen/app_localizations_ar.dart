@@ -470,6 +470,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dayToday => 'النهارده';
 
   @override
+  String get dayTomorrow => 'بكرة';
+
+  @override
   String get dayTodayShort => 'اليوم';
 
   @override
@@ -2540,6 +2543,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingsNoteFree => 'مجاني';
+
+  @override
+  String bookingsNoteRefunded(String amount) {
+    return 'رجع $amount';
+  }
+
+  @override
+  String get bookingsNoteNoRefund => 'من غير استرداد';
 
   @override
   String bookingsNoteTrainer(String name) {

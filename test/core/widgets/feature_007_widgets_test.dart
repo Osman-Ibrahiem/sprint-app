@@ -8,7 +8,6 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
 import 'package:sprint/core/widgets/status_badge/status_badge.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
@@ -85,50 +84,6 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text('إلغاء الحجز'), findsOneWidget);
-    });
-  });
-
-  group('BookingRow', () {
-    Widget row({bool selected = false, bool today = false}) => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة الأولمبي',
-      notes: 'حارة 2 · مجاني',
-      dateLabel: today
-          ? 'النهارده · 5:00 – 6:00 م'
-          : 'الخميس 12 نوفمبر · 6:00 – 8:00 م',
-      isToday: today,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      onTap: () {},
-      semanticLabel: 'مؤكد',
-      selected: selected,
-    );
-
-    testWidgets('selected adds a border without changing the height', (
-      tester,
-    ) async {
-      await pumpWidgetUnder(tester, row());
-      final h = tester.getSize(find.byType(BookingRow)).height;
-      await pumpWidgetUnder(tester, row(selected: true));
-      expect(tester.getSize(find.byType(BookingRow)).height, h);
-      expect(find.byKey(BookingRow.selectedKey), findsOneWidget);
-    });
-
-    testWidgets('a narrow width wraps the date chip instead of overflowing', (
-      tester,
-    ) async {
-      await pumpWidgetUnder(
-        tester,
-        SizedBox(width: 252, child: row()),
-        textScale: 2,
-      );
-      expect(tester.takeException(), isNull);
-      expect(find.text('SP-1042'), findsOneWidget);
-    });
-
-    testWidgets('the status carries a word, not just a colour', (tester) async {
-      await pumpWidgetUnder(tester, row(today: true));
-      expect(find.text('مؤكد'), findsOneWidget);
     });
   });
 
@@ -490,48 +445,5 @@ void main() {
       );
       expect(find.byType(StatusBadge), findsOneWidget, reason: '$status');
     }
-  });
-
-  group('BookingRow header (H3)', () {
-    Widget row() => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة',
-      notes: 'حارة 2',
-      dateLabel: 'الخميس 12 نوفمبر · 6:00 – 8:00 م',
-      isToday: false,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      onTap: () {},
-      semanticLabel: 'مؤكد',
-    );
-
-    for (final en in [false, true]) {
-      testWidgets(
-        'wide: date at the start, badge at the end (${en ? 'LTR' : 'RTL'})',
-        (t) async {
-          await pumpWidgetUnder(
-            t,
-            SizedBox(width: 380, child: row()),
-            locale: Locale(en ? 'en' : 'ar'),
-          );
-          final chip = t.getCenter(find.byKey(BookingRow.dateChipKey)).dx;
-          final badge = t.getCenter(find.byType(StatusBadge)).dx;
-          expect(en ? chip < badge : chip > badge, isTrue);
-        },
-      );
-    }
-
-    testWidgets('narrow: the badge keeps the end edge on its own line', (
-      t,
-    ) async {
-      await pumpWidgetUnder(t, SizedBox(width: 252, child: row()));
-      final badge = t.getRect(find.byType(StatusBadge));
-      final chip = t.getRect(find.byKey(BookingRow.dateChipKey));
-      final box = t.getRect(find.byType(BookingRow));
-      expect(badge.top, lessThan(chip.top));
-      // RTL: the end edge is the left one.
-      expect(badge.left - box.left, lessThan(24));
-      expect(box.right - chip.right, lessThan(24));
-    });
   });
 }

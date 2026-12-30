@@ -59,6 +59,7 @@ void main() {
       SprintText.headline,
       SprintText.button,
       SprintText.numberLg,
+      SprintText.numberDay,
       SprintText.number,
       SprintText.body,
       SprintText.bodyStrong,

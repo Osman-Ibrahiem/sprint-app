@@ -19,6 +19,7 @@ export 'sprint_text_field/sprint_text_field.dart';
 export 'status_badge/sprint_status.dart';
 export 'status_badge/status_badge.dart';
 export 'status_badge/status_pill.dart';
+export 'booking_card/booking_card.dart';
 export 'booking_ticket/booking_ticket.dart';
 export 'code_field/sprint_code_field.dart';
 export 'filter_chip/sprint_filter_chip.dart';
@@ -28,7 +29,7 @@ export 'facility_card/facility_mosaic.dart';
 export 'stat_tile/stat_tile.dart';
 export 'avatar/avatar.dart';
 export 'banner/banner.dart';
-export 'booking_row/booking_row.dart';
+
 export 'list_row/list_row.dart';
 export 'list_row/row_card.dart';
 export 'list_row/settings_row.dart';

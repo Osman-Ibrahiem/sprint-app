@@ -206,6 +206,7 @@
   "slotSpoken": "الساعة {time}، {state}",
   "slotSpokenWithPrice": "الساعة {time}، {state}، {price}",
   "dayToday": "النهارده",
+  "dayTomorrow": "بكرة",
   "dayTodayShort": "اليوم",
   "dayHasRoom": "فيه أماكن",
   "dayNoRoom": "مفيش أماكن",
@@ -1505,6 +1506,15 @@
   "bookingsActionDetails": "التفاصيل",
   "bookingsToday": "النهارده",
   "bookingsNoteFree": "مجاني",
+  "bookingsNoteRefunded": "رجع {amount}",
+  "@bookingsNoteRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsNoteNoRefund": "من غير استرداد",
   "bookingsNoteTrainer": "مع {name}",
   "@bookingsNoteTrainer": {
     "placeholders": {

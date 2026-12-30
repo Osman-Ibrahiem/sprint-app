@@ -205,7 +205,7 @@ class _BookingTicketState extends State<BookingTicket> {
         child: Ticket(
           key: BookingTicket.cardKey,
           axis: wide ? Axis.horizontal : Axis.vertical,
-          torn: _over,
+          tornEdge: _over ? TicketEdge.foot : null,
           overPhoto: widget.overPhoto,
           body: entry == null || wide ? info : entry,
           stub: entry == null

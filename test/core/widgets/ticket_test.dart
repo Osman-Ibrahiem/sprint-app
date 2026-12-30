@@ -16,12 +16,12 @@ void main() {
 
   group('the outline', () {
     const size = Size(340, 400);
-    Path path({TicketCut? cut, bool torn = false}) => ticketPath(
+    Path path({TicketCut? cut, TicketTear? tear}) => ticketPath(
       size,
       radius: 34,
       notch: SprintSize.notch,
       cut: cut,
-      torn: torn,
+      tear: tear,
     );
 
     test('an upright cut leaves a hole on each side and none in the middle', () {
@@ -41,11 +41,30 @@ void main() {
       expect(p.contains(const Offset(180, 2)), isTrue);
     });
 
+    test('a torn side has square corners and holes down it', () {
+      for (final (tear, edge, inward) in const [
+        (TicketTear.left, 0.0, 1),
+        (TicketTear.right, 340.0, -1),
+      ]) {
+        final torn = path(tear: tear);
+        // The square corners of the torn side, and round ones across.
+        expect(torn.contains(Offset(edge + inward, 1)), isTrue);
+        expect(torn.contains(Offset(edge + inward, 399)), isTrue);
+        expect(torn.contains(Offset(340 - edge - inward, 1)), isFalse);
+        // 400 is 25 steps of 16.
+        for (var i = 0; i < 25; i++) {
+          final center = 16.0 * i + 8;
+          expect(torn.contains(Offset(edge + inward * 2, center)), isFalse);
+          expect(torn.contains(Offset(edge + inward * 10, center)), isTrue);
+        }
+      }
+    });
+
     test('the corners are round; a torn edge has holes along the bottom and '
         'square ends', () {
       expect(path().contains(const Offset(2, 2)), isFalse);
       expect(path().contains(const Offset(2, 398)), isFalse);
-      final torn = path(torn: true);
+      final torn = path(tear: TicketTear.foot);
       expect(torn.contains(const Offset(2, 2)), isFalse);
       expect(torn.contains(const Offset(1, 399)), isTrue);
       const step = SprintExtras.ticketTearStep;

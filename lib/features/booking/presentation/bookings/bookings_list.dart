@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/adaptive/adaptive_refresh.dart';
-import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/time/clock_provider.dart';
-import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
+import 'package:sprint/core/widgets/booking_card/booking_card.dart';
 import 'package:sprint/features/booking/presentation/bookings/booking_row_data.dart';
 import 'package:sprint/features/booking/presentation/providers/my_bookings_providers.dart';
 import 'package:sprint/features/booking/presentation/widgets/empty_state.dart';
@@ -16,7 +14,7 @@ import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
-/// The rows of one segment, or its empty state (US-14, FR-MYB-02): skeletons
+/// The tickets of one segment, or its empty state (US-14, FR-MYB-02): skeletons
 /// while loading, never a spinner. [header] scrolls with the list.
 class BookingsList extends ConsumerWidget {
   const BookingsList({
@@ -26,6 +24,7 @@ class BookingsList extends ConsumerWidget {
     required this.hasPast,
     required this.onOpen,
     this.header = const [],
+    this.margin = 0,
     super.key,
   });
 
@@ -37,6 +36,10 @@ class BookingsList extends ConsumerWidget {
   final bool hasPast;
   final ValueChanged<String> onOpen;
   final List<Widget> header;
+
+  /// At both sides, inside the scroll: the frame and the shadow of a card
+  /// reach into it.
+  final double margin;
 
   static const emptyKey = ValueKey<String>('bookings-empty');
 
@@ -56,6 +59,8 @@ class BookingsList extends ConsumerWidget {
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsetsDirectional.only(
+          start: margin,
+          end: margin,
           bottom: bottomClearance(context),
         ),
         children: [...header, ...children],
@@ -65,8 +70,8 @@ class BookingsList extends ConsumerWidget {
     return rows.when(
       loading: () => body([
         for (var i = 0; i < 3; i++) ...[
-          const Skeleton(height: SprintExtras.bookingRowHeight),
-          const SizedBox(height: SprintSpacing.space5),
+          const BookingCard.loading(),
+          const SizedBox(height: SprintSpacing.space3),
         ],
       ]),
       error: (_, _) => body([
@@ -81,28 +86,17 @@ class BookingsList extends ConsumerWidget {
         if (list.isEmpty) return body([_empty(context, l10n)]);
         return body([
           for (final info in list) ...[
-            _row(context, info, now),
-            const SizedBox(height: SprintSpacing.space5),
+            bookingCardOf(
+              context,
+              info,
+              now,
+              selected: info.booking.id == selectedId,
+              onTap: () => onOpen(info.booking.id),
+            ),
+            const SizedBox(height: SprintSpacing.space3),
           ],
         ]);
       },
-    );
-  }
-
-  Widget _row(BuildContext context, BookingRowInfo info, DateTime now) {
-    final t = BookingRowTexts.of(context, info, now);
-    final b = info.booking;
-    return BookingRow(
-      status: sprintStatusOf(b.status),
-      facilityName: info.facilityName,
-      notes: t.notes,
-      dateLabel: t.dateLabel,
-      isToday: t.isToday,
-      code: b.code,
-      action: t.action,
-      selected: b.id == selectedId,
-      semanticLabel: t.spoken,
-      onTap: () => onOpen(b.id),
     );
   }
 
