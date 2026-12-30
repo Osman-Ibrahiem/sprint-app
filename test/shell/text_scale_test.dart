@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/tokens/sprint_text.g.dart';
+import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -26,7 +27,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('no rendered text is below size 12', (tester) async {
+  testWidgets('no rendered text is below size 12, but the tab label (11)', (
+    tester,
+  ) async {
     await pumpSprintApp(tester, size: const Size(360, 700));
     for (final path in ['/home', '/facilities', '/bookings', '/profile']) {
       routerOf(tester).go(path);
@@ -34,9 +37,11 @@ void main() {
       for (final element in find.byType(Text).evaluate()) {
         final text = element.widget as Text;
         final style = DefaultTextStyle.of(element).style.merge(text.style);
+        final inBar =
+            element.findAncestorWidgetOfExactType<SprintTabBar>() != null;
         expect(
           style.fontSize,
-          greaterThanOrEqualTo(12),
+          greaterThanOrEqualTo(inBar ? 11 : 12),
           reason: '"${text.data}" on $path',
         );
       }
@@ -48,9 +53,13 @@ void main() {
       SprintText.display,
       SprintText.titleLg,
       SprintText.title,
+      SprintText.pageTitle,
+      SprintText.dialogTitle,
+      SprintText.price,
       SprintText.headline,
       SprintText.button,
       SprintText.numberLg,
+      SprintText.numberDay,
       SprintText.number,
       SprintText.body,
       SprintText.bodyStrong,
@@ -62,6 +71,9 @@ void main() {
       expect(s.fontSize, greaterThanOrEqualTo(12));
       expect(s.height, isNotNull);
     }
+    // The two exceptions of the constitution (V).
+    expect(SprintText.tabLabel.fontSize, 11);
+    expect(SprintText.dayName.fontSize, 10);
   });
 
   test('every type token has generic fallback fonts, so a failed font load '

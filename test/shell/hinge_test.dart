@@ -3,8 +3,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/l10n/locale_notifier.dart';
-import 'package:sprint/core/widgets/app_navigation/sprint_nav_rail.dart';
-import 'package:sprint/core/widgets/app_navigation/sprint_sidebar.dart';
 import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
 
 import '../helpers/pump_app.dart';
@@ -80,11 +78,12 @@ void main() {
         ),
       ],
     );
-    // Each pane is 390 wide, so the shell shows the compact tab bar, not the
-    // rail or sidebar an 800-wide window would get.
-    expect(find.byType(SprintTabBar), findsOneWidget);
-    expect(find.byType(SprintSidebar), findsNothing);
-    expect(find.byType(SprintNavRail), findsNothing);
+    // Each pane is 390 wide, so the bar floats inside the first one, not in
+    // the middle of the 800-wide window.
+    expect(
+      tester.getRect(find.byKey(SprintTabBar.capsuleKey)).left,
+      greaterThanOrEqualTo(410),
+    );
   });
 
   testWidgets('a flat fold does not split the screen', (tester) async {
@@ -99,8 +98,10 @@ void main() {
         ),
       ],
     );
-    expect(find.byType(SprintNavRail), findsOneWidget);
-    expect(find.byType(SprintTabBar), findsNothing);
+    expect(
+      tester.getRect(find.byKey(SprintTabBar.capsuleKey)).center.dx,
+      400,
+    );
   });
 
   testWidgets('navigation stays reachable and content is not empty',

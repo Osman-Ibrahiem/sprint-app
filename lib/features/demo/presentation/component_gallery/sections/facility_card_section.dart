@@ -5,16 +5,18 @@ import 'package:sprint/core/providers/data_providers.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
+import 'package:sprint/core/widgets/facility_card/facility_mosaic.dart';
 import 'package:sprint/features/catalogue/domain/catalogue_repository.dart';
 import 'package:sprint/features/catalogue/domain/facility.dart';
 import 'package:sprint/features/catalogue/domain/price.dart';
-import 'package:sprint/features/catalogue/presentation/widgets/facility_card_mapper.dart';
+import 'package:sprint/features/catalogue/domain/home_content.dart';
+import 'package:sprint/features/catalogue/presentation/facility_place_look.dart';
 import 'package:sprint/features/demo/presentation/component_gallery/gallery_section.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
-/// Cards built from the seed facilities through the repositories (FR-066):
-/// both price tiers, the guest view, an offer, free, with a trainer, no photo
-/// and a loading form.
+/// Cards built from the seed facilities through the repositories (FR-066): the
+/// home's mosaic, the rows of the facilities list with the last places, an
+/// offer and a day with nothing left, the tablet size, and the loading forms.
 class FacilityCardSection extends ConsumerWidget {
   const FacilityCardSection({required this.l10n, super.key});
 
@@ -36,20 +38,41 @@ class FacilityCardSection extends ConsumerWidget {
               spacing: SprintSpacing.space4,
               runSpacing: SprintSpacing.space4,
               children: [
-                for (final (index, row) in rows.indexed)
+                if (rows.isNotEmpty) ...[
                   SizedBox(
                     width: SprintExtras.ticketWidth,
-                    child: _card(row, index, format),
+                    child: FacilityMosaic(
+                      count: homeFeaturedLimit,
+                      builder: (_, index, form) =>
+                          _card(rows[index], index, format, form),
+                    ),
                   ),
+                  SizedBox(
+                    width: SprintExtras.ticketWidth,
+                    child: Column(
+                      spacing: SprintSpacing.space3,
+                      children: [
+                        for (final (index, row) in rows.indexed)
+                          _card(row, index, format),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: SprintExtras.facilityGridMinWidth,
+                    child: _card(
+                      rows.first,
+                      0,
+                      format,
+                      const FacilityCardForm.wide(
+                        minHeight: SprintExtras.facilityWideHeightTablet,
+                        roomy: true,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(
                   width: SprintExtras.ticketWidth,
                   child: FacilityCard.loading(),
-                ),
-                const SizedBox(
-                  width: SprintExtras.ticketWidth,
-                  child: FacilityCard.loading(
-                    layout: FacilityCardLayout.horizontal,
-                  ),
                 ),
               ],
             );
@@ -59,44 +82,41 @@ class FacilityCardSection extends ConsumerWidget {
     );
   }
 
-  Widget _card(_Row row, int index, SprintFormat format) {
+  Widget _card(
+    _Row row,
+    int index,
+    SprintFormat format, [
+    FacilityCardForm form = const FacilityCardForm.wide(),
+  ]) {
     final f = row.facility;
-    final kind = f.isFree
-        ? FacilityKind.free
-        : f.requiresTrainer
-            ? FacilityKind.withTrainer
-            : FacilityKind.paid;
-    final internal = row.internal;
-    final external = row.external;
-    final guest = index == 1;
-    final offer = index == 2 && internal != null;
+    final price = row.internal;
+    final offer = index == 3 && price != null;
+    final shared = index == 0 || index == 2;
     return FacilityCard(
-      kind: kind,
-      layout: index.isOdd ? FacilityCardLayout.horizontal : FacilityCardLayout.vertical,
+      kind: f.isFree
+          ? FacilityKind.free
+          : f.requiresTrainer
+          ? FacilityKind.withTrainer
+          : FacilityKind.paid,
+      place: f.type.placeLook,
       name: f.name,
       owningUnit: row.owner,
-      unitCount: row.unitCount,
-      availability: AvailabilityLevel.values[index % 3],
-      tags: [
-        // The type in the reader's language, as the real cards (decision V2).
-        FacilityTag(label: typeLabelOf(f.type, l10n), kind: FacilityTagKind.sport),
-        if (f.requiresTrainer)
-          FacilityTag(label: l10n.facilityTrainerTag, kind: FacilityTagKind.trainer),
-        if (f.isFree)
-          FacilityTag(label: l10n.facilityFreeTag, kind: FacilityTagKind.free),
-      ],
-      price: kind == FacilityKind.free
-          ? const FacilityPrice()
-          : FacilityPrice(
-              amount: internal == null
-                  ? null
-                  : format.price(offer ? internal * 0.8 : internal),
-              audienceLabel: l10n.facilityPriceInternalLabel,
-              externalAmount:
-                  guest && external != null ? format.price(external) : null,
-              offerLabel: offer ? '20%' : null,
-              oldAmount: offer ? format.price(internal) : null,
+      form: form,
+      next: index == 5
+          ? null
+          : FacilityNext(
+              time: format.localTime(DateTime(2026, 11, 10, 14 + index)),
+              spots: !shared
+                  ? l10n.facilityVacant
+                  : index == 2
+                  ? l10n.slotFewLeft(4)
+                  : l10n.slotAvailablePlaces(39),
+              few: index == 2,
             ),
+      price: FacilityPrice(
+        amount: price == null ? null : format.price(offer ? price * 0.8 : price),
+        oldAmount: offer ? format.price(price) : null,
+      ),
       onTap: () {},
     );
   }
@@ -110,25 +130,21 @@ class FacilityCardSection extends ConsumerWidget {
     for (final f in facilities) {
       final units = await catalogue.listUnits(f.id);
       int? internal;
-      int? external;
       if (units.isNotEmpty) {
         final prices = await catalogue.prices(units.first.id);
         for (final p in prices) {
           if (p.tier == PriceTier.internal) internal = p.amount;
-          if (p.tier == PriceTier.external) external = p.amount;
         }
       }
-      rows.add(_Row(f, owners[f.owningUnitId] ?? '', units.length, internal, external));
+      rows.add(_Row(f, owners[f.owningUnitId] ?? '', internal));
     }
     return rows;
   }
 }
 
 class _Row {
-  const _Row(this.facility, this.owner, this.unitCount, this.internal, this.external);
+  const _Row(this.facility, this.owner, this.internal);
   final Facility facility;
   final String owner;
-  final int unitCount;
   final int? internal;
-  final int? external;
 }

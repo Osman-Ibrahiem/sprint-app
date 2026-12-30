@@ -8,7 +8,7 @@ import 'package:sprint/core/widgets/filter_chip/sprint_filter_chip.dart';
 import '../../helpers/widget_harness.dart';
 
 /// Decision 21 of refactor 000: one filter chip, `control-border` unselected,
-/// `primary` selected.
+/// `selected` when chosen (design system v2).
 void main() {
   BoxDecoration visual(WidgetTester tester) =>
       tester.widget<Container>(find.byKey(SprintFilterChip.visualKey)).decoration!
@@ -31,14 +31,18 @@ void main() {
       expect(find.byIcon(PhosphorIconsRegular.check), findsNothing);
     });
 
-    testWidgets('selected: primary-soft, a primary edge and a check '
+    testWidgets('selected: a selected fill and edge, and a check '
         '(${dark ? 'dark' : 'light'})', (tester) async {
       await pumpWidgetUnderAndSettle(
         tester,
         SprintFilterChip(label: 'سباحة', selected: true, onTap: () {}),
         dark: dark,
       );
-      expect((visual(tester).border! as Border).top.color, colors.primary);
+      expect((visual(tester).border! as Border).top.color, colors.selected);
+      final surface = tester.widget<DecoratedBox>(
+        find.byKey(AdaptivePressable.surfaceKey),
+      );
+      expect((surface.decoration as BoxDecoration).color, colors.selected);
       expect(find.byIcon(PhosphorIconsRegular.check), findsOneWidget);
     });
   }

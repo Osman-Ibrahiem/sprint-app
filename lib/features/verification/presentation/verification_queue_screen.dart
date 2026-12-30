@@ -5,15 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/app/shell/placeholders/placeholder_page.dart';
-import 'package:sprint/core/a11y/focusable_tap.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/result/result.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/list_row/list_row.dart';
+import 'package:sprint/core/widgets/list_row/row_card.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/identity/domain/verification.dart';
@@ -23,6 +23,7 @@ import 'package:sprint/features/verification/presentation/verification_request_s
 import 'package:sprint/features/verification/presentation/verification_texts.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 
 /// The Verification section: pending requests in the reviewer's scope, oldest
 /// first, with type, faculty or department, waiting time and how the person
@@ -95,7 +96,7 @@ class _VerificationQueueScreenState
         SprintButton(
           key: VerificationQueueScreen.uploadKey,
           label: l10n.verifRevUpload,
-          variant: SprintButtonVariant.tonal,
+          variant: SprintButtonVariant.surface,
           size: SprintButtonSize.sm,
           icon: const SprintButtonIcon(PhosphorIconsRegular.uploadSimple),
           onPressed: () => context.push(AppPaths.verificationUpload),
@@ -111,7 +112,7 @@ class _VerificationQueueScreenState
             margin,
             SprintSpacing.space6,
             margin,
-            SprintSpacing.space6,
+            bottomClearance(context),
           ),
           children: [
             header,
@@ -134,7 +135,7 @@ class _VerificationQueueScreenState
                 margin,
                 SprintSpacing.space6,
                 SprintSpacing.space4,
-                SprintSpacing.space6,
+                bottomClearance(context),
               ),
               children: [
                 header,
@@ -228,17 +229,23 @@ class _QueueList extends ConsumerWidget {
           key: VerificationQueueScreen.listKey,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final v in list)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  bottom: SprintSpacing.space3,
-                ),
-                child: _QueueRow(
-                  verification: v,
-                  selected: v.id == selectedId,
-                  onTap: () => onOpen(v.id),
-                ),
-              ),
+            RowCard.list(
+              children: [
+                for (final v in list)
+                  _QueueRow(
+                    key: VerificationQueueScreen.rowKey(v.id),
+                    verification: v,
+                    selected: v.id == selectedId,
+                    onTap: () => onOpen(v.id),
+                  ),
+              ],
+            ),
+            const SizedBox(height: SprintSpacing.space3),
+            // The same for every request, so it is said once.
+            Text(
+              l10n.verifRevPricing,
+              style: context.text.caption.copyWith(color: colors.inkMuted),
+            ),
           ],
         );
       },
@@ -251,6 +258,7 @@ class _QueueRow extends ConsumerWidget {
     required this.verification,
     required this.selected,
     required this.onTap,
+    super.key,
   });
 
   final Verification verification;
@@ -260,7 +268,6 @@ class _QueueRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
     final v = verification;
     final person = ref.watch(verificationPersonProvider(v.userId)).value;
     final units = ref.watch(owningUnitsProvider).value ?? const [];
@@ -273,58 +280,13 @@ class _QueueRow extends ConsumerWidget {
     );
     final type = verificationTypeLabel(l10n, v.type);
     final name = person?.name ?? '';
-    return KeyedSubtree(
-      key: VerificationQueueScreen.rowKey(v.id),
-      child: FocusableTap(
-        label: l10n.verifRevRowSpoken(name, type, unit ?? '', wait),
-        selected: selected,
-        onTap: onTap,
-        builder: (context, hovered) => Container(
-          constraints: const BoxConstraints(
-            minHeight: SprintSize.controlHeight,
-          ),
-          padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-          decoration: BoxDecoration(
-            color: selected || hovered ? colors.surfaceSunken : colors.surface,
-            borderRadius: SprintRadius.lgBorder,
-            border: Border.all(color: selected ? colors.primary : colors.line),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(name, style: context.text.headline),
-              const SizedBox(height: SprintSpacing.space1),
-              Text(
-                unit == null ? type : '$type · $unit',
-                style: context.text.body,
-              ),
-              const SizedBox(height: SprintSpacing.space1),
-              Row(
-                children: [
-                  SprintIcon(
-                    PhosphorIconsRegular.clock,
-                    size: SprintSize.iconSm,
-                    color: colors.inkMuted,
-                  ),
-                  const SizedBox(width: SprintSpacing.space1),
-                  Expanded(
-                    child: Text(
-                      wait,
-                      style: context.text.caption.copyWith(
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              Text(
-                l10n.verifRevPricing,
-                style: context.text.caption.copyWith(color: colors.inkMuted),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return ListRow(
+      title: name,
+      subtitle: unit == null ? type : '$type · $unit',
+      note: wait,
+      selected: selected,
+      semanticLabel: l10n.verifRevRowSpoken(name, type, unit ?? '', wait),
+      onTap: onTap,
     );
   }
 }

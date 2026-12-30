@@ -126,14 +126,14 @@ class DemoScreen extends ConsumerWidget {
                   const SizedBox(height: SprintSpacing.space6),
                   SprintButton(
                     label: l10n.mailboxTitle,
-                    variant: SprintButtonVariant.secondary,
+                    variant: SprintButtonVariant.surface,
                     icon: const SprintButtonIcon(Icons.mail_outline),
                     onPressed: () => context.push(AppPaths.demoMailbox),
                   ),
                   const SizedBox(height: SprintSpacing.space3),
                   SprintButton(
                     label: l10n.galleryOpenFromDemo,
-                    variant: SprintButtonVariant.secondary,
+                    variant: SprintButtonVariant.surface,
                     icon: const SprintButtonIcon(Icons.widgets_outlined),
                     onPressed: () => context.push(AppPaths.demoComponents),
                   ),
@@ -141,7 +141,7 @@ class DemoScreen extends ConsumerWidget {
                   SprintButton(
                     key: resetKey,
                     label: l10n.demoResetButton,
-                    variant: SprintButtonVariant.secondary,
+                    variant: SprintButtonVariant.surface,
                     icon: const SprintButtonIcon(Icons.restart_alt),
                     onPressed: () => _confirmReset(context, ref),
                   ),

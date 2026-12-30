@@ -3,13 +3,14 @@ import 'package:sprint/core/widgets/facility_card/facility_card_data.dart';
 import 'package:sprint/features/booking/domain/slot.dart';
 import 'package:sprint/features/catalogue/domain/today_availability.dart';
 
-Slot slot(SlotState state, int remaining) => Slot(
-  start: DateTime.utc(2026, 11, 14, 8),
-  end: DateTime.utc(2026, 11, 14, 9),
-  state: state,
-  remaining: remaining,
-  capacity: 8,
-);
+Slot slot(SlotState state, int remaining, {int hour = 8, int capacity = 8}) =>
+    Slot(
+      start: DateTime.utc(2026, 11, 14, hour),
+      end: DateTime.utc(2026, 11, 14, hour + 1),
+      state: state,
+      remaining: remaining,
+      capacity: capacity,
+    );
 
 void main() {
   group('TodayAvailability.fromSlots', () {
@@ -67,6 +68,44 @@ void main() {
       ], fewLeftThreshold: 0);
       expect(one.count, 1);
       expect(one.level, AvailabilityLevel.plenty);
+    });
+  });
+
+  group('the nearest hour', () {
+    test('adds the places of every unit in the first open hour only', () {
+      final next = TodayAvailability.fromSlots([
+        slot(SlotState.past, 0),
+        slot(SlotState.available, 6, hour: 11),
+        slot(SlotState.available, 5, hour: 10),
+        slot(SlotState.available, 3, hour: 10),
+        slot(SlotState.full, 0, hour: 9),
+      ], fewLeftThreshold: 4).next!;
+      expect(next.start, DateTime.utc(2026, 11, 14, 10));
+      expect(next.places, 8);
+      expect(next.isShared, isTrue);
+      expect(next.isFew, isFalse);
+    });
+
+    test('is few at the threshold, but never where a booking takes a whole '
+        'unit', () {
+      final lane = TodayAvailability.fromSlots([
+        slot(SlotState.fewLeft, 4),
+      ], fewLeftThreshold: 4).next!;
+      expect(lane.isFew, isTrue);
+
+      final pitch = TodayAvailability.fromSlots([
+        slot(SlotState.available, 1, capacity: 1),
+      ], fewLeftThreshold: 4).next!;
+      expect(pitch.isShared, isFalse);
+      expect(pitch.isFew, isFalse);
+    });
+
+    test('is null when nothing is left today', () {
+      final today = TodayAvailability.fromSlots([
+        slot(SlotState.full, 0),
+      ], fewLeftThreshold: 4);
+      expect(today.next, isNull);
+      expect(TodayAvailability.noneToday.next, isNull);
     });
   });
 }

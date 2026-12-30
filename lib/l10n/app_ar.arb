@@ -174,8 +174,8 @@
   },
   "buttonDisabledSuffix": "، غير متاح",
   "buttonBusy": "جاري التحميل",
-  "fieldShowPassword": "إظهار",
-  "fieldHidePassword": "إخفاء",
+  "fieldShowPassword": "إظهار الباسورد",
+  "fieldHidePassword": "إخفاء الباسورد",
   "codeEntryLabel": "كود التأكيد",
   "codeBoxEmpty": "الخانة {index} من {count}، فاضية",
   "@codeBoxEmpty": {
@@ -196,16 +196,17 @@
     }
   },
   "fieldSearchHint": "البحث",
-  "slotAvailablePlaces": "{count, plural, =1{مكان واحد} =2{مكانين} other{{count} أماكن}}",
+  "slotAvailablePlaces": "{count, plural, =1{مكان واحد} =2{مكانين} few{{count} أماكن} other{{count} مكان}}",
   "slotSelected": "مختار",
   "slotFewLeft": "{count, plural, =1{فاضل 1} =2{فاضل مكانين} other{فاضل {count}}}",
-  "slotFewLeftSpoken": "{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} other{فاضل {count} أماكن}}",
+  "slotFewLeftSpoken": "{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} few{فاضل {count} أماكن} other{فاضل {count} مكان}}",
   "slotFull": "مكتمل",
   "slotPast": "فات",
   "slotInRange": "ضمن النطاق",
   "slotSpoken": "الساعة {time}، {state}",
   "slotSpokenWithPrice": "الساعة {time}، {state}، {price}",
   "dayToday": "النهارده",
+  "dayTomorrow": "بكرة",
   "dayTodayShort": "اليوم",
   "dayHasRoom": "فيه أماكن",
   "dayNoRoom": "مفيش أماكن",
@@ -224,10 +225,6 @@
   "statusOpen": "مفتوح",
   "statusInProgress": "جاري",
   "statusResolved": "اتحل",
-  "facilityPhotoPlaceholder": "صورة المنشأة",
-  "facilityTrainerTag": "بمدرب",
-  "facilityFreeTag": "مجاني",
-  "facilityUnitCount": "{count, plural, =1{وحدة واحدة} =2{وحدتين} other{{count} وحدات}}",
   "facilityAvailabilityPlenty": "متاح النهارده",
   "facilityAvailabilityFew": "أماكن قليلة",
   "facilityAvailabilityNone": "مفيش مواعيد النهارده",
@@ -235,7 +232,6 @@
   "facilityPriceExternalLabel": "السعر الكامل",
   "facilityFree": "مجاني",
   "facilitySpoken": "منشأة {name}، {unit}، {availability}، {price}",
-  "ticketShowTrainer": "الكود بيتعرض للمدرب عند الدخول · السطوع العالي أوضح",
   "ticketCodeLabel": "كود الحجز",
   "ticketCopied": "اتنسخ",
   "ticketPaid": "المدفوع",
@@ -244,8 +240,6 @@
   "ticketQrUnavailable": "QR غير متاح",
   "ticketSpoken": "تذكرة {facility}، {dateTime}، {status}، {code}",
   "navMore": "المزيد",
-  "navSidebarCollapse": "طي الشريط الجانبي",
-  "navSidebarExpand": "توسيع الشريط الجانبي",
   "navBadgeSpoken": "{count, plural, =1{غير مقروء واحد} other{{count} غير مقروء}}",
   "statDeltaUp": "زيادة {value}",
   "statDeltaDown": "نقص {value}",
@@ -331,13 +325,6 @@
     "placeholders": {
       "status": {
         "type": "String"
-      }
-    }
-  },
-  "@facilityUnitCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -566,19 +553,7 @@
   "catalogueFacilityNotFoundBody": "الرابط ممكن يكون غلط أو المنشأة مش منشورة.",
   "catalogueBackToFacilities": "الرجوع للمنشآت",
   "cataloguePanePrompt": "اختيار منشأة لعرض تفاصيلها",
-  "cataloguePriceRange": "{min}–{max} ج.م",
-  "@cataloguePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "catalogueTagFree": "مجاني",
-  "catalogueTagTrainer": "بمدرب",
   "catalogueHomeTitle": "اكتشاف المنشآت",
   "catalogueHomeTypesTitle": "أنواع المنشآت",
   "catalogueHomeFeaturedTitle": "منشآت مميزة",
@@ -1384,15 +1359,27 @@
   "receiptPdfFailed": "الـ PDF ماتعملش. اتشاركت نسخة نصية بدله",
   "receiptNotFoundTitle": "الإيصال مش موجود",
   "receiptNotFoundBody": "مفيش إيصال للحجز ده. الإيصال بيظهر بعد دفع ناجح.",
-  "confirmedTitle": "حجزك اتأكد",
-  "confirmedSubtitle": "وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ{lead}.",
-  "@confirmedSubtitle": {
+  "confirmedTitle": "تم الحجز",
+  "photoNextBooking": "حجزك الجاي",
+  "photoTicket": "التذكرة",
+  "photoTicketReady": "التذكرة جاهزة للدخول",
+  "photoRefundUntil": "الاسترداد متاح لحد {when}",
+  "@photoRefundUntil": {
     "placeholders": {
-      "lead": {
+      "when": {
         "type": "String"
       }
     }
   },
+  "photoEntryFrom": "الدخول متاح من {time}",
+  "@photoEntryFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDone": "تم",
   "confirmedReceiptRow": "إيصال الدفع",
   "leadHours": "{hours, plural, =1{ساعة} =2{ساعتين} other{{hours} ساعات}}",
   "@leadHours": {
@@ -1448,7 +1435,7 @@
       }
     }
   },
-  "ticketQrLabel": "رمز الحضور، بيتعرض للمدرب عند الدخول",
+  "ticketQrLabel": "كود الدخول",
   "splashTagline": "حجز من غير زحمة",
   "@splashTagline": {
     "description": "Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)"
@@ -1487,7 +1474,7 @@
   "gallery007SampleTime": "4:00 م",
   "gallery007SampleDate": "الخميس 12 نوفمبر · 6:00 – 8:00 م",
   "gallery007SampleAction": "عرض التذكرة",
-  "gallery007SampleUpcoming": "الجاية (3)",
+  "gallery007SampleUpcoming": "الجاية",
   "gallery007SamplePast": "اللي فاتت",
   "gallery007SampleLanguage": "اللغة",
   "gallery007SampleLanguageValue": "العربية",
@@ -1505,24 +1492,8 @@
   "navNotifications": "الإشعارات",
   "catalogueFacilitiesTitle": "كل المنشآت",
   "bookingsTitle": "حجوزاتي",
-  "bookingsSegmentUpcoming": "الجاية ({count})",
-  "@bookingsSegmentUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "bookingsSegmentUpcomingPlain": "الجاية",
+  "bookingsSegmentUpcoming": "الجاية",
   "bookingsSegmentPast": "اللي فاتت",
-  "bookingsSegmentUpcomingSpoken": "الجاية، {count, plural, =1{حجز واحد} =2{حجزين} other{{count} حجوزات}}",
-  "@bookingsSegmentUpcomingSpoken": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bookingsEmptyTitle": "لسه مفيش حجوزات.",
   "bookingsEmptyBody": "المنشآت مستنياك",
   "bookingsUpcomingEmptyTitle": "مفيش حجوزات جاية",
@@ -1535,6 +1506,15 @@
   "bookingsActionDetails": "التفاصيل",
   "bookingsToday": "النهارده",
   "bookingsNoteFree": "مجاني",
+  "bookingsNoteRefunded": "رجع {amount}",
+  "@bookingsNoteRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsNoteNoRefund": "من غير استرداد",
   "bookingsNoteTrainer": "مع {name}",
   "@bookingsNoteTrainer": {
     "placeholders": {
@@ -1844,5 +1824,52 @@
   },
   "bookingDetailsRefundedRow": "المسترد",
   "bookingDetailsRefundWay": "الفلوس بترجع على نفس وسيلة الدفع",
-  "facilitiesSearchPlaceholder": "البحث عن منشأة أو رياضة"
+  "facilitiesSearchPlaceholder": "البحث عن منشأة أو رياضة",
+  "slotFree": "فاضي",
+  "slotTaken": "محجوز",
+  "slotDiscount": "خصم {percent}%",
+  "@slotDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dayWindowLimit": "{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} few{الحجز لحد {count} أيام من النهارده} other{الحجز لحد {count} يوم من النهارده}}",
+  "@dayWindowLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayLockedSpoken": "يوم {day} {number}، لسه ما فتحش",
+  "@dayLockedSpoken": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketTime": "الساعة",
+  "facilityNearest": "أقرب ميعاد {time}",
+  "@facilityNearest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityPriceFrom": "من {price}",
+  "@facilityPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityVacant": "فاضي"
 }

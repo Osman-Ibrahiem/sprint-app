@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_chip.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_state.dart' as chip;
+import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/booking/domain/facility_schedule.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
 import 'package:sprint/features/booking/domain/slot.dart';
@@ -20,6 +22,7 @@ class SlotGrid extends StatelessWidget {
     required this.slots,
     required this.units,
     required this.selection,
+    required this.place,
     this.tier,
     this.onTap,
     super.key,
@@ -29,9 +32,14 @@ class SlotGrid extends StatelessWidget {
   final Map<String, ScheduleUnit> units;
   final ScheduleSelection selection;
 
+  /// The facility's look, whose material fills the chosen hours.
+  final PlaceLook place;
+
   /// The signed-in person's tier, to speak the price; null for a guest.
   final PriceTier? tier;
   final ValueChanged<ScheduleSlot>? onTap;
+
+  static const _phoneColumns = 4;
 
   bool _isSelected(ScheduleSlot s) =>
       selection.hasTime &&
@@ -49,14 +57,25 @@ class SlotGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // As many columns as fit at the chip's minimum width (SlotChip README),
-        // each stretched to share the row. The chip itself centres inside its
-        // box and would otherwise take the whole row.
-        const gap = SprintSpacing.space2;
-        const minWidth = SprintSize.slotChipMinWidth;
-        final columns = math.max(
+        // As many columns as fit at the chip's minimum width, which grows with
+        // the text; four at most on a phone, and never more than there are
+        // hours, so a few hours share the whole width (SlotChip README).
+        const gap = SprintSpacing.space1;
+        final minWidth = MediaQuery.textScalerOf(
+          context,
+        ).scale(SprintSize.slotMinWidth);
+        final fitting = math.max(
           1,
           ((constraints.maxWidth + gap) / (minWidth + gap)).floor(),
+        );
+        final columns = math.max(
+          1,
+          math.min(
+            slots.length,
+            WindowSize.of(context).isCompact
+                ? math.min(fitting, _phoneColumns)
+                : fitting,
+          ),
         );
         final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
         return Wrap(
@@ -88,6 +107,8 @@ class SlotGrid extends StatelessWidget {
       key: ValueKey('slot-${s.unitId}-${s.startMinutes}'),
       start: CairoTime.toCairo(s.slot.start),
       state: state,
+      place: place,
+      expand: true,
       fewLeftThreshold: unit?.fewLeftThreshold ?? 0,
       remaining: shared ? s.slot.remaining : null,
       price: tier == null ? null : unit?.priceFor(tier!),

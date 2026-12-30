@@ -20,6 +20,7 @@ import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/content_column/content_column.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/booking/presentation/widgets/empty_state.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
@@ -133,11 +134,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               onRefresh: () async => ref.invalidate(notificationsListProvider),
               child: ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   SprintSpacing.space4,
                   SprintSpacing.space2,
                   SprintSpacing.space4,
-                  SprintExtras.screenBottomPadding,
+                  bottomClearance(context),
                 ),
                 itemCount: list.length,
                 separatorBuilder: (_, _) =>
@@ -164,6 +165,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       );
     }
     return SafeArea(
+      bottom: false,
       child: ContentColumn(
         maxWidth: SprintExtras.notificationsColumnMax,
         child: Column(
@@ -194,7 +196,7 @@ class _MarkAllButton extends StatelessWidget {
     child: SprintButton(
       key: NotificationsScreen.markAllKey,
       label: AppLocalizations.of(context).notificationsMarkAllRead,
-      variant: SprintButtonVariant.ghost,
+      variant: SprintButtonVariant.text,
       onPressed: onPressed,
     ),
   );
@@ -237,7 +239,7 @@ class NotificationTile extends ConsumerWidget {
           actions = SprintButton(
             key: reminderCancelKey,
             label: AppLocalizations.of(context).notifCancelBooking,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             onPressed: () => runCancelFlow(
               context,
               ref,

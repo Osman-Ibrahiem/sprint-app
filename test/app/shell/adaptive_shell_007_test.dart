@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/app/router/routes.dart';
-import 'package:sprint/core/l10n/locale_notifier.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/core/widgets/app_navigation/app_navigation.dart';
-import 'package:sprint/l10n/gen/app_localizations.dart';
 
 import '../../helpers/pump_app.dart';
 
-/// T041, T042: notifications is a shell destination from the medium class for
-/// a signed-in person, hidden on compact (the bell opens it) and for a guest.
+/// Notifications is never a tab: the bell opens it, and the tab the person came
+/// from stays highlighted (design system v2, AppNavigation README).
 void main() {
   Future<void> signedIn(WidgetTester tester, Size size) async {
     await pumpSprintApp(tester, size: size);
@@ -28,31 +26,15 @@ void main() {
     }
   });
 
-  testWidgets('medium booker: five items, the badge shows the unread count',
-      (t) async {
+  testWidgets('medium booker: the same four tabs', (t) async {
     await signedIn(t, const Size(700, 900));
-    expect(find.text(ar.navNotifications), findsWidgets);
     final nav = t.widget<AppNavigation>(find.byType(AppNavigation));
-    expect(nav.destinations, hasLength(5));
-    final unread = nav.destinations
-        .singleWhere((d) => d.label == ar.navNotifications)
-        .badgeCount;
-    expect(unread, greaterThan(0));
-    // Between bookings and account.
-    expect(nav.destinations.map((d) => d.label).toList().indexOf(ar.navNotifications), 3);
-  });
-
-  testWidgets('English: the navigation item says "Alerts", the screen title '
-      'stays "Notifications"; Arabic is "الإشعارات" (decision N1)', (t) async {
-    final en = lookupAppLocalizations(const Locale('en'));
-    expect(en.navNotifications, 'Alerts');
-    expect(en.notificationsTitle, 'Notifications');
-    expect(ar.navNotifications, 'الإشعارات');
-    await signedIn(t, const Size(700, 900));
-    await containerOf(t).read(localeProvider.notifier).set(const Locale('en'));
-    await t.pumpAndSettle();
-    final nav = t.widget<AppNavigation>(find.byType(AppNavigation));
-    expect(nav.destinations.map((d) => d.label), contains('Alerts'));
+    expect(nav.destinations.map((d) => d.label), [
+      ar.navHome,
+      ar.navFacilities,
+      ar.navBookings,
+      ar.navAccount,
+    ]);
   });
 
   testWidgets('a guest never gets the notifications item', (t) async {
@@ -60,22 +42,20 @@ void main() {
     expect(find.text(ar.navNotifications), findsNothing);
   });
 
-  testWidgets('resize keeps the selection; /notifications on compact keeps '
-      'the origin tab highlighted', (t) async {
-    await signedIn(t, const Size(400, 800));
+  testWidgets('the open tab survives a resize, and stays highlighted while '
+      'the notifications are open', (t) async {
+    await signedIn(t, const Size(700, 900));
     routerOf(t).go(AppPaths.bookings);
     await t.pumpAndSettle();
     routerOf(t).go(AppPaths.notifications);
     await t.pumpAndSettle();
     var nav = t.widget<AppNavigation>(find.byType(AppNavigation));
     expect(nav.destinations[nav.selected].label, ar.navBookings);
-    // Widen: it becomes a destination and is selected itself.
-    t.view.physicalSize = const Size(700, 900);
-    await t.pumpAndSettle();
-    nav = t.widget<AppNavigation>(find.byType(AppNavigation));
-    expect(nav.destinations[nav.selected].label, ar.navNotifications);
-    // Narrow again: back to the tab it came from.
+    // On a phone the notifications are a screen of their own.
     t.view.physicalSize = const Size(400, 800);
+    await t.pumpAndSettle();
+    expect(find.byType(AppNavigation), findsNothing);
+    t.view.physicalSize = const Size(700, 900);
     await t.pumpAndSettle();
     nav = t.widget<AppNavigation>(find.byType(AppNavigation));
     expect(nav.destinations[nav.selected].label, ar.navBookings);
@@ -106,9 +86,9 @@ void main() {
     expect(find.byType(Scaffold), findsWidgets);
   });
 
-  testWidgets('a direct load of /notifications on compact highlights the home '
+  testWidgets('a direct load of /notifications highlights the home '
       'tab', (t) async {
-    await signedIn(t, const Size(400, 800));
+    await signedIn(t, const Size(700, 900));
     routerOf(t).go(AppPaths.notifications);
     await t.pumpAndSettle();
     final nav = t.widget<AppNavigation>(find.byType(AppNavigation));

@@ -10,7 +10,7 @@ import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
-import 'package:sprint/features/booking/presentation/checkout/moment_placeholder.dart';
+import 'package:sprint/core/widgets/photo_page/photo_page.dart';
 import 'package:sprint/features/booking/presentation/confirmed/just_confirmed.dart';
 
 import '../../../helpers/pump_app.dart';
@@ -70,7 +70,7 @@ void main() {
     Future<void> open(Booking x) async {
       routerOf(tester).go(AppPaths.bookingConfirmed(x.id));
       await tester.pumpAndSettle();
-      expect(find.byType(MomentPlaceholder), findsOneWidget);
+      expect(find.byType(PhotoPage), findsOneWidget);
     }
 
     int plays() => haptics.where((h) => h == medium).length;

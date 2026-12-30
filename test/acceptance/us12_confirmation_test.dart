@@ -35,10 +35,9 @@ void main() {
     expect(find.text(ar.confirmedTitle), findsWidgets);
     expect(find.text(env.booking.code), findsOneWidget);
     expect(find.byKey(BookingTicket.qrKey), findsOneWidget);
-    expect(find.text(ar.statusConfirmed), findsWidgets);
     expect(find.text(ar.ticketPaid), findsOneWidget);
     expect(find.textContaining('الإلغاء متاح لحد'), findsOneWidget);
-    expect(find.text(ar.confirmedSubtitle('3 ساعات')), findsOneWidget);
+    expect(find.text(ar.photoTicketReady), findsOneWidget);
     expect((await env.reload()).status, BookingStatus.confirmed);
 
     await tester.tap(find.byKey(BookingConfirmedScreen.receiptKey));

@@ -4,6 +4,7 @@ import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 
 /// A loading block on `surface-sunken`, shaped like the content to come. It
@@ -122,7 +123,7 @@ class ProfileCardSkeleton extends StatelessWidget {
   );
 }
 
-/// One settings row while it loads (52 high, a label bar).
+/// One settings row while it loads (60 high, a label bar).
 class SettingsRowSkeleton extends StatelessWidget {
   const SettingsRowSkeleton({super.key});
 
@@ -132,7 +133,7 @@ class SettingsRowSkeleton extends StatelessWidget {
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox(
       key: key0,
-      height: SprintExtras.settingsRowHeight,
+      height: SprintSize.rowHeight,
       child: const Padding(
         padding: EdgeInsetsDirectional.symmetric(
           horizontal: SprintSpacing.space4,

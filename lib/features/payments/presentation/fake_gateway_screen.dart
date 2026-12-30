@@ -15,6 +15,7 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/form_card/form_card.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/features/booking/presentation/checkout/hold_banner.dart';
@@ -274,70 +275,77 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
                         ),
                       ),
                       const SizedBox(height: SprintSpacing.space4),
-                      // Test mode only: nobody should reach for a real card.
-                      if (isTest) ...[
-                        SprintButton(
-                          key: fillTestCardKey,
-                          label: l10n.gatewayFillTestCard,
-                          variant: SprintButtonVariant.secondary,
-                          expand: true,
-                          onPressed: _fillTestCard,
-                        ),
-                        const SizedBox(height: SprintSpacing.space4),
-                      ],
-                      SprintTextField(
-                        label: l10n.gatewayCardNumber,
-                        placeholder: '0000 0000 0000 0000',
-                        type: SprintTextFieldType.nationalId,
-                        controller: _number,
-                        autofillHints: const [AutofillHints.creditCardNumber],
-                        textInputAction: TextInputAction.next,
-                        error: err(
-                          !CardFormat.isValidNumber(_number.text),
-                          l10n.gatewayErrCardNumber,
-                        ),
-                      ),
-                      const SizedBox(height: SprintSpacing.space3),
-                      SprintTextField(
-                        label: l10n.gatewayCardExpiry,
-                        placeholder: l10n.gatewayExpiryHint,
-                        type: SprintTextFieldType.nationalId,
-                        controller: _expiry,
-                        autofillHints: const [
-                          AutofillHints.creditCardExpirationDate,
-                        ],
-                        textInputAction: TextInputAction.next,
-                        error: err(
-                          !CardFormat.isValidExpiry(_expiry.text, _nowCairo),
-                          l10n.gatewayErrExpiry,
-                        ),
-                      ),
-                      const SizedBox(height: SprintSpacing.space3),
-                      SprintTextField(
-                        label: l10n.gatewayCardCvc,
-                        placeholder: l10n.gatewayCvcHint,
-                        type: SprintTextFieldType.nationalId,
-                        controller: _cvc,
-                        autofillHints: const [
-                          AutofillHints.creditCardSecurityCode,
-                        ],
-                        textInputAction: TextInputAction.next,
-                        error: err(
-                          !CardFormat.isValidCvc(_cvc.text),
-                          l10n.gatewayErrCvc,
-                        ),
-                      ),
-                      const SizedBox(height: SprintSpacing.space3),
-                      SprintTextField(
-                        label: l10n.gatewayCardName,
-                        placeholder: l10n.gatewayCardNameHint,
-                        controller: _name,
-                        autofillHints: const [AutofillHints.creditCardName],
-                        textInputAction: TextInputAction.done,
-                        onSubmitted: (_) => _confirm(),
-                        error: err(
-                          !CardFormat.isValidName(_name.text),
-                          l10n.gatewayErrName,
+                      FormCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Test mode only: nobody should reach for a real card.
+                            if (isTest) ...[
+                              SprintButton(
+                                key: fillTestCardKey,
+                                label: l10n.gatewayFillTestCard,
+                                variant: SprintButtonVariant.soft,
+                                expand: true,
+                                onPressed: _fillTestCard,
+                              ),
+                              const SizedBox(height: SprintSpacing.space4),
+                            ],
+                            SprintTextField(
+                              label: l10n.gatewayCardNumber,
+                              placeholder: '0000 0000 0000 0000',
+                              type: SprintTextFieldType.nationalId,
+                              controller: _number,
+                              autofillHints: const [AutofillHints.creditCardNumber],
+                              textInputAction: TextInputAction.next,
+                              error: err(
+                                !CardFormat.isValidNumber(_number.text),
+                                l10n.gatewayErrCardNumber,
+                              ),
+                            ),
+                            const SizedBox(height: SprintSpacing.space3),
+                            SprintTextField(
+                              label: l10n.gatewayCardExpiry,
+                              placeholder: l10n.gatewayExpiryHint,
+                              type: SprintTextFieldType.nationalId,
+                              controller: _expiry,
+                              autofillHints: const [
+                                AutofillHints.creditCardExpirationDate,
+                              ],
+                              textInputAction: TextInputAction.next,
+                              error: err(
+                                !CardFormat.isValidExpiry(_expiry.text, _nowCairo),
+                                l10n.gatewayErrExpiry,
+                              ),
+                            ),
+                            const SizedBox(height: SprintSpacing.space3),
+                            SprintTextField(
+                              label: l10n.gatewayCardCvc,
+                              placeholder: l10n.gatewayCvcHint,
+                              type: SprintTextFieldType.nationalId,
+                              controller: _cvc,
+                              autofillHints: const [
+                                AutofillHints.creditCardSecurityCode,
+                              ],
+                              textInputAction: TextInputAction.next,
+                              error: err(
+                                !CardFormat.isValidCvc(_cvc.text),
+                                l10n.gatewayErrCvc,
+                              ),
+                            ),
+                            const SizedBox(height: SprintSpacing.space3),
+                            SprintTextField(
+                              label: l10n.gatewayCardName,
+                              placeholder: l10n.gatewayCardNameHint,
+                              controller: _name,
+                              autofillHints: const [AutofillHints.creditCardName],
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) => _confirm(),
+                              error: err(
+                                !CardFormat.isValidName(_name.text),
+                                l10n.gatewayErrName,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: SprintSpacing.space4),
@@ -393,7 +401,7 @@ class _GatewayFormState extends ConsumerState<_GatewayForm> {
                       SprintButton(
                         key: cancelKey,
                         label: l10n.gatewayCancel,
-                        variant: SprintButtonVariant.ghost,
+                        variant: SprintButtonVariant.text,
                         expand: true,
                         onPressed: _cancel,
                       ),

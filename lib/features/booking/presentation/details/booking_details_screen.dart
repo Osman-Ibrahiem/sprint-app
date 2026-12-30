@@ -15,10 +15,13 @@ import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
+import 'package:sprint/core/widgets/photo_page/photo_page.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
 import 'package:sprint/features/booking/presentation/bookings/booking_row_data.dart';
 import 'package:sprint/features/catalogue/domain/price.dart';
+import 'package:sprint/features/catalogue/presentation/facility_place_look.dart';
 import 'package:sprint/features/booking/presentation/details/details_actions.dart';
 import 'package:sprint/features/booking/presentation/details/receipt_link.dart';
 import 'package:sprint/features/booking/presentation/details/status_banner.dart';
@@ -36,29 +39,24 @@ class BookingDetailsScreen extends StatelessWidget {
   final String bookingId;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      children: [
-        AdaptiveAppBar(
-          title: l10n.bookingDetailsTitle,
-          leading: AdaptiveBackButton(
-            onPressed: () => context.canPop()
-                ? context.pop()
-                : context.go(AppPaths.bookings),
-          ),
-        ),
-        Expanded(child: BookingDetailsView(bookingId: bookingId)),
-      ],
-    );
-  }
+  Widget build(BuildContext context) =>
+      BookingDetailsView(bookingId: bookingId);
 }
 
-/// The body of the details, with no app bar: used as the pane too.
+/// A coming booking is its ticket over the photo of its place; one that is
+/// over is on the plain page.
 class BookingDetailsView extends ConsumerStatefulWidget {
-  const BookingDetailsView({required this.bookingId, super.key});
+  const BookingDetailsView({
+    required this.bookingId,
+    this.panel = false,
+    super.key,
+  });
 
   final String bookingId;
+
+  /// Beside the list of "حجوزاتي": the photo is a panel with round corners,
+  /// and nothing leads back.
+  final bool panel;
 
   static const notFoundKey = ValueKey<String>('details-not-found');
   static const tierKey = ValueKey<String>('details-tier');
@@ -98,21 +96,161 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
     final now = ref.watch(appClockProvider).now();
 
     return async.when(
-      loading: () => const Padding(
-        padding: EdgeInsetsDirectional.all(SprintSpacing.space4),
-        child: Skeleton(height: SprintExtras.bookingRowHeight),
+      loading: () => _plain(
+        const Padding(
+          padding: EdgeInsetsDirectional.all(SprintSpacing.space4),
+          child: Skeleton(height: SprintExtras.bookingCardHeight),
+        ),
       ),
-      error: (_, _) => EmptyState(
-        icon: PhosphorIconsRegular.warningCircle,
-        title: l10n.bookingsLoadError,
-        actionLabel: l10n.bookingsRetry,
-        onAction: () => ref.invalidate(bookingDetailsProvider(widget.bookingId)),
+      error: (_, _) => _plain(
+        EmptyState(
+          icon: PhosphorIconsRegular.warningCircle,
+          title: l10n.bookingsLoadError,
+          actionLabel: l10n.bookingsRetry,
+          onAction: () =>
+              ref.invalidate(bookingDetailsProvider(widget.bookingId)),
+        ),
       ),
       data: (details) {
-        if (details == null) return _notFound(context, l10n);
-        return _content(context, l10n, details, now);
+        if (details == null) return _plain(_notFound(context, l10n));
+        return switch (details.booking.status) {
+          BookingStatus.confirmed || BookingStatus.pendingPayment => _coming(
+            context,
+            l10n,
+            details,
+            now,
+          ),
+          _ => _plain(_over(context, l10n, details, now)),
+        };
       },
     );
+  }
+
+  void _back() =>
+      context.canPop() ? context.pop() : context.go(AppPaths.bookings);
+
+  /// The page with no photo, under its title.
+  Widget _plain(Widget body) {
+    final title = AppLocalizations.of(context).bookingDetailsTitle;
+    if (!widget.panel) {
+      return Column(
+        children: [
+          AdaptiveAppBar(
+            title: title,
+            leading: AdaptiveBackButton(onPressed: _back),
+          ),
+          Expanded(child: body),
+        ],
+      );
+    }
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              SprintSpacing.space6,
+              SprintSpacing.space6,
+              SprintSpacing.space6,
+              SprintSpacing.space2,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(title, style: context.text.title),
+            ),
+          ),
+          Expanded(child: ClipRect(child: body)),
+        ],
+      ),
+    );
+  }
+
+  /// The ticket over the photo of its place.
+  Widget _coming(
+    BuildContext context,
+    AppLocalizations l10n,
+    BookingDetails d,
+    DateTime now,
+  ) {
+    final b = d.booking;
+    final pending = b.status == BookingStatus.pendingPayment;
+    final next = ref.watch(myBookingsProvider(BookingSegment.upcoming)).value;
+    final canCancel = d.cancelPreview.canCancel;
+    final page = LayoutBuilder(
+      builder: (context, box) {
+        // On a wide page the one button moves up beside the title.
+        final roomy =
+            box.maxWidth - PhotoPage.marginFor(box.maxWidth) * 2 >=
+            SprintExtras.ticketWideMinWidth;
+        final small = roomy && DetailsActions.fitSmall(d);
+        return PhotoPage(
+          place: d.facility.type.placeLook,
+          title: !pending && next != null && next.firstOrNull?.id == b.id
+              ? l10n.photoNextBooking
+              : l10n.photoTicket,
+          subtitle: pending ? null : _subtitle(l10n, d, now),
+          panel: widget.panel,
+          onBack: widget.panel ? null : _back,
+          action: small && canCancel
+              ? DetailsActions(details: d, small: true)
+              : null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (pending) ...[
+                StatusBanner(details: d, now: now),
+                const SizedBox(height: SprintSpacing.space3),
+              ],
+              _ticket(l10n, d, now, overPhoto: true),
+              if (!small && (canCancel || pending))
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: SprintExtras.ticketWidth,
+                    ),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsetsDirectional.only(
+                        top: SprintSpacing.space4,
+                      ),
+                      child: DetailsActions(details: d),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!widget.panel) return page;
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        top: MediaQuery.paddingOf(context).top + SprintSpacing.space6,
+        end: SprintSpacing.space6,
+        bottom: bottomClearance(context),
+      ),
+      child: page,
+    );
+  }
+
+  /// Until when the money comes back; after that, from when the door opens
+  /// (BR-30, BR-35).
+  String _subtitle(AppLocalizations l10n, BookingDetails d, DateTime now) {
+    final format = SprintFormat.of(context);
+    if (d.cancelPreview.canCancel) {
+      final until = CairoTime.toCairo(d.cancelPreview.cancelUntil);
+      final when = '${format.date(until)} ${format.time(until)}';
+      return d.booking.priceAtBooking == 0
+          ? l10n.ticketCancelUntil(when)
+          : l10n.photoRefundUntil(when);
+    }
+    final opens = d.booking.start.subtract(
+      Duration(minutes: d.settings.checkInOpensMinutes),
+    );
+    return now.isBefore(opens)
+        ? l10n.photoEntryFrom(format.time(CairoTime.toCairo(opens)))
+        : l10n.photoTicketReady;
   }
 
   Widget _notFound(BuildContext context, AppLocalizations l10n) => EmptyState(
@@ -124,12 +262,12 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
     onAction: () => context.go(AppPaths.bookings),
   );
 
-  Widget _content(
-    BuildContext context,
+  Widget _ticket(
     AppLocalizations l10n,
     BookingDetails d,
-    DateTime now,
-  ) {
+    DateTime now, {
+    bool overPhoto = false,
+  }) {
     final format = SprintFormat.of(context);
     final b = d.booking;
     final free = b.priceAtBooking == 0;
@@ -152,39 +290,51 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
       _ => (l10n.bookingDetailsPaid, format.price(d.paidAmount)),
     };
 
-    final trainer = d.trainerUser?.name;
+    return BookingTicket(
+      state: live
+          ? (today ? BookingTicketState.today : BookingTicketState.upcoming)
+          : BookingTicketState.past,
+      status: sprintStatusOf(b.status),
+      facilityName: d.facility.name,
+      unitName: d.unit.name,
+      trainerName: d.trainerUser?.name,
+      start: CairoTime.toCairo(b.start),
+      end: CairoTime.toCairo(b.end),
+      code: b.code,
+      qrToken: live ? b.qrToken : null,
+      paid: value,
+      priceLabel: label,
+      cancelUntil: live && d.cancelPreview.canCancel
+          ? CairoTime.toCairo(d.cancelPreview.cancelUntil)
+          : null,
+      // Until then the page's title says it.
+      cancelLine: !d.cancelPreview.canCancel,
+      overPhoto: overPhoto,
+      footer: d.hasSucceededPayment ? ReceiptLink(bookingId: b.id) : null,
+    );
+  }
+
+  /// Attended, missed, cancelled or expired.
+  Widget _over(
+    BuildContext context,
+    AppLocalizations l10n,
+    BookingDetails d,
+    DateTime now,
+  ) {
+    final b = d.booking;
     return SingleChildScrollView(
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         SprintSpacing.space4,
         SprintSpacing.space4,
         SprintSpacing.space4,
-        SprintSpacing.space6,
+        bottomClearance(context),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           StatusBanner(details: d, now: now),
           const SizedBox(height: SprintSpacing.space3),
-          BookingTicket(
-            state: live
-                ? (today
-                      ? BookingTicketState.today
-                      : BookingTicketState.upcoming)
-                : BookingTicketState.past,
-            status: sprintStatusOf(b.status),
-            facilityName: d.facility.name,
-            unitName: d.unit.name,
-            trainerName: trainer,
-            start: CairoTime.toCairo(b.start),
-            end: CairoTime.toCairo(b.end),
-            code: b.code,
-            qrToken: live ? b.qrToken : null,
-            paid: value,
-            priceLabel: label,
-            cancelUntil: live && d.cancelPreview.canCancel
-                ? CairoTime.toCairo(d.cancelPreview.cancelUntil)
-                : null,
-          ),
+          _ticket(l10n, d, now),
           const SizedBox(height: SprintSpacing.space3),
           _TierRow(tier: b.tierAtBooking),
           if (b.status == BookingStatus.cancelled && d.refundAmount > 0) ...[
@@ -192,7 +342,7 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
             _InfoRow(
               key: BookingDetailsView.refundedKey,
               label: l10n.bookingDetailsRefundedRow,
-              value: format.price(d.refundAmount),
+              value: SprintFormat.of(context).price(d.refundAmount),
             ),
             const SizedBox(height: SprintSpacing.space1),
             Text(
@@ -203,13 +353,6 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
               ),
             ),
           ],
-          if (d.hasSucceededPayment) ...[
-            const SizedBox(height: SprintSpacing.space3),
-            ReceiptLink(bookingId: b.id),
-          ],
-          const SizedBox(height: SprintSpacing.space4),
-          DetailsActions(details: d),
-          const SizedBox(height: SprintSpacing.space4),
         ],
       ),
     );

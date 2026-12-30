@@ -1,38 +1,46 @@
 <!--
 Sync Impact Report
-- Version change: 1.4.0 → 1.4.1 (PATCH: a narrow exception named, no principle redefined)
-- Reason: refactor 000 decision T4 (Osman, 2026-12-20): a field placeholder may end in "…"
-  after three lines at text scale 3.0 only
+- Version change: 1.4.1 → 2.0.0 (MAJOR: principles II and VI redefined, V changed)
+- Reason: Osman adopted design system v2 "التذكرة" on 2026-12-29 in place of "Volt"
 - Modified principles:
-  - V. Arabic First, Adaptive, Accessible: the no-truncation exceptions are now T3 (app bar
-    title) and T4 (placeholder at 3.0)
+  - I. The Repository Is the Source of Truth: names the v2 folder and the design canvas
+  - II. Tokens Only, One Identity: palette "Ticket" replaces "Volt"
+  - V. Arabic First, Adaptive, Accessible: new width classes, one look with native behaviour,
+    web equals mobile, two size exceptions
+  - VI. Design Source: the design canvas replaces Figma
+- Modified sections: Product Constraints (Cairo 800 added)
 - Added sections: none
 - Removed sections: none
 - Templates and guidance:
   - ✅ .specify/templates/*: no edit needed
-  - ✅ docs/refactor/000-decisions.md and docs/design-system/README.md: T4 recorded in the same pull request
-  - ✅ CLAUDE.md: the tests line names T4 next to T3
-- Deferred TODOs: none
+  - ✅ CLAUDE.md, docs/decisions.md and docs/BRD.md: updated in the same pull request
+  - ✅ .claude/skills/design-check/SKILL.md: marked paused
+- Deferred TODOs: design-check needs a rewrite for the canvas
 -->
 # Sprint (سبرنت) Constitution
 
 ## Core Principles
 
 ### I. The Repository Is the Source of Truth
-`docs/` and `docs/design-system/tokens.json` win over Figma and over the claude.ai artifacts
-(frozen snapshots dated 2026-11-08). Any change to requirements, tokens or components lands in
-this repository first, through a pull request; Figma and Flutter follow. Every spec cites the BRD
+`docs/` wins over the design canvas, over Figma and over the claude.ai artifacts. The design
+system is `docs/design-system-v2/`; `docs/design-system/` (v1) is kept for reference until the move
+in `docs/design-system-v2/handoff.md` ends. Any change to requirements, tokens or
+components lands in this repository first, through a pull request; the canvas and Flutter follow.
+Every spec cites the BRD
 IDs it covers (`US-xx`, `FR-xx`, `BR-xx`). A decision recorded in `docs/decisions.md` MUST NOT be
 reopened without Osman, and a new decision MUST be added there with its date and reason.
-Rationale: one source prevents three conflicting copies (repo, Figma, artifacts).
+Rationale: one source prevents three conflicting copies (repo, canvas, code).
 
 ### II. Tokens Only, One Identity
 Colours come from `SprintColors` (a `ThemeExtension` with light and dark instances); spacing,
 radius and size from `SprintSpacing`, `SprintRadius`, `SprintSize`; durations and curves from
-`SprintMotion`; type from the token text styles. Token names are identical in `tokens.json`,
-Figma Variables and Flutter. Widgets MUST NOT contain hex colours or magic numbers. Palette
-"Volt": `primary` for the single main action per screen; `volt` is a fill only, always with
-`on-volt` text. QR modules are always dark on white. Dark lifts surfaces instead of using shadows.
+`SprintMotion`; type from the token text styles. Token names are identical in `tokens.json`
+and Flutter. Widgets MUST NOT contain hex colours or magic numbers. Palette
+"Ticket": `primary` only for the single main action per screen, and `primary-ink` when it is text
+or an icon; `selected` for what is chosen; `danger` for errors and `success` for done, always with
+a word or an icon. The cut ticket (body, stub and a real notch) is the shape bookings, payment,
+sign-in and sessions share. QR modules are always dark on white. Dark lifts surfaces instead of
+using shadows.
 Rationale: tokens are what keep the brand identical across platforms and themes.
 
 ### III. Settings, Not Constants
@@ -52,14 +60,16 @@ Rationale: the UI is built first, and the backend (Supabase or Firebase) is deci
 
 ### V. Arabic First, Adaptive, Accessible
 Arabic RTL is the default and English the second language; all strings live in l10n files.
-Layout follows window width (compact below 600, medium 600–839, expanded 840–1199, large 1200 and
-above), never device names, and respects foldable hinges while keeping state. Brand components
-look the same everywhere, while navigation bars, back gestures, dialogs, sheets, switches,
-loaders and scroll physics follow the platform; iOS MUST NOT look like Material. Copy uses a
+Layout follows window width (compact below 600, medium 600–1023, expanded 1024 and above, large
+1200 and above), never device names, and respects foldable hinges while keeping state. Navigation,
+titles, menus and dialogs are Sprint's own and look the same everywhere, while back gestures,
+scroll physics, haptics, page transitions, switches and loaders follow the platform; iOS MUST NOT
+look like Material. The web launches first and MUST NOT differ from mobile: wide windows place the
+same screens side by side and change nothing in their words or steps. Copy uses a
 light Egyptian dialect with no imperative verbs, Western digits, 12-hour time, and
-"120 ج.م" / "EGP 120". Interactive targets are at least 48dp, except the native Apple navigation bar and its back
-button, which keep the platform's 44pt height (decisions.md, 2026-11-11); every state carries a word or an
-icon, never colour alone; text scales to 300% (about AX5 on iOS) with a global safety clamp at 3.0 and a minimum size of 12; animation respects the
+"120 ج.م" / "EGP 120". Interactive targets are at least 48dp; every state carries a word or an
+icon, never colour alone; text scales to 300% (about AX5 on iOS) with a global safety clamp at 3.0
+and a minimum size of 12, except the tab label (11) and the day name (10); animation respects the
 reduce-motion setting. Two tests MUST pass in CI: a token contrast test over the colour pairs in
 `tokens.json` (text 4.5:1, controls and focus 3:1, in both themes), and a no-truncation text test
 that fails when any text is cut with an ellipsis at text scale 1.0, 1.5, 2.0 and 3.0 (refactor 000,
@@ -69,28 +79,22 @@ and a field placeholder, which may end in "…" after three lines at text scale 
 Rationale: the users are Egyptian university students on every kind of device.
 
 ### VI. Design Source
-From feature 006 onward Figma (file key `xeuMQ0KyXsXVh4QldmkbDf`) is the live source for screens,
-with every variant (compact, medium, expanded, large, Light and Dark). The repository MUST NOT
-describe screens or where components sit; tokens, rules and components still live in the
-repository and win over Figma (Principle I). Only the session with the Figma MCP reads Figma;
-other sessions and OpenCode MUST NOT guess a screen.
-- `/design-check <feature>` runs before specify. It reads the screens live, compares them with the
-  BRD and reports gaps; Osman decides each gap: fix Figma, change the BRD, or continue with a note.
-- Its result is a Design Pack in `specs/<feature>/design-pack/` on the feature branch. The spec
-  holds only a pointer to the Figma page or section, never a description of a screen.
-- The pack is deleted before merge and MUST NOT reach `develop`; CI fails the pull request while
-  `design-pack/` exists.
-- Implementers read the pack first. When it is missing, or Figma changed after its generation
-  date, they stop and ask Osman to re-run `/design-check`. A session that implements with the
-  Figma MCP reads Figma directly and needs no pack.
-- After implementing, design QA compares the result with Figma before the pull request is opened.
-- New strings are taken word for word from Figma's Copy collection, and `/design-check` lists the
-  feature's strings (refactor 000, decision 15).
-- Figma is drawn in Arabic only. English is checked in the running app: design QA includes English
-  screenshots of the feature's screens (compact and one wide size, Light and Dark), on top of the
-  Arabic and English test matrices (refactor 000, decision E1).
-Rationale: one live screen source avoids stale screen descriptions in the repository, and the pack
-lets sessions without Figma access build from Figma's numbers instead of guesses.
+The live source for screens is the design canvas named in `CLAUDE.md` § Design source; Figma stops
+at v1. Tokens, rules and components live in `docs/design-system-v2/` and win over the canvas
+(Principle I). `screens-map.md` lists the screens and points to their files; specs hold only that
+pointer and MUST NOT describe a screen.
+- Before specify, and before each step of the move from v1, the screens are read from the canvas
+  copy and compared with the BRD. Osman decides each gap: fix the design, change the BRD, or
+  continue with a note.
+- The canvas copy (`canvas/` and `screens/`) is on Osman's machine and not in git. When it is
+  missing, or older than the canvas, implementers stop and ask Osman; they MUST NOT guess a screen.
+- After implementing, design QA compares the running app with the canvas before the pull request is
+  opened.
+- New strings are taken word for word from the canvas. Names, prices and numbers on it are samples.
+- The canvas is Arabic only, and Dark is drawn for the phone only. English, and Dark on wide sizes,
+  are checked in the running app, on top of the test matrices (refactor 000, decision E1).
+Rationale: one live screen source avoids stale screen descriptions, and a local copy lets every
+session build from the design's own numbers instead of guesses.
 
 ## Product Constraints
 
@@ -99,7 +103,7 @@ lets sessions without Figma access build from Figma's numbers instead of guesses
   no SMS and no paid service: notifications are push and in-app, and account confirmation and
   password reset go by email.
 - There is no AI, no cash payment and no no-show penalty in the system.
-- Fonts are bundled static-weight assets: Cairo only (400, 500, 600, 700) for every text style,
+- Fonts are bundled static-weight assets: Cairo only (400, 500, 600, 700, 800) for every text style,
   including headings, buttons, numbers and booking codes (decisions.md, 2026-11-15). Every
   `TextStyle` sets its token `height`.
 - Motion is mostly code, timed by `SprintMotion`. Lottie is used only for booking and payment
@@ -130,4 +134,4 @@ same pull request. Versioning follows semantic rules: MAJOR for removing or rede
 principle, MINOR for adding a principle or materially expanding one, PATCH for wording fixes.
 `CLAUDE.md` is the runtime guidance for day-to-day work and is kept consistent with this file.
 
-**Version**: 1.4.1 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-12-20
+**Version**: 2.0.0 | **Ratified**: 2026-11-10 | **Last Amended**: 2026-12-29

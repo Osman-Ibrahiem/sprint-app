@@ -64,14 +64,14 @@ class NotificationBell extends StatelessWidget {
                       horizontal: SprintExtras.bellBadgePaddingX,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.danger,
+                      color: colors.badge,
                       borderRadius: SprintRadius.fullBorder,
                     ),
                     child: Text(
                       label,
                       textAlign: TextAlign.center,
                       style: context.text.micro.copyWith(
-                        color: colors.onDanger,
+                        color: colors.onBadge,
                       ),
                     ),
                   ),

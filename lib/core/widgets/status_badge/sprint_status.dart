@@ -4,7 +4,7 @@ import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// Every status the design system shows, with one word, one icon and one
-/// colour pair each (contracts/widgets.md).
+/// colour pair each. The icon is for rows and notices; the badge is the word.
 enum SprintStatus {
   confirmed,
   pendingPayment,
@@ -51,21 +51,20 @@ extension SprintStatusStyle on SprintStatus {
         SprintStatus.resolved => PhosphorIconsRegular.checkCircle,
       };
 
-  /// (foreground, background) from the contract's table.
+  /// (text, background), from the StatusBadge README. Green is done, red
+  /// needs someone, orange is waiting for the person; the rest is grey.
   (Color, Color) colors(SprintColors c) => switch (this) {
         SprintStatus.confirmed ||
+        SprintStatus.attended ||
         SprintStatus.verified ||
         SprintStatus.resolved =>
           (c.success, c.successSoft),
-        SprintStatus.pendingPayment ||
+        SprintStatus.rejected || SprintStatus.open => (c.danger, c.dangerSoft),
+        SprintStatus.pendingPayment => (c.warning, c.warningSoft),
         SprintStatus.underReview ||
-        SprintStatus.open =>
-          (c.warning, c.warningSoft),
-        SprintStatus.cancelled || SprintStatus.rejected => (c.danger, c.dangerSoft),
-        SprintStatus.attended || SprintStatus.inProgress => (
-            c.onPrimarySoft,
-            c.primarySoft,
-          ),
+        SprintStatus.inProgress ||
+        SprintStatus.cancelled =>
+          (c.ink, c.surfaceSunken),
         SprintStatus.noShow ||
         SprintStatus.expired =>
           (c.inkMuted, c.surfaceSunken),

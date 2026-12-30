@@ -158,7 +158,7 @@ class _EmailCard extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: SprintButton(
                 label: l10n.mailboxCopyCode,
-                variant: SprintButtonVariant.secondary,
+                variant: SprintButtonVariant.soft,
                 size: SprintButtonSize.sm,
                 icon: const SprintButtonIcon(Icons.copy_outlined),
                 onPressed: () async {

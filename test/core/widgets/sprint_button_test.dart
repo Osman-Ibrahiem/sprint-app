@@ -36,28 +36,40 @@ void main() {
     );
   }
 
-  testWidgets('the secondary outline follows the rounded corners', (
+  BoxDecoration surfaceOf(WidgetTester tester) =>
+      tester
+              .widget<DecoratedBox>(find.byKey(AdaptivePressable.surfaceKey))
+              .decoration
+          as BoxDecoration;
+
+  testWidgets('no variant has an outline, and only the white one has a shadow, '
+      'because it stands on the page', (tester) async {
+    for (final variant in SprintButtonVariant.values) {
+      await pump(
+        tester,
+        SprintButton(label: 'x', variant: variant, onPressed: () {}),
+      );
+      final decoration = surfaceOf(tester);
+      expect(decoration.border, isNull, reason: variant.name);
+      expect(
+        decoration.boxShadow,
+        variant == SprintButtonVariant.surface ? colors.shadowCard : isNull,
+        reason: variant.name,
+      );
+    }
+  });
+
+  testWidgets('the loader takes the label colour, so it shows on the fill', (
     tester,
   ) async {
     await pump(
       tester,
-      SprintButton(
-        label: 'x',
-        variant: SprintButtonVariant.secondary,
-        onPressed: () {},
-      ),
+      SprintButton(label: 'x', loading: true, onPressed: () {}),
     );
-    final box = tester.widget<DecoratedBox>(
-      find
-          .descendant(
-            of: find.byKey(SprintButton.visualKey),
-            matching: find.byType(DecoratedBox),
-          )
-          .first,
+    expect(
+      tester.widget<AdaptiveLoader>(find.byType(AdaptiveLoader)).color,
+      colors.onPrimary,
     );
-    final decoration = box.decoration as BoxDecoration;
-    expect(decoration.border, isNotNull);
-    expect(decoration.borderRadius, SprintRadius.mdBorder);
   });
 
   testWidgets('the five variants use the Button README token colours', (
@@ -65,10 +77,10 @@ void main() {
   ) async {
     final expected = {
       SprintButtonVariant.primary: colors.primary,
-      SprintButtonVariant.secondary: colors.surface,
-      SprintButtonVariant.tonal: colors.primarySoft,
-      SprintButtonVariant.ghost: null,
-      SprintButtonVariant.danger: colors.danger,
+      SprintButtonVariant.soft: colors.primarySoft,
+      SprintButtonVariant.surface: colors.surface,
+      SprintButtonVariant.danger: colors.dangerSoft,
+      SprintButtonVariant.text: null,
     };
     for (final entry in expected.entries) {
       await pump(
@@ -99,16 +111,20 @@ void main() {
       'family (decision U1)', (tester) async {
     final expected = {
       SprintButtonVariant.primary: (colors.primaryHover, colors.primaryPressed),
-      SprintButtonVariant.secondary: (
-        colors.surfaceSunken,
-        colors.surfaceSunken,
-      ),
-      SprintButtonVariant.tonal: (
+      SprintButtonVariant.soft: (
         colors.primarySoftHover,
         colors.primarySoftPressed,
       ),
-      SprintButtonVariant.ghost: (colors.surfaceSunken, colors.surfaceSunken),
-      SprintButtonVariant.danger: (colors.dangerHover, colors.dangerPressed),
+      SprintButtonVariant.surface: (
+        colors.primarySoftHover,
+        colors.primarySoftPressed,
+      ),
+      SprintButtonVariant.danger: (
+        colors.dangerSoftHover,
+        colors.dangerSoftPressed,
+      ),
+      // No fill to darken: the press fades it.
+      SprintButtonVariant.text: (colors.surfaceSunken, null),
     };
     expect(expected.keys.toSet(), SprintButtonVariant.values.toSet());
     // Hover highlights show in the traditional (mouse and keyboard) mode.
@@ -137,19 +153,26 @@ void main() {
 
       await mouse.down(tester.getCenter(find.byType(SprintButton)));
       await tester.pump();
-      expect(surfaceColor(tester), pressed, reason: '$variant pressed');
-      expect(surfaceColor(tester), isNot(resting), reason: '$variant pressed');
+      if (pressed == null) {
+        expect(find.byKey(AdaptivePressable.fadeKey), findsOneWidget);
+      } else {
+        expect(surfaceColor(tester), pressed, reason: '$variant pressed');
+        expect(
+          surfaceColor(tester),
+          isNot(resting),
+          reason: '$variant pressed',
+        );
+      }
       await mouse.up();
       await mouse.moveTo(Offset.zero);
       await tester.pumpAndSettle();
     }
   });
 
-  testWidgets('md has radius-md and space-5 sides; sm has radius-sm and '
-      'space-3 sides (decision 12)', (tester) async {
+  testWidgets('both sizes are capsules; md has space-5 sides and sm space-4', (tester) async {
     for (final (size, radius, side) in [
-      (SprintButtonSize.md, SprintRadius.mdBorder, SprintSpacing.space5),
-      (SprintButtonSize.sm, SprintRadius.smBorder, SprintSpacing.space3),
+      (SprintButtonSize.md, SprintRadius.fullBorder, SprintSpacing.space5),
+      (SprintButtonSize.sm, SprintRadius.fullBorder, SprintSpacing.space4),
     ]) {
       await pump(
         tester,
@@ -193,7 +216,11 @@ void main() {
       'area', (tester) async {
     await pump(
       tester,
-      SprintButton(label: 'تأكيد', size: SprintButtonSize.md, onPressed: () {}),
+      SprintButton(
+        label: 'تأكيد',
+        variant: SprintButtonVariant.soft,
+        onPressed: () {},
+      ),
     );
     expect(
       tester.getSize(find.byKey(SprintButton.visualKey)).height,
@@ -212,6 +239,42 @@ void main() {
       tester.getSize(find.byType(SprintButton)).height,
       greaterThanOrEqualTo(SprintSize.controlHeight),
     );
+  });
+
+  testWidgets('on a phone the main button and full-width buttons are 56; from '
+      'the medium class they are 48', (tester) async {
+    for (final (width, main, stacked, side) in [
+      (390.0, SprintSize.controlHeightLg, SprintSize.controlHeightLg, 48.0),
+      (800.0, SprintSize.controlHeight, SprintSize.controlHeight, 48.0),
+    ]) {
+      Future<double> height(SprintButton button) async {
+        await pumpWidgetUnderAndSettle(tester, button, size: Size(width, 800));
+        return tester.getSize(find.byKey(SprintButton.visualKey)).height;
+      }
+
+      expect(await height(SprintButton(label: 'متابعة', onPressed: () {})), main);
+      expect(
+        await height(
+          SprintButton(
+            label: 'رجوع',
+            variant: SprintButtonVariant.soft,
+            expand: true,
+            onPressed: () {},
+          ),
+        ),
+        stacked,
+      );
+      expect(
+        await height(
+          SprintButton(
+            label: 'رجوع',
+            variant: SprintButtonVariant.soft,
+            onPressed: () {},
+          ),
+        ),
+        side,
+      );
+    }
   });
 
   testWidgets('start and end icons show, and directional icons mirror in RTL', (
@@ -292,6 +355,30 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('the loader stands beside the label, inside the button', (
+    tester,
+  ) async {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      for (final size in SprintButtonSize.values) {
+        await pump(
+          tester,
+          SprintButton(
+            label: 'سبرنت',
+            size: size,
+            loading: true,
+            onPressed: () {},
+          ),
+          locale: locale,
+        );
+        final loader = tester.getRect(find.byType(AdaptiveLoader));
+        final button = tester.getRect(find.byKey(SprintButton.visualKey));
+        expect(loader.overlaps(tester.getRect(find.text('سبرنت'))), isFalse);
+        expect(button.left, lessThan(loader.left));
+        expect(button.right, greaterThan(loader.right));
+      }
+    }
+  });
+
   testWidgets('disabled keeps the label and announces it unavailable', (
     tester,
   ) async {
@@ -323,12 +410,11 @@ void main() {
         tester.getCenter(find.byType(SprintButton)),
       );
       await tester.pumpAndSettle();
-      if (style == AdaptiveStyle.apple) {
-        expect(find.byKey(AdaptivePressable.fadeKey), findsOneWidget);
-      } else if (style == AdaptiveStyle.android) {
+      if (style == AdaptiveStyle.android) {
         expect(find.byKey(AdaptivePressable.rippleKey), findsOneWidget);
       } else {
-        expect(find.byKey(AdaptivePressable.surfaceKey), findsOneWidget);
+        expect(surfaceColor(tester), colors.primaryPressed);
+        expect(find.byKey(AdaptivePressable.fadeKey), findsNothing);
       }
       await gesture.up();
     }
@@ -347,7 +433,7 @@ void main() {
     expect(find.byKey(const ValueKey('focus-ring-visible')), findsOneWidget);
   });
 
-  testWidgets('no variant fills with volt', (tester) async {
+  testWidgets('no variant fills with selected, the colour of a choice', (tester) async {
     for (final variant in SprintButtonVariant.values) {
       await pump(
         tester,
@@ -358,7 +444,7 @@ void main() {
       );
       expect(
         (surface.decoration as BoxDecoration).color,
-        isNot(colors.volt),
+        isNot(colors.selected),
         reason: variant.name,
       );
     }

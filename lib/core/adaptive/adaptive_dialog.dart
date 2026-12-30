@@ -194,7 +194,7 @@ Widget _materialDialog<T>(
             // colour and would hide the button style's.
             child: Text(
               a.label,
-              style: ctx.text.button.copyWith(color: colors.primary),
+              style: ctx.text.button.copyWith(color: colors.primaryInk),
             ),
           ),
     ],

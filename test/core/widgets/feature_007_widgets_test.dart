@@ -1,17 +1,18 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
+import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
-import 'package:sprint/core/widgets/popover/popover.dart';
-import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
 import 'package:sprint/core/widgets/status_badge/status_badge.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
-import 'package:sprint/core/widgets/settings_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/core/motion/skeleton.dart';
@@ -86,106 +87,125 @@ void main() {
     });
   });
 
-  group('BookingRow', () {
-    Widget row({bool selected = false, bool today = false}) => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة الأولمبي',
-      notes: 'حارة 2 · مجاني',
-      dateLabel: today
-          ? 'النهارده · 5:00 – 6:00 م'
-          : 'الخميس 12 نوفمبر · 6:00 – 8:00 م',
-      isToday: today,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      onTap: () {},
-      semanticLabel: 'مؤكد',
-      selected: selected,
-    );
-
-    testWidgets('selected adds a border without changing the height', (
-      tester,
-    ) async {
-      await pumpWidgetUnder(tester, row());
-      final h = tester.getSize(find.byType(BookingRow)).height;
-      await pumpWidgetUnder(tester, row(selected: true));
-      expect(tester.getSize(find.byType(BookingRow)).height, h);
-      expect(find.byKey(BookingRow.selectedKey), findsOneWidget);
-    });
-
-    testWidgets('a narrow width wraps the date chip instead of overflowing', (
-      tester,
-    ) async {
-      await pumpWidgetUnder(
-        tester,
-        SizedBox(width: 252, child: row()),
-        textScale: 2,
-      );
-      expect(tester.takeException(), isNull);
-      expect(find.text('SP-1042'), findsOneWidget);
-    });
-
-    testWidgets('the status carries a word, not just a colour', (tester) async {
-      await pumpWidgetUnder(tester, row(today: true));
-      expect(find.text('مؤكد'), findsOneWidget);
-    });
-  });
-
   group('SegmentedControl', () {
-    testWidgets('tap and arrow keys change the selection; whole row is 48', (
-      tester,
-    ) async {
-      var value = 0;
-      await pumpWidgetUnder(
+    Future<void> pumpSegments(
+      WidgetTester tester,
+      List<String> labels, {
+      int selected = 0,
+      ValueChanged<int>? onChanged,
+      bool dark = false,
+      Locale locale = const Locale('ar'),
+    }) async {
+      var value = selected;
+      await pumpWidgetUnderAndSettle(
         tester,
         StatefulBuilder(
           builder: (context, set) => SegmentedControl(
-            labels: const ['الجاية (3)', 'اللي فاتت'],
+            semanticLabel: 'حجوزاتي',
+            labels: labels,
             selected: value,
-            onChanged: (v) => set(() => value = v),
+            onChanged: (v) {
+              onChanged?.call(v);
+              set(() => value = v);
+            },
           ),
         ),
+        dark: dark,
+        locale: locale,
+        reduceMotion: false,
       );
-      expect(
-        tester.getSize(find.byKey(SegmentedControl.segmentKey(1))).height,
-        greaterThanOrEqualTo(48),
+    }
+
+    Rect thumb(WidgetTester t) =>
+        t.getRect(find.byKey(SegmentedControl.thumbKey));
+    Rect segment(WidgetTester t, int i) =>
+        t.getRect(find.byKey(SegmentedControl.segmentKey(i)));
+
+    testWidgets('a 44 thumb, 3 inside a 50 track that is all hit area', (
+      tester,
+    ) async {
+      await pumpSegments(tester, const ['الجاية', 'اللي فاتت']);
+      expect(thumb(tester).height, SprintSize.controlHeightSm);
+      expect(segment(tester, 0).height, 50);
+      expect(segment(tester, 0).width, segment(tester, 1).width);
+      expect(thumb(tester), segment(tester, 0).deflate(3));
+    });
+
+    testWidgets('the thumb slides to the tapped one, in both directions', (
+      tester,
+    ) async {
+      for (final locale in const [Locale('ar'), Locale('en')]) {
+        // A new tree for each language.
+        await tester.pumpWidget(const SizedBox());
+        await pumpSegments(
+          tester,
+          const ['أ', 'ب', 'ج'],
+          locale: locale,
+        );
+        await tester.tap(find.byKey(SegmentedControl.segmentKey(2)));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 60));
+        expect(thumb(tester).center.dx, isNot(segment(tester, 0).center.dx));
+        expect(thumb(tester).center.dx, isNot(segment(tester, 2).center.dx));
+        await tester.pumpAndSettle();
+        expect(
+          thumb(tester).center.dx,
+          moreOrLessEquals(segment(tester, 2).center.dx, epsilon: 0.01),
+        );
+      }
+    });
+
+    testWidgets('the arrows move the selection and the focus with it', (
+      tester,
+    ) async {
+      final picked = <int>[];
+      await pumpSegments(
+        tester,
+        const ['أ', 'ب', 'ج'],
+        onChanged: picked.add,
       );
-      await tester.tap(find.text('اللي فاتت'));
-      await tester.pump();
-      expect(value, 1);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
+      await tester.pumpAndSettle();
+      // Arabic: the next one is on the left.
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(picked, [1, 2, 1]);
+    });
+
+    testWidgets('a screen reader meets a named list of tabs', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpSegments(tester, const ['الجاية', 'اللي فاتت']);
+      expect(find.bySemanticsLabel('حجوزاتي'), findsOneWidget);
+      final open = tester.getSemantics(
+        find.byKey(SegmentedControl.segmentKey(0)),
+      );
+      expect(open.role, SemanticsRole.tab);
+      expect(open.flagsCollection.isSelected, Tristate.isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('the raised one has a shadow in Light only', (tester) async {
+      for (final dark in [false, true]) {
+        await pumpSegments(
+          tester,
+          const ['الجاية', 'اللي فاتت'],
+          dark: dark,
+        );
+        final box =
+            tester
+                    .widget<DecoratedBox>(find.byKey(SegmentedControl.thumbKey))
+                    .decoration
+                as BoxDecoration;
+        expect(box.boxShadow, dark ? isEmpty : isNotEmpty);
+      }
     });
   });
 
-  group('SettingsRow and Avatar', () {
-    testWidgets('rows are at least 52 high and tap', (tester) async {
-      var taps = 0;
-      await pumpWidgetUnder(
-        tester,
-        Column(
-          children: [
-            SettingsRow(label: 'اللغة', value: 'العربية', onTap: () => taps++),
-            SettingsRow(
-              label: 'تسجيل الخروج',
-              type: SettingsRowType.destructive,
-              onTap: () => taps++,
-            ),
-          ],
-        ),
-      );
-      for (final r in tester.widgetList<SettingsRow>(
-        find.byType(SettingsRow),
-      )) {
-        expect(
-          tester.getSize(find.byWidget(r)).height,
-          greaterThanOrEqualTo(52),
-        );
-      }
-      await tester.tap(find.text('اللغة'));
-      await tester.tap(find.text('تسجيل الخروج'));
-      expect(taps, 2);
-    });
-
+  group('Avatar', () {
     testWidgets('avatar: initial without a photo, photo with bytes', (
       tester,
     ) async {
@@ -334,48 +354,6 @@ void main() {
     });
   });
 
-  group('SprintPopover', () {
-    testWidgets('rows are 48 high, select returns the value, Escape closes', (
-      tester,
-    ) async {
-      String? chosen = 'unset';
-      await pumpWidgetUnder(
-        tester,
-        Builder(
-          builder: (context) => TextButton(
-            onPressed: () async {
-              chosen = await showSprintPopover<String>(
-                anchorContext: context,
-                options: const [
-                  PopoverOption(value: 'ar', label: 'العربية', selected: true),
-                  PopoverOption(value: 'en', label: 'English'),
-                ],
-              );
-            },
-            child: const Text('open'),
-          ),
-        ),
-      );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(SprintPopover.panelKey), findsOneWidget);
-      expect(
-        tester.getSize(find.text('English')).height,
-        lessThanOrEqualTo(48),
-      );
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
-      expect(chosen, 'en');
-
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(find.byKey(SprintPopover.panelKey), findsNothing);
-      expect(chosen, isNull);
-    });
-  });
-
   group('SprintTextField locked and search', () {
     testWidgets('locked shows the value read-only with a lock and the helper', (
       tester,
@@ -443,7 +421,7 @@ void main() {
       const Column(children: [ProfileCardSkeleton(), SettingsRowSkeleton()]),
     );
     expect(tester.getSize(find.byKey(ProfileCardSkeleton.key0)).height, 140);
-    expect(tester.getSize(find.byKey(SettingsRowSkeleton.key0)).height, 52);
+    expect(tester.getSize(find.byKey(SettingsRowSkeleton.key0)).height, 60);
   });
 
   testWidgets('M3: the ticket shows a past status once, not twice', (t) async {
@@ -467,48 +445,5 @@ void main() {
       );
       expect(find.byType(StatusBadge), findsOneWidget, reason: '$status');
     }
-  });
-
-  group('BookingRow header (H3)', () {
-    Widget row() => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة',
-      notes: 'حارة 2',
-      dateLabel: 'الخميس 12 نوفمبر · 6:00 – 8:00 م',
-      isToday: false,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      onTap: () {},
-      semanticLabel: 'مؤكد',
-    );
-
-    for (final en in [false, true]) {
-      testWidgets(
-        'wide: date at the start, badge at the end (${en ? 'LTR' : 'RTL'})',
-        (t) async {
-          await pumpWidgetUnder(
-            t,
-            SizedBox(width: 380, child: row()),
-            locale: Locale(en ? 'en' : 'ar'),
-          );
-          final chip = t.getCenter(find.byKey(BookingRow.dateChipKey)).dx;
-          final badge = t.getCenter(find.byType(StatusBadge)).dx;
-          expect(en ? chip < badge : chip > badge, isTrue);
-        },
-      );
-    }
-
-    testWidgets('narrow: the badge keeps the end edge on its own line', (
-      t,
-    ) async {
-      await pumpWidgetUnder(t, SizedBox(width: 252, child: row()));
-      final badge = t.getRect(find.byType(StatusBadge));
-      final chip = t.getRect(find.byKey(BookingRow.dateChipKey));
-      final box = t.getRect(find.byType(BookingRow));
-      expect(badge.top, lessThan(chip.top));
-      // RTL: the end edge is the left one.
-      expect(badge.left - box.left, lessThan(24));
-      expect(box.right - chip.right, lessThan(24));
-    });
   });
 }

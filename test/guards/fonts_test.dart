@@ -9,13 +9,13 @@ void main() {
   final pubspec = File('pubspec.yaml').readAsStringSync();
   final text = File('lib/core/tokens/sprint_text.g.dart').readAsStringSync();
 
-  test('pubspec declares only the Cairo family, weights 400 to 700', () {
+  test('pubspec declares only the Cairo family, weights 400 to 800', () {
     final families = RegExp(r'^\s*-\s*family:\s*(.+)$', multiLine: true)
         .allMatches(pubspec)
         .map((m) => m.group(1)!.trim())
         .toList();
     expect(families, ['Cairo']);
-    for (final w in [400, 500, 600, 700]) {
+    for (final w in [400, 500, 600, 700, 800]) {
       expect(pubspec, contains('weight: $w'));
     }
   });
@@ -36,6 +36,7 @@ void main() {
       ..sort();
     expect(files, [
       'Cairo-Bold.ttf',
+      'Cairo-ExtraBold.ttf',
       'Cairo-Medium.ttf',
       'Cairo-Regular.ttf',
       'Cairo-SemiBold.ttf',

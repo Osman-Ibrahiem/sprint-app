@@ -100,22 +100,26 @@ void main() {
     expect(find.byKey(FacilityListView.emptyKey), findsNothing);
   });
 
-  testWidgets('free and trainer tags appear as words', (tester) async {
+  testWidgets('a card says what is left in the nearest hour, and free in '
+      'words', (tester) async {
     await open(tester, size: const Size(400, 2400));
-    expect(find.text(ar.catalogueTagFree), findsWidgets);
-    expect(find.text(ar.catalogueTagTrainer), findsWidgets);
-  });
-
-  testWidgets('medium and larger show a multi-column grid', (tester) async {
-    await open(tester, size: const Size(1600, 1600));
-    final a = tester.getTopLeft(
-      find.byKey(FacilityListView.cardKey(SeedIds.poolFacility)),
+    // The free hall.
+    expect(
+      find.descendant(
+        of: find.byKey(FacilityListView.cardKey(SeedIds.hallFacility)),
+        matching: find.text(ar.facilityFree),
+      ),
+      findsOneWidget,
     );
-    final b = tester.getTopLeft(
-      find.byKey(FacilityListView.cardKey(SeedIds.futsalFacility)),
+    // A pitch is booked whole, so it has no number.
+    expect(
+      find.descendant(
+        of: find.byKey(FacilityListView.cardKey(SeedIds.futsalFacility)),
+        matching: find.text(ar.facilityVacant),
+      ),
+      findsOneWidget,
     );
-    expect(a.dy, b.dy);
-    expect(a.dx, isNot(b.dx));
+    expect(find.textContaining('أقرب ميعاد '), findsWidgets);
   });
 
   testWidgets('filter notifier is shared state', (tester) async {

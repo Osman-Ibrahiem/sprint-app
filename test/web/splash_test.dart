@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final html = File('web/index.html').readAsStringSync();
   final tokens = jsonDecode(
-    File('docs/design-system/tokens.json').readAsStringSync(),
+    File('docs/design-system-v2/tokens.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final colors = {
     for (final t in (tokens['color'] as Map<String, dynamic>)['tokens'] as List)
@@ -29,23 +29,19 @@ void main() {
     expect(style, isNot(contains('prefers-color-scheme: dark')));
   });
 
-  test('splash shows the bare 88px volt bolt of the logo file, no tile', () {
-    final mark = File('docs/design-system/logo/sprint-mark.svg')
+  test('splash shows the bare 88px white mark of the logo file, no tile', () {
+    final mark = File('docs/design-system-v2/logo/svg/sprint-mark-white.svg')
         .readAsStringSync();
     final path = RegExp(r' d="([^"]+)"').firstMatch(mark)!.group(1)!;
-    final tokenList =
-        ((tokens['color'] as Map<String, dynamic>)['tokens'] as List)
-            .cast<Map<String, dynamic>>();
-    final volt =
-        tokenList.firstWhere((t) => t['name'] == 'volt')['value'] as String;
-    expect(html, contains('d="$path" fill="$volt"'));
+    final white = (colors['on-primary']!['light'] as String).toLowerCase();
+    expect(html, contains('<path fill="$white" fill-rule="evenodd" d="$path"'));
     expect(html, contains('width: 88px; height: 88px;'));
     expect(html, isNot(contains('<rect')));
   });
 
   test('the browser bars have the app background from the start', () {
     // One theme-color tag, the one the engine updates; the page background
-    // copies it, and nothing blue is `fixed`: Safari would keep that blue.
+    // copies it, and nothing coloured is `fixed`: Safari would keep it.
     final bg = colors['bg']!;
     expect('name="theme-color"'.allMatches(html), hasLength(1));
     expect(

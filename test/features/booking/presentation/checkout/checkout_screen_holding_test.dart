@@ -88,7 +88,7 @@ void main() {
     await CheckoutEnv.open(tester);
     expect(find.byKey(CheckoutLayout.barKey), findsOneWidget);
 
-    await CheckoutEnv.open(tester, size: const Size(1000, 1000));
+    await CheckoutEnv.open(tester, size: const Size(1100, 1000));
     expect(find.byKey(CheckoutLayout.barKey), findsNothing);
     expect(find.byKey(CheckoutLayout.paymentColumnKey), findsOneWidget);
     expect(find.byKey(CheckoutLayout.summaryColumnKey), findsOneWidget);

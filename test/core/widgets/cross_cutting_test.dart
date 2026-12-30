@@ -12,7 +12,10 @@ void main() {
 
   for (final name in names) {
     group(name, () {
-      testWidgets('Dark has no shadow', (tester) async {
+      // The floating bar keeps its shadow: the page passes under it.
+      testWidgets('Dark has no shadow', skip: name == 'AppNavigation', (
+        tester,
+      ) async {
         await pumpWidgetUnderAndSettle(
           tester,
           plainWidgets()[name]!,

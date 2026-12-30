@@ -171,7 +171,7 @@ class _IdCardPhotoPickerState extends ConsumerState<IdCardPhotoPicker> {
         SprintButton(
           key: IdCardPhotoPicker.buttonKey,
           label: hasPhoto ? l10n.verifPhotoReplace : l10n.verifPhotoChoose,
-          variant: SprintButtonVariant.secondary,
+          variant: SprintButtonVariant.soft,
           onPressed: widget.enabled && !_busy ? _choose : null,
         ),
         const SizedBox(height: SprintSpacing.space1),

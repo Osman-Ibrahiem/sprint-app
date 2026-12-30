@@ -7,6 +7,8 @@ user-invocable: true
 disable-model-invocation: false
 ---
 
+> **Paused since 2026-12-29.** Screens now come from the design canvas, not Figma (`CLAUDE.md` § Design source). Don't run these steps: follow that section instead. The skill needs a rewrite for the canvas before feature 8.
+
 ## User Input
 
 ```text

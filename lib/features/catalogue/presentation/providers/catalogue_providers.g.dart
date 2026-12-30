@@ -322,7 +322,7 @@ final class FacilitySummariesProvider
 String _$facilitySummariesHash() => r'3e3597517c593b1834c04f2bd5ae2cabe035db99';
 
 /// The guest home's discovery content: the types that have a published
-/// facility (fixed enum order) and up to six featured facilities sorted by
+/// facility (fixed enum order) and up to five featured facilities sorted by
 /// today's availability count then name (FR-001, FR-002, FR-006, R4).
 ///
 /// Unfiltered on purpose: the list's filters never narrow the home page.
@@ -331,7 +331,7 @@ String _$facilitySummariesHash() => r'3e3597517c593b1834c04f2bd5ae2cabe035db99';
 final homeContentProvider = HomeContentProvider._();
 
 /// The guest home's discovery content: the types that have a published
-/// facility (fixed enum order) and up to six featured facilities sorted by
+/// facility (fixed enum order) and up to five featured facilities sorted by
 /// today's availability count then name (FR-001, FR-002, FR-006, R4).
 ///
 /// Unfiltered on purpose: the list's filters never narrow the home page.
@@ -345,7 +345,7 @@ final class HomeContentProvider
         >
     with $FutureModifier<HomeContent>, $FutureProvider<HomeContent> {
   /// The guest home's discovery content: the types that have a published
-  /// facility (fixed enum order) and up to six featured facilities sorted by
+  /// facility (fixed enum order) and up to five featured facilities sorted by
   /// today's availability count then name (FR-001, FR-002, FR-006, R4).
   ///
   /// Unfiltered on purpose: the list's filters never narrow the home page.

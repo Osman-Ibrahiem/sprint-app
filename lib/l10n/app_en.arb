@@ -170,8 +170,8 @@
   },
   "buttonDisabledSuffix": ", unavailable",
   "buttonBusy": "Loading",
-  "fieldShowPassword": "Show",
-  "fieldHidePassword": "Hide",
+  "fieldShowPassword": "Show password",
+  "fieldHidePassword": "Hide password",
   "codeEntryLabel": "Confirmation code",
   "codeBoxEmpty": "Box {index} of {count}, empty",
   "@codeBoxEmpty": {
@@ -202,6 +202,7 @@
   "slotSpoken": "At {time}, {state}",
   "slotSpokenWithPrice": "At {time}, {state}, {price}",
   "dayToday": "Today",
+  "dayTomorrow": "Tomorrow",
   "dayTodayShort": "Today",
   "dayHasRoom": "Places available",
   "dayNoRoom": "No places available",
@@ -220,10 +221,6 @@
   "statusOpen": "Open",
   "statusInProgress": "In progress",
   "statusResolved": "Resolved",
-  "facilityPhotoPlaceholder": "Facility photo",
-  "facilityTrainerTag": "With trainer",
-  "facilityFreeTag": "Free",
-  "facilityUnitCount": "{count, plural, =1{1 unit} other{{count} units}}",
   "facilityAvailabilityPlenty": "Available today",
   "facilityAvailabilityFew": "Few places left",
   "facilityAvailabilityNone": "No slots today",
@@ -231,7 +228,6 @@
   "facilityPriceExternalLabel": "Full price",
   "facilityFree": "Free",
   "facilitySpoken": "Facility {name}, {unit}, {availability}, {price}",
-  "ticketShowTrainer": "The code is shown to the trainer at the entrance · high brightness is clearer",
   "ticketCodeLabel": "Booking code",
   "ticketCopied": "Copied",
   "ticketPaid": "Paid",
@@ -240,8 +236,6 @@
   "ticketQrUnavailable": "QR unavailable",
   "ticketSpoken": "Ticket {facility}, {dateTime}, {status}, {code}",
   "navMore": "More",
-  "navSidebarCollapse": "Collapse sidebar",
-  "navSidebarExpand": "Expand sidebar",
   "navBadgeSpoken": "{count, plural, =1{1 unread} other{{count} unread}}",
   "statDeltaUp": "Up {value}",
   "statDeltaDown": "Down {value}",
@@ -327,13 +321,6 @@
     "placeholders": {
       "status": {
         "type": "String"
-      }
-    }
-  },
-  "@facilityUnitCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -562,19 +549,7 @@
   "catalogueFacilityNotFoundBody": "The link may be wrong, or the facility isn't published.",
   "catalogueBackToFacilities": "Back to facilities",
   "cataloguePanePrompt": "Pick a facility to see its details",
-  "cataloguePriceRange": "EGP {min}–{max}",
-  "@cataloguePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "catalogueTagFree": "Free",
-  "catalogueTagTrainer": "With a trainer",
   "catalogueHomeTitle": "Discover facilities",
   "catalogueHomeTypesTitle": "Facility types",
   "catalogueHomeFeaturedTitle": "Featured facilities",
@@ -1380,15 +1355,27 @@
   "receiptPdfFailed": "The PDF couldn't be made. A text copy was shared instead",
   "receiptNotFoundTitle": "Receipt not found",
   "receiptNotFoundBody": "There is no receipt for this booking. A receipt appears after a successful payment.",
-  "confirmedTitle": "Your booking's confirmed",
-  "confirmedSubtitle": "You got a notification with the details, and we'll remind you {lead} before.",
-  "@confirmedSubtitle": {
+  "confirmedTitle": "Booking done",
+  "photoNextBooking": "Your next booking",
+  "photoTicket": "Ticket",
+  "photoTicketReady": "The ticket is ready for entry",
+  "photoRefundUntil": "Refundable until {when}",
+  "@photoRefundUntil": {
     "placeholders": {
-      "lead": {
+      "when": {
         "type": "String"
       }
     }
   },
+  "photoEntryFrom": "Entry opens at {time}",
+  "@photoEntryFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDone": "Done",
   "confirmedReceiptRow": "Payment receipt",
   "leadHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
   "@leadHours": {
@@ -1444,7 +1431,7 @@
       }
     }
   },
-  "ticketQrLabel": "Attendance code, shown to the trainer at the entrance",
+  "ticketQrLabel": "Entry code",
   "splashTagline": "Book without the crowd",
   "@splashTagline": {
     "description": "Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)"
@@ -1483,7 +1470,7 @@
   "gallery007SampleTime": "4:00 PM",
   "gallery007SampleDate": "Thu 12 Nov · 6:00 – 8:00 PM",
   "gallery007SampleAction": "View ticket",
-  "gallery007SampleUpcoming": "Upcoming (3)",
+  "gallery007SampleUpcoming": "Upcoming",
   "gallery007SamplePast": "Past",
   "gallery007SampleLanguage": "Language",
   "gallery007SampleLanguageValue": "Arabic",
@@ -1501,24 +1488,8 @@
   "navNotifications": "Alerts",
   "catalogueFacilitiesTitle": "All facilities",
   "bookingsTitle": "My bookings",
-  "bookingsSegmentUpcoming": "Upcoming ({count})",
-  "@bookingsSegmentUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "bookingsSegmentUpcomingPlain": "Upcoming",
+  "bookingsSegmentUpcoming": "Upcoming",
   "bookingsSegmentPast": "Past",
-  "bookingsSegmentUpcomingSpoken": "Upcoming, {count, plural, =1{1 booking} other{{count} bookings}}",
-  "@bookingsSegmentUpcomingSpoken": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "bookingsEmptyTitle": "No bookings yet.",
   "bookingsEmptyBody": "The facilities are waiting for you",
   "bookingsUpcomingEmptyTitle": "No upcoming bookings",
@@ -1531,6 +1502,15 @@
   "bookingsActionDetails": "Details",
   "bookingsToday": "Today",
   "bookingsNoteFree": "Free",
+  "bookingsNoteRefunded": "{amount} refunded",
+  "@bookingsNoteRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsNoteNoRefund": "No refund",
   "bookingsNoteTrainer": "With {name}",
   "@bookingsNoteTrainer": {
     "placeholders": {
@@ -1840,5 +1820,52 @@
   },
   "bookingDetailsRefundedRow": "Refunded",
   "bookingDetailsRefundWay": "The money goes back to the same payment method",
-  "facilitiesSearchPlaceholder": "Search a facility or a sport"
+  "facilitiesSearchPlaceholder": "Search a facility or a sport",
+  "slotFree": "Open",
+  "slotTaken": "Booked",
+  "slotDiscount": "{percent}% off",
+  "@slotDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dayWindowLimit": "{count, plural, =1{Booking is open for today only} other{Booking opens {count} days ahead}}",
+  "@dayWindowLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayLockedSpoken": "{day} {number}, not open yet",
+  "@dayLockedSpoken": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketTime": "Time",
+  "facilityNearest": "Next at {time}",
+  "@facilityNearest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityPriceFrom": "From {price}",
+  "@facilityPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityVacant": "Open"
 }

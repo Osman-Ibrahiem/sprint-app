@@ -18,7 +18,8 @@ void main() {
     await containerOf(t)
         .read(sessionProvider.notifier)
         .actAs(SeedIds.bookerInternal);
-    routerOf(t).go(AppPaths.bookingDetails('bk-09'));
+    // One that is over: a coming one is a photo with its own title.
+    routerOf(t).go('${AppPaths.bookings}?seg=past');
     await t.pumpAndSettle();
     final heading = find.descendant(
       of: find.byKey(MyBookingsScreen.detailPaneKey),
@@ -26,13 +27,13 @@ void main() {
     );
     final headingRect = t.getRect(heading);
     // The viewport starts below the heading.
-    final view = find.byType(BookingDetailsView);
+    final view = find.descendant(
+      of: find.byType(BookingDetailsView),
+      matching: find.byType(SingleChildScrollView),
+    );
     expect(t.getTopLeft(view).dy, greaterThanOrEqualTo(headingRect.bottom));
 
-    await t.drag(
-      find.descendant(of: view, matching: find.byType(SingleChildScrollView)),
-      const Offset(0, -300),
-    );
+    await t.drag(view, const Offset(0, -300));
     await t.pumpAndSettle();
 
     // Whatever scrolled up, nothing of the content is hit at the heading.

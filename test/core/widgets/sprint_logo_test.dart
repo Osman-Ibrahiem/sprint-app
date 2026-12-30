@@ -53,10 +53,13 @@ void main() {
     }
   });
 
-  testWidgets('the bare mark uses the primary tile when volt has under 3:1 '
-      'contrast, and the mark on a dark background', (tester) async {
+  testWidgets('the bare mark is clay on light and dark grounds, and white on '
+      'primary, where clay has under 3:1 contrast', (tester) async {
+    await pump(tester, LogoVariant.mark, background: SprintColors.light.primary);
+    expect(asset(tester), SprintLogo.markWhiteAsset);
+
     await pump(tester, LogoVariant.mark, background: SprintColors.light.bg);
-    expect(asset(tester), SprintLogo.tilePrimaryAsset);
+    expect(asset(tester), SprintLogo.markAsset);
 
     await pump(tester, LogoVariant.mark, background: SprintColors.dark.bg);
     expect(asset(tester), SprintLogo.markAsset);
@@ -64,9 +67,9 @@ void main() {
     expect(
       SprintLogo.assetFor(
         LogoVariant.mark,
-        backgroundLuminance: SprintColors.light.bg.computeLuminance(),
+        backgroundLuminance: SprintColors.light.primary.computeLuminance(),
       ),
-      SprintLogo.tilePrimaryAsset,
+      SprintLogo.markWhiteAsset,
     );
     expect(
       SprintLogo.assetFor(

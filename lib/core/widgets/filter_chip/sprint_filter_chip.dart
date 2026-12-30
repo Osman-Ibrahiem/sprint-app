@@ -46,21 +46,21 @@ class SprintFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final ink = selected ? colors.onPrimarySoft : colors.ink;
+    final ink = selected ? colors.onSelected : colors.ink;
     final showCheck = selected && trailingIcon == null;
     final check = SprintIcon(
       PhosphorIconsRegular.check,
       size: SprintSize.iconSm,
-      color: colors.onPrimarySoft,
+      color: colors.onSelected,
     );
 
     return AdaptivePressable(
       label: semanticLabel ?? label,
       selected: selected,
       onTap: onTap,
-      restingColor: selected ? colors.primarySoft : colors.surface,
-      hoverColor: selected ? colors.primarySoftHover : colors.surfaceSunken,
-      pressedColor: selected ? colors.primarySoftPressed : colors.surfaceSunken,
+      restingColor: selected ? colors.selected : colors.surface,
+      hoverColor: selected ? colors.selectedHover : colors.surfaceSunken,
+      pressedColor: selected ? colors.selectedPressed : colors.surfaceSunken,
       borderRadius: SprintRadius.fullBorder,
       builder: (context, state) => Container(
         key: visualKey,
@@ -71,7 +71,7 @@ class SprintFilterChip extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           border: Border.all(
-            color: selected ? colors.primary : colors.controlBorder,
+            color: selected ? colors.selected : colors.controlBorder,
             width: SprintStroke.hairline,
           ),
           borderRadius: SprintRadius.fullBorder,
@@ -83,7 +83,7 @@ class SprintFilterChip extends StatelessWidget {
               SprintIcon(
                 icon!,
                 size: SprintSize.iconMd,
-                color: selected ? colors.onPrimarySoft : colors.inkMuted,
+                color: selected ? colors.onSelected : colors.inkMuted,
               ),
               const SizedBox(width: SprintSpacing.space2),
             ] else if (showCheck) ...[
@@ -105,7 +105,7 @@ class SprintFilterChip extends StatelessWidget {
               SprintIcon(
                 trailingIcon!,
                 size: SprintSize.iconSm,
-                color: colors.onPrimarySoft,
+                color: ink,
               ),
             ],
           ],

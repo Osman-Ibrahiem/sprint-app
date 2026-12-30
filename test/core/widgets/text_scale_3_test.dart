@@ -26,19 +26,46 @@ void main() {
       icon: PhosphorIconsRegular.swimmingPool,
       onTap: () {},
     ),
+    'ListRow': RowCard.list(
+      children: [
+        ListRow(
+          title: 'مريم عادل عبد الرحمن',
+          subtitle: 'عضو تدريس · كلية التربية الرياضية',
+          note: 'مستني من 3 ساعات',
+          onTap: () {},
+        ),
+      ],
+    ),
     'SettingsRow': SettingsRow(
+      icon: PhosphorIconsRegular.bell,
       label: 'إشعارات الحجوزات والتذكيرات',
       value: 'العربية',
       onTap: () {},
     ),
-    'BookingRow': BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة الأولمبي',
-      notes: 'حارة 2 · مجاني',
-      dateLabel: 'الخميس 12 نوفمبر · 6:00 م – 8:00 م',
-      isToday: false,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
+    'BookingCard': BookingCard.coming(
+      place: PlaceLook.pool,
+      name: 'حمام السباحة الأولمبي',
+      time: '6:00 – 8:00 م',
+      note: 'حارة 2 · مع كابتن أحمد سالم',
+      day: const BookingCardDay(
+        name: 'النهارده',
+        number: '12',
+        month: 'نوفمبر',
+        soon: true,
+      ),
+      semanticLabel: 'حجز',
+      onTap: () {},
+    ),
+    'BookingCard, over': BookingCard.over(
+      place: PlaceLook.hall,
+      name: 'الصالة المغطاة',
+      date: 'الخميس 12 نوفمبر',
+      time: '6:00 – 8:00 م',
+      end: const BookingCardEnd(
+        word: 'انتهت المهلة',
+        attended: false,
+        note: 'ما اتدفعش',
+      ),
       semanticLabel: 'حجز',
       onTap: () {},
     ),
@@ -52,7 +79,7 @@ void main() {
       onTap: () {},
     ),
     'SegmentedControl': SegmentedControl(
-      labels: const ['الجاية (3)', 'اللي فاتت'],
+      labels: const ['الجاية', 'اللي فاتت'],
       selected: 0,
       onChanged: (_) {},
     ),
@@ -77,8 +104,7 @@ void main() {
                 tester,
                 SizedBox(
                   width: width,
-                  // The rail and the sidebar need a bounded height.
-                  height: name == 'AppNavigation' ? 600 : null,
+                  height: name == 'AppNavigation' ? 120 : null,
                   child: widget,
                 ),
                 locale: Locale(lang),

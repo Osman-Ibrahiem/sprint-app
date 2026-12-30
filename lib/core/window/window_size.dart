@@ -21,6 +21,6 @@ enum WindowSize {
   bool get isCompact => this == WindowSize.compact;
   bool get isMedium => this == WindowSize.medium;
 
-  /// Expanded and large both use the sidebar.
+  /// Expanded and large both lay things side by side.
   bool get isWide => index >= WindowSize.expanded.index;
 }

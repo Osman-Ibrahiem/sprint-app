@@ -94,7 +94,7 @@ class _UnitChip extends StatelessWidget {
     final label = hasPlaces
         ? l10n.bookingUnitHasPlaces(unit.name)
         : l10n.bookingUnitNoPlaces(unit.name);
-    final foreground = selected ? colors.onPrimary : colors.ink;
+    final foreground = selected ? colors.onSelected : colors.ink;
     return FocusableTap(
       label: label,
       selected: selected,
@@ -106,13 +106,13 @@ class _UnitChip extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: selected
-              ? colors.primary
+              ? colors.selected
               : hovered
               ? colors.surfaceSunken
               : colors.surface,
           borderRadius: SprintRadius.mdBorder,
           border: Border.all(
-            color: selected ? colors.primary : colors.controlBorder,
+            color: selected ? colors.selected : colors.controlBorder,
           ),
         ),
         child: Row(
@@ -124,10 +124,10 @@ class _UnitChip extends StatelessWidget {
                   : PhosphorIconsRegular.prohibit,
               size: SprintSize.iconSm,
               color: selected
-                  ? colors.onPrimary
+                  ? colors.onSelected
                   : hasPlaces
                   ? colors.success
-                  : colors.inkDisabled,
+                  : colors.inkMuted,
             ),
             const SizedBox(width: SprintSpacing.space2),
             Text(

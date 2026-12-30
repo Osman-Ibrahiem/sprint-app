@@ -317,12 +317,12 @@ void main() {
   });
 
   test(
-    'home featured is capped at six and sorted by count then name',
+    'home featured is capped at five and sorted by count then name',
     () async {
       final container = _container(now);
       addTearDown(container.dispose);
       final content = await container.read(homeContentProvider.future);
-      expect(content.featured, hasLength(6));
+      expect(content.featured, hasLength(5));
       for (var i = 0; i + 1 < content.featured.length; i++) {
         final a = content.featured[i];
         final b = content.featured[i + 1];

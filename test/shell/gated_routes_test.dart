@@ -38,7 +38,7 @@ void main() {
   ) async {
     await pumpSprintApp(
       tester,
-      size: const Size(1000, 800),
+      size: const Size(1100, 800),
       overrides: overrides,
     );
     routerOf(tester).go(AppPaths.verification);

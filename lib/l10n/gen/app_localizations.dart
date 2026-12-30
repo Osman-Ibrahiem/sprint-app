@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// No description provided for @fieldShowPassword.
   ///
   /// In ar, this message translates to:
-  /// **'إظهار'**
+  /// **'إظهار الباسورد'**
   String get fieldShowPassword;
 
   /// No description provided for @fieldHidePassword.
   ///
   /// In ar, this message translates to:
-  /// **'إخفاء'**
+  /// **'إخفاء الباسورد'**
   String get fieldHidePassword;
 
   /// No description provided for @codeEntryLabel.
@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @slotAvailablePlaces.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{مكان واحد} =2{مكانين} other{{count} أماكن}}'**
+  /// **'{count, plural, =1{مكان واحد} =2{مكانين} few{{count} أماكن} other{{count} مكان}}'**
   String slotAvailablePlaces(int count);
 
   /// No description provided for @slotSelected.
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @slotFewLeftSpoken.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} other{فاضل {count} أماكن}}'**
+  /// **'{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} few{فاضل {count} أماكن} other{فاضل {count} مكان}}'**
   String slotFewLeftSpoken(int count);
 
   /// No description provided for @slotFull.
@@ -895,6 +895,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'النهارده'**
   String get dayToday;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بكرة'**
+  String get dayTomorrow;
 
   /// No description provided for @dayTodayShort.
   ///
@@ -1004,30 +1010,6 @@ abstract class AppLocalizations {
   /// **'اتحل'**
   String get statusResolved;
 
-  /// No description provided for @facilityPhotoPlaceholder.
-  ///
-  /// In ar, this message translates to:
-  /// **'صورة المنشأة'**
-  String get facilityPhotoPlaceholder;
-
-  /// No description provided for @facilityTrainerTag.
-  ///
-  /// In ar, this message translates to:
-  /// **'بمدرب'**
-  String get facilityTrainerTag;
-
-  /// No description provided for @facilityFreeTag.
-  ///
-  /// In ar, this message translates to:
-  /// **'مجاني'**
-  String get facilityFreeTag;
-
-  /// No description provided for @facilityUnitCount.
-  ///
-  /// In ar, this message translates to:
-  /// **'{count, plural, =1{وحدة واحدة} =2{وحدتين} other{{count} وحدات}}'**
-  String facilityUnitCount(int count);
-
   /// No description provided for @facilityAvailabilityPlenty.
   ///
   /// In ar, this message translates to:
@@ -1074,12 +1056,6 @@ abstract class AppLocalizations {
     String availability,
     String price,
   );
-
-  /// No description provided for @ticketShowTrainer.
-  ///
-  /// In ar, this message translates to:
-  /// **'الكود بيتعرض للمدرب عند الدخول · السطوع العالي أوضح'**
-  String get ticketShowTrainer;
 
   /// No description provided for @ticketCodeLabel.
   ///
@@ -1133,18 +1109,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المزيد'**
   String get navMore;
-
-  /// No description provided for @navSidebarCollapse.
-  ///
-  /// In ar, this message translates to:
-  /// **'طي الشريط الجانبي'**
-  String get navSidebarCollapse;
-
-  /// No description provided for @navSidebarExpand.
-  ///
-  /// In ar, this message translates to:
-  /// **'توسيع الشريط الجانبي'**
-  String get navSidebarExpand;
 
   /// No description provided for @navBadgeSpoken.
   ///
@@ -1926,23 +1890,11 @@ abstract class AppLocalizations {
   /// **'اختيار منشأة لعرض تفاصيلها'**
   String get cataloguePanePrompt;
 
-  /// No description provided for @cataloguePriceRange.
-  ///
-  /// In ar, this message translates to:
-  /// **'{min}–{max} ج.م'**
-  String cataloguePriceRange(String min, String max);
-
   /// No description provided for @catalogueTagFree.
   ///
   /// In ar, this message translates to:
   /// **'مجاني'**
   String get catalogueTagFree;
-
-  /// No description provided for @catalogueTagTrainer.
-  ///
-  /// In ar, this message translates to:
-  /// **'بمدرب'**
-  String get catalogueTagTrainer;
 
   /// No description provided for @catalogueHomeTitle.
   ///
@@ -3938,14 +3890,44 @@ abstract class AppLocalizations {
   /// No description provided for @confirmedTitle.
   ///
   /// In ar, this message translates to:
-  /// **'حجزك اتأكد'**
+  /// **'تم الحجز'**
   String get confirmedTitle;
 
-  /// No description provided for @confirmedSubtitle.
+  /// No description provided for @photoNextBooking.
   ///
   /// In ar, this message translates to:
-  /// **'وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ{lead}.'**
-  String confirmedSubtitle(String lead);
+  /// **'حجزك الجاي'**
+  String get photoNextBooking;
+
+  /// No description provided for @photoTicket.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكرة'**
+  String get photoTicket;
+
+  /// No description provided for @photoTicketReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكرة جاهزة للدخول'**
+  String get photoTicketReady;
+
+  /// No description provided for @photoRefundUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسترداد متاح لحد {when}'**
+  String photoRefundUntil(String when);
+
+  /// No description provided for @photoEntryFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول متاح من {time}'**
+  String photoEntryFrom(String time);
+
+  /// No description provided for @photoDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get photoDone;
 
   /// No description provided for @confirmedReceiptRow.
   ///
@@ -4028,7 +4010,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketQrLabel.
   ///
   /// In ar, this message translates to:
-  /// **'رمز الحضور، بيتعرض للمدرب عند الدخول'**
+  /// **'كود الدخول'**
   String get ticketQrLabel;
 
   /// Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)
@@ -4142,7 +4124,7 @@ abstract class AppLocalizations {
   /// No description provided for @gallery007SampleUpcoming.
   ///
   /// In ar, this message translates to:
-  /// **'الجاية (3)'**
+  /// **'الجاية'**
   String get gallery007SampleUpcoming;
 
   /// No description provided for @gallery007SamplePast.
@@ -4250,26 +4232,14 @@ abstract class AppLocalizations {
   /// No description provided for @bookingsSegmentUpcoming.
   ///
   /// In ar, this message translates to:
-  /// **'الجاية ({count})'**
-  String bookingsSegmentUpcoming(int count);
-
-  /// No description provided for @bookingsSegmentUpcomingPlain.
-  ///
-  /// In ar, this message translates to:
   /// **'الجاية'**
-  String get bookingsSegmentUpcomingPlain;
+  String get bookingsSegmentUpcoming;
 
   /// No description provided for @bookingsSegmentPast.
   ///
   /// In ar, this message translates to:
   /// **'اللي فاتت'**
   String get bookingsSegmentPast;
-
-  /// No description provided for @bookingsSegmentUpcomingSpoken.
-  ///
-  /// In ar, this message translates to:
-  /// **'الجاية، {count, plural, =1{حجز واحد} =2{حجزين} other{{count} حجوزات}}'**
-  String bookingsSegmentUpcomingSpoken(int count);
 
   /// No description provided for @bookingsEmptyTitle.
   ///
@@ -4342,6 +4312,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مجاني'**
   String get bookingsNoteFree;
+
+  /// No description provided for @bookingsNoteRefunded.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجع {amount}'**
+  String bookingsNoteRefunded(String amount);
+
+  /// No description provided for @bookingsNoteNoRefund.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير استرداد'**
+  String get bookingsNoteNoRefund;
 
   /// No description provided for @bookingsNoteTrainer.
   ///
@@ -5045,6 +5027,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البحث عن منشأة أو رياضة'**
   String get facilitiesSearchPlaceholder;
+
+  /// No description provided for @slotFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضي'**
+  String get slotFree;
+
+  /// No description provided for @slotTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز'**
+  String get slotTaken;
+
+  /// No description provided for @slotDiscount.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصم {percent}%'**
+  String slotDiscount(int percent);
+
+  /// No description provided for @dayWindowLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} few{الحجز لحد {count} أيام من النهارده} other{الحجز لحد {count} يوم من النهارده}}'**
+  String dayWindowLimit(int count);
+
+  /// No description provided for @dayLockedSpoken.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {day} {number}، لسه ما فتحش'**
+  String dayLockedSpoken(String day, String number);
+
+  /// No description provided for @ticketTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة'**
+  String get ticketTime;
+
+  /// No description provided for @facilityNearest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب ميعاد {time}'**
+  String facilityNearest(String time);
+
+  /// No description provided for @facilityPriceFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {price}'**
+  String facilityPriceFrom(String price);
+
+  /// No description provided for @facilityVacant.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضي'**
+  String get facilityVacant;
 }
 
 class _AppLocalizationsDelegate

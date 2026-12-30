@@ -29,6 +29,7 @@ import 'package:sprint/features/verification/presentation/verification_status_ba
 import 'package:sprint/features/verification/presentation/verification_texts.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 import 'package:sprint/core/l10n/sprint_icon.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 
 /// `/verification/:id`. On expanded windows the request opens beside the list
 /// (the queue with this request selected); on compact and medium it is its
@@ -248,7 +249,12 @@ class _DetailBody extends ConsumerWidget {
     };
 
     return SingleChildScrollView(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        SprintSpacing.space4,
+        SprintSpacing.space4,
+        SprintSpacing.space4,
+        bottomClearance(context),
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -377,7 +383,7 @@ class _DetailBody extends ConsumerWidget {
                 SprintButton(
                   key: VerificationRequestDetail.rejectKey,
                   label: l10n.verifRevReject,
-                  variant: SprintButtonVariant.secondary,
+                  variant: SprintButtonVariant.danger,
                   icon: const SprintButtonIcon(PhosphorIconsRegular.x),
                   onPressed: busy ? null : onReject,
                 ),

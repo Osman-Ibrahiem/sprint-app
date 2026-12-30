@@ -15,7 +15,7 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// Shows [SprintSplash] over [child] until the sequence ends, then fades it
 /// out. The native splash (step 1) is already on screen when this starts, so
-/// it begins at step 2 (the transition) with the bolt and background in the
+/// it begins at step 2 (the transition) with the mark and background in the
 /// same place; under reduced motion it starts at step 3.
 class SprintSplashGate extends StatefulWidget {
   const SprintSplashGate({
@@ -109,7 +109,7 @@ class _SprintSplashGateState extends State<SprintSplashGate> {
   }
 }
 
-/// The in-app splash: bolt, wordmark, tagline, lane loader and caption on the
+/// The in-app splash: mark, wordmark, tagline, lane loader and caption on the
 /// brand background (`primary`, in both themes). Positions follow the
 /// Figma page "Splash" and scale with the window height, never the device.
 class SprintSplash extends StatefulWidget {
@@ -118,14 +118,14 @@ class SprintSplash extends StatefulWidget {
   final Duration? hold;
   final VoidCallback? onDone;
 
-  static const double boltSize = 88;
+  static const double markSize = 88;
 
   /// Step 1 stays this long before the move (600ms, as in the Figma notes).
   static final Duration nativeHold =
       SprintMotion.durationSlow + SprintMotion.durationBase;
 
-  static const double _boltRise = 86; // centre -> step 3 position
-  static const double _wordmarkGap = 20; // bolt bottom -> wordmark top
+  static const double _markRise = 86; // centre -> step 3 position
+  static const double _wordmarkGap = 20; // mark bottom -> wordmark top
   static const double _taglineGap = 4;
   static const double _laneHeight = 6;
   static const double _laneGap = 8;
@@ -140,7 +140,8 @@ class SprintSplash extends StatefulWidget {
   static const loaderKey = ValueKey<String>('splash-loader');
   static const captionKey = ValueKey<String>('splash-caption');
 
-  static const markAsset = 'docs/design-system/logo/sprint-mark.svg';
+  static const markAsset =
+      'docs/design-system-v2/logo/svg/sprint-mark-white.svg';
 
   @override
   State<SprintSplash> createState() => _SprintSplashState();
@@ -148,7 +149,7 @@ class SprintSplash extends StatefulWidget {
 
 class _SprintSplashState extends State<SprintSplash>
     with TickerProviderStateMixin {
-  // 0..350ms bolt move + wordmark fade; then 250ms content fade.
+  // 0..350ms mark move + wordmark fade; then 250ms content fade.
   late final AnimationController _intro = AnimationController(
     vsync: this,
     duration: SprintMotion.durationSlow + SprintMotion.durationBase,
@@ -172,7 +173,7 @@ class _SprintSplashState extends State<SprintSplash>
       _scheduleDone();
     } else {
       _loader.repeat();
-      // Step 1 (the native look) stays for a moment before the bolt rises.
+      // Step 1 (the native look) stays for a moment before the mark rises.
       // On the web the HTML splash has already been waiting for the engine,
       // so there is no extra hold.
       _timer = Timer(
@@ -212,7 +213,7 @@ class _SprintSplashState extends State<SprintSplash>
     final colors = SprintColors.light;
     final bg = colors.primary;
     final main = colors.onPrimary;
-    final soft = colors.onPrimarySoft;
+    final soft = colors.onPrimary;
     final text = SprintTextStyles(main);
 
     // Material gives the text a style without the yellow debug underline (the
@@ -220,8 +221,8 @@ class _SprintSplashState extends State<SprintSplash>
     return Material(
       type: MaterialType.transparency,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        // White clock and battery on the brand blue. In a browser the bars
-        // keep the app's colour: Safari can hold on to a blue it saw once.
+        // White clock and battery on the brand colour. In a browser the bars
+        // keep the app's colour: Safari can hold on to a colour it saw once.
         value: SystemBars.styleFor(
           Brightness.dark,
           color: runsInBrowser ? context.colors.bg : Colors.transparent,
@@ -232,7 +233,7 @@ class _SprintSplashState extends State<SprintSplash>
             builder: (context, box) {
               final centerY = box.maxHeight / 2;
               final top3 =
-                  centerY - SprintSplash.boltSize / 2 - SprintSplash._boltRise;
+                  centerY - SprintSplash.markSize / 2 - SprintSplash._markRise;
               return AnimatedBuilder(
                 animation: _intro,
                 builder: (context, _) {
@@ -248,12 +249,12 @@ class _SprintSplashState extends State<SprintSplash>
                         .toDouble(),
                     Curves.linear,
                   );
-                  final boltTop =
+                  final markTop =
                       centerY -
-                      SprintSplash.boltSize / 2 -
-                      SprintSplash._boltRise * move;
+                      SprintSplash.markSize / 2 -
+                      SprintSplash._markRise * move;
                   final wordmarkTop =
-                      top3 + SprintSplash.boltSize + SprintSplash._wordmarkGap;
+                      top3 + SprintSplash.markSize + SprintSplash._wordmarkGap;
                   // The wordmark starts at 40% and settles 10px lower than step 3.
                   final wordmarkOpacity =
                       math.min(1.0, move * 8) * 0.4 + 0.6 * move;
@@ -261,14 +262,14 @@ class _SprintSplashState extends State<SprintSplash>
                   return Stack(
                     children: [
                       Positioned(
-                        top: boltTop,
+                        top: markTop,
                         left: 0,
                         right: 0,
                         child: Center(
                           child: SvgPicture.asset(
                             SprintSplash.markAsset,
-                            width: SprintSplash.boltSize,
-                            height: SprintSplash.boltSize,
+                            width: SprintSplash.markSize,
+                            height: SprintSplash.markSize,
                             excludeFromSemantics: true,
                           ),
                         ),
@@ -345,7 +346,7 @@ class _SprintSplashState extends State<SprintSplash>
   }
 }
 
-/// Three volt lanes sliding like lane ropes, one cycle per `duration-pulse`.
+/// Three white lanes sliding like lane ropes, one cycle per `duration-pulse`.
 /// Static when the controller is stopped (reduced motion).
 class _LaneLoader extends StatelessWidget {
   const _LaneLoader({required this.animation, super.key});
@@ -354,7 +355,7 @@ class _LaneLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final volt = SprintColors.light.volt; // the bolt is volt in both themes
+    final lane = SprintColors.light.onPrimary; // white in both themes
     return SizedBox(
       width: SprintSplash._laneWidths.first,
       height: SprintSplash._laneHeight * 3 + SprintSplash._laneGap * 2,
@@ -376,7 +377,7 @@ class _LaneLoader extends StatelessWidget {
                   width: SprintSplash._laneWidths[i],
                   height: SprintSplash._laneHeight,
                   decoration: BoxDecoration(
-                    color: volt,
+                    color: lane,
                     borderRadius: BorderRadius.circular(
                       SprintSplash._laneHeight / 2,
                     ),

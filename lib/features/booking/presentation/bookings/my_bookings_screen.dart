@@ -80,24 +80,14 @@ class MyBookingsScreen extends ConsumerWidget {
       context.go(wide ? _location(null, next) : _location(null, next));
     }
 
-    final upcomingCount = upcoming.value?.length ?? 0;
-    final labels = [
-      upcomingCount > 0
-          ? l10n.bookingsSegmentUpcoming(upcomingCount)
-          : l10n.bookingsSegmentUpcomingPlain,
-      l10n.bookingsSegmentPast,
-    ];
     final list = Padding(
       key: listPaneKey,
-      padding: EdgeInsetsDirectional.only(
-        start: wide ? SprintSpacing.space6 : SprintSpacing.space4,
-        end: wide ? SprintSpacing.space6 : SprintSpacing.space4,
-        top: SprintSpacing.space2,
-      ),
+      padding: const EdgeInsetsDirectional.only(top: SprintSpacing.space2),
       child: SafeArea(
         bottom: false,
         child: BookingsList(
           segment: seg,
+          margin: wide ? SprintSpacing.space6 : SprintSpacing.space4,
           selectedId: selected,
           hasUpcoming: hasUpcoming,
           hasPast: hasPast,
@@ -110,13 +100,8 @@ class MyBookingsScreen extends ConsumerWidget {
             const SizedBox(height: SprintSpacing.space5),
             SegmentedControl(
               key: segmentKey,
-              labels: labels,
-              semanticLabels: [
-                upcomingCount > 0
-                    ? l10n.bookingsSegmentUpcomingSpoken(upcomingCount)
-                    : l10n.bookingsSegmentUpcomingPlain,
-                l10n.bookingsSegmentPast,
-              ],
+              semanticLabel: l10n.bookingsTitle,
+              labels: [l10n.bookingsSegmentUpcoming, l10n.bookingsSegmentPast],
               selected: seg == BookingSegment.upcoming ? 0 : 1,
               onChanged: setSegment,
             ),
@@ -131,7 +116,12 @@ class MyBookingsScreen extends ConsumerWidget {
     final listWidth = switch (size) {
       WindowSize.expanded => SprintExtras.bookingsListPaneExpanded,
       WindowSize.large => SprintExtras.bookingsListPaneLarge,
-      _ => SprintExtras.medium007ListPane,
+      // A narrow tablet leaves the ticket the larger half.
+      _ => (MediaQuery.sizeOf(context).width * SprintExtras.listPaneShare)
+          .clamp(
+            SprintExtras.medium007ListPane,
+            SprintExtras.mediumListPaneMax,
+          ),
     };
     final detail = KeyedSubtree(
       key: detailPaneKey,
@@ -185,39 +175,6 @@ class _DetailPane extends StatelessWidget {
         ),
       );
     }
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // An opaque, fixed heading above a clipped scroll area (nothing
-          // scrolls up behind it).
-          ColoredBox(
-            color: colors.bg,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                SprintSpacing.space6,
-                SprintSpacing.space6,
-                SprintSpacing.space6,
-                SprintSpacing.space2,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.bookingDetailsTitle,
-                    style: context.text.title.copyWith(color: colors.ink),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ClipRect(child: BookingDetailsView(bookingId: bookingId!)),
-          ),
-        ],
-      ),
-    );
+    return BookingDetailsView(bookingId: bookingId!, panel: true);
   }
 }

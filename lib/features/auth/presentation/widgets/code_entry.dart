@@ -133,7 +133,7 @@ class _CodeEntryState extends State<CodeEntry> {
             label: waiting
                 ? l10n.codeEntryResendIn(_remaining)
                 : l10n.codeEntryResend,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             size: SprintButtonSize.sm,
             onPressed: waiting ? null : widget.onResend,
           ),

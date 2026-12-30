@@ -121,14 +121,14 @@ class AccountGatePrompt extends StatelessWidget {
             SprintButton(
               key: signUpKey,
               label: l10n.gateSignUp,
-              variant: SprintButtonVariant.secondary,
+              variant: SprintButtonVariant.soft,
               onPressed: () => onChoose(AccountGateChoice.signUp),
             ),
             const SizedBox(height: SprintSpacing.space1),
             SprintButton(
               key: dismissKey,
               label: l10n.gateDismiss,
-              variant: SprintButtonVariant.ghost,
+              variant: SprintButtonVariant.text,
               onPressed: onDismiss,
             ),
           ],

@@ -16,7 +16,7 @@ class EmptyState extends StatelessWidget {
     this.iconColor,
     this.actionLabel,
     this.actionIcon,
-    this.actionVariant = SprintButtonVariant.secondary,
+    this.actionVariant = SprintButtonVariant.surface,
     this.actionKey,
     this.onAction,
     super.key,

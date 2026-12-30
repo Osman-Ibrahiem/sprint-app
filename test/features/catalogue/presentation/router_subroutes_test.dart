@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/app/router/app_router.dart';
 import 'package:sprint/app/router/routes.dart';
+import 'package:sprint/app/shell/adaptive_shell.dart';
 import 'package:sprint/core/theme/sprint_theme.dart';
 import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
@@ -31,7 +32,7 @@ List<ShellDestination> _destinations({List<RouteBase> subRoutes = const []}) =>
         name: 'home',
         path: '/home',
         icon: PhosphorIconsRegular.house,
-        selectedIcon: PhosphorIconsFill.house,
+        selectedIcon: PhosphorIconsBold.house,
         label: (l) => l.navHome,
         builder: () => const Scaffold(body: Text('home-screen')),
       ),
@@ -39,7 +40,7 @@ List<ShellDestination> _destinations({List<RouteBase> subRoutes = const []}) =>
         name: 'facilities',
         path: '/facilities',
         icon: PhosphorIconsRegular.squaresFour,
-        selectedIcon: PhosphorIconsFill.squaresFour,
+        selectedIcon: PhosphorIconsBold.squaresFour,
         label: (l) => l.navFacilities,
         builder: () => const Scaffold(body: Text('facilities-screen')),
         subRoutes: subRoutes,
@@ -47,7 +48,7 @@ List<ShellDestination> _destinations({List<RouteBase> subRoutes = const []}) =>
     ];
 
 void main() {
-  testWidgets('a sub-route resolves inside the shell, nav bar still present', (
+  testWidgets('a sub-route resolves inside the shell, without the bar on a phone', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -71,7 +72,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('detail-x'), findsOneWidget);
-    expect(find.byType(SprintTabBar), findsOneWidget);
+    expect(find.byType(AdaptiveShell), findsOneWidget);
+    expect(find.byType(SprintTabBar), findsNothing);
     expect(find.text('facilities-screen'), findsNothing);
   });
 

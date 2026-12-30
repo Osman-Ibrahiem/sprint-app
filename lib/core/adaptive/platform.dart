@@ -38,6 +38,16 @@ bool hasPageTransitions(BuildContext context) =>
       _ => false,
     };
 
+/// Whether a wide window keeps its navigation in a fixed bar at the top: a
+/// browser on any device, and desktop apps. Phone and tablet apps keep the
+/// floating bar at every width.
+bool usesTopBar(BuildContext context) =>
+    kIsWeb ||
+    switch (Theme.of(context).platform) {
+      TargetPlatform.iOS || TargetPlatform.android => false,
+      _ => true,
+    };
+
 /// For code that has no [BuildContext], such as `preferredSize`.
 AdaptiveStyle adaptiveStyleOfHost() =>
     adaptiveStyleFor(defaultTargetPlatform, isWeb: kIsWeb);

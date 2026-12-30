@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,9 +35,16 @@ void main() {
     Size size = const Size(800, 900),
     Locale locale = const Locale('ar'),
     double textScale = 1,
+    int lockedDays = 0,
   }) => pumpWidgetUnderAndSettle(
     tester,
-    DayStrip(days: days, today: today, selected: selected, onSelected: (_) {}),
+    DayStrip(
+      days: days,
+      today: today,
+      selected: selected,
+      lockedDays: lockedDays,
+      onSelected: (_) {},
+    ),
     size: size,
     locale: locale,
     textScale: textScale,
@@ -120,8 +129,8 @@ void main() {
       final colors = dark ? SprintColors.dark : SprintColors.light;
       final theme = dark ? 'dark' : 'light';
 
-      testWidgets('selected: primary tail, surface circle, primary number, '
-          'on-primary name ($theme)', (tester) async {
+      testWidgets('selected: selected tail, on-selected circle, selected number, '
+          'on-selected name ($theme)', (tester) async {
         await pumpWidgetUnderAndSettle(
           tester,
           DayStrip(
@@ -133,23 +142,22 @@ void main() {
           size: const Size(800, 900),
           dark: dark,
         );
-        expect(tail(tester, sun), colors.primary);
-        expect(circle(tester, sun).color, colors.surface);
+        expect(tail(tester, sun), colors.selected);
+        expect(circle(tester, sun).color, colors.onSelected);
         expect(
           tester.widget<Text>(find.text('15')).style!.color,
-          colors.primary,
+          colors.selected,
         );
         expect(
           tester.widget<Text>(find.byKey(DayStrip.nameKey(sun))).style!.color,
-          colors.onPrimary,
+          colors.onSelected,
         );
         // An unselected day has no tail.
         expect(tail(tester, DateTime(2026, 11, 16)), isNull);
       });
 
-      testWidgets('today: a primary ring and the name in primary ($theme)', (
-        tester,
-      ) async {
+      testWidgets('today looks like any other day until it is chosen: a '
+          'day-ring edge and a muted name ($theme)', (tester) async {
         await pumpWidgetUnderAndSettle(
           tester,
           DayStrip(
@@ -161,20 +169,19 @@ void main() {
           size: const Size(800, 900),
           dark: dark,
         );
-        final ring = circle(tester, sat).border! as Border;
-        expect(ring.top.color, colors.primary);
-        expect(
-          tester.widget<Text>(find.byKey(DayStrip.nameKey(sat))).style!.color,
-          colors.primary,
-        );
-        // Other days: a control-border edge.
-        expect(
-          (circle(tester, DateTime(2026, 11, 16)).border! as Border).top.color,
-          colors.controlBorder,
-        );
+        for (final d in [sat, DateTime(2026, 11, 16)]) {
+          final ring = circle(tester, d).border! as Border;
+          expect(ring.top.color, colors.dayRing);
+          expect(ring.top.width, SprintExtras.dayRingWidth);
+          expect(circle(tester, d).color, isNull);
+          expect(
+            tester.widget<Text>(find.byKey(DayStrip.nameKey(d))).style!.color,
+            colors.inkMuted,
+          );
+        }
       });
 
-      testWidgets('closed: dashed circle, disabled text, no dot ($theme)', (
+      testWidgets('closed: dashed circle, ink-muted text (X5) ($theme)', (
         tester,
       ) async {
         final closed = DateTime(2026, 11, 20);
@@ -198,28 +205,27 @@ void main() {
           findsOneWidget,
         );
         expect(circle(tester, closed).border, isNull);
-        // Filled with surface like every other circle (Figma).
-        expect(circle(tester, closed).color, colors.surface);
         expect(
           tester.widget<Text>(find.text('20')).style!.color,
-          colors.inkDisabled,
+          colors.inkMuted,
         );
         expect(
           tester
               .widget<Text>(find.byKey(DayStrip.nameKey(closed)))
               .style!
               .color,
-          colors.inkDisabled,
+          colors.inkMuted,
         );
       });
     }
 
-    testWidgets('the item is dayItemHeight high at 100% text, at least 48 '
-        'wide, the circle 40 (compact week)', (tester) async {
+    testWidgets('the capsule is day-width by day-height at 100% text in a 48 '
+        'slot at least, the circle day-circle', (tester) async {
       await pump(tester, week(), size: const Size(390, 800));
       for (final d in week()) {
         final item = tester.getSize(find.byKey(DayStrip.itemKey(d.date)));
-        expect(item.height, SprintExtras.dayItemHeight);
+        expect(item.height, SprintSize.dayHeight);
+        expect(item.width, greaterThanOrEqualTo(SprintSize.dayWidth));
         final slot = tester.getSize(find.byKey(DayStrip.slotKey(d.date)));
         expect(slot.width, greaterThanOrEqualTo(SprintExtras.dayItemMinWidth));
         expect(
@@ -228,13 +234,11 @@ void main() {
         );
       }
       expect(SprintExtras.dayItemMinWidth, SprintSize.controlHeight);
-      expect(SprintExtras.dayItemHeight, 82);
-      expect(SprintSize.dayCircle, 40);
       // Large text: it grows instead of clipping.
       await pump(tester, week(), size: const Size(390, 800), textScale: 2);
       expect(
         tester.getSize(find.byKey(DayStrip.itemKey(sat))).height,
-        greaterThan(SprintExtras.dayItemHeight),
+        greaterThan(SprintSize.dayHeight),
       );
       expect(tester.takeException(), isNull);
     });
@@ -302,8 +306,8 @@ void main() {
     });
   });
 
-  testWidgets('200%: circle 56 (line + space-1 each side), capsule 64 '
-      'around it, item about 103 high (Figma compact week)', (tester) async {
+  testWidgets('200%: circle 52 (line + space-1 each side), capsule 60 '
+      'around it, item about 89 high', (tester) async {
     final sun = DateTime(2026, 11, 15);
     await pump(
       tester,
@@ -314,12 +318,12 @@ void main() {
     );
     expect(
       tester.getSize(find.byKey(DayStrip.circleKey(sun))),
-      const Size.square(56),
+      const Size.square(52),
     );
-    expect(DayStrip.minItemWidth(const TextScaler.linear(2)), 64);
+    expect(DayStrip.minItemWidth(const TextScaler.linear(2)), closeTo(60, 1e-6));
     final item = tester.getSize(find.byKey(DayStrip.itemKey(sun)));
-    expect(item.width, 64);
-    expect(item.height, closeTo(103, 0.5));
+    expect(item.width, closeTo(60, 0.01));
+    expect(item.height, closeTo(4 + 52 + 4 + 16 * 1.3 + 8, 0.5));
   });
 
   testWidgets('358, seven days: every day shows its full name (ar)', (
@@ -399,7 +403,7 @@ void main() {
     expect(strip.intersect(selected).width, closeTo(selected.width, 0.01));
   });
 
-  group('compact week: spread when all fit, else whole days plus half of '
+  group('compact week: side by side when all fit, else whole days plus half of '
       'the next (decisions 18 scroll cue, 18 compact week)', () {
     List<DayStripDay> days(int n) => [
       for (var i = 0; i < n; i++)
@@ -464,11 +468,20 @@ void main() {
               final minWidth = DayStrip.minItemWidth(TextScaler.linear(scale));
               final allFit = n * minWidth <= width;
               if (allFit) {
-                // Spread over the whole width: no scroll, nothing cut.
-                expect(strip.width, closeTo(width, 0.01));
+                // Side by side from the start: no scroll, nothing cut, and
+                // never wider than dayItemMaxWidth.
                 for (final r in slots) {
                   expect(visible(r), closeTo(1, 1e-6));
-                  expect(r.width, closeTo(width / n, 0.01));
+                  expect(
+                    r.width,
+                    closeTo(
+                      math.min(
+                        width / n,
+                        math.max(minWidth, SprintExtras.dayItemMaxWidth),
+                      ),
+                      0.01,
+                    ),
+                  );
                 }
               } else {
                 final shown = [for (final r in slots) visible(r)];
@@ -529,10 +542,10 @@ void main() {
                       .decoration
                   as BoxDecoration)
               .color;
-      expect(tailOf(sun), colors.primary);
+      expect(tailOf(sun), colors.selected);
       tester.view.physicalSize = const Size(358, 800);
       await tester.pumpAndSettle();
-      expect(tailOf(sun), colors.primary);
+      expect(tailOf(sun), colors.selected);
       final strip = tester.getRect(find.byType(DayStrip));
       final today = tester.getRect(
         find.byKey(DayStrip.slotKey(DateTime(2026, 11, 14))),
@@ -540,6 +553,74 @@ void main() {
       expect(today.right, closeTo(strip.right, 0.01));
       expect(today.width, closeTo(358 / 6.5, 0.01));
     });
+  });
+
+  group('the week that is not open yet', () {
+    testWidgets('a wide window shows both weeks side by side', (tester) async {
+      await pump(tester, week(), size: const Size(1100, 800), lockedDays: 7);
+      expect(find.byType(Scrollable).evaluate().length, 1); // the harness's
+      expect(find.text('الحجز لحد 7 أيام من النهارده'), findsOneWidget);
+      final panel = tester.getRect(find.byKey(DayStrip.lockedKey));
+      final last = tester.getRect(
+        find.byKey(DayStrip.slotKey(DateTime(2026, 11, 20))),
+      );
+      expect(last.left - panel.right, closeTo(SprintExtras.dayLockedGap, 0.01));
+      expect(panel.height, SprintSize.dayHeight);
+      // 21 to 27 November, with their names.
+      for (var d = 21; d <= 27; d++) {
+        expect(find.text('$d'), findsOneWidget, reason: '$d');
+      }
+    });
+
+    testWidgets('a phone shows the open week whole and a sliver of the next '
+        'one, which scrolls', (tester) async {
+      await pump(tester, week(), size: const Size(358, 800), lockedDays: 7);
+      final strip = tester.getRect(find.byType(DayStrip));
+      for (final d in week()) {
+        final slot = tester.getRect(find.byKey(DayStrip.slotKey(d.date)));
+        expect(strip.intersect(slot).width, closeTo(slot.width, 0.01));
+        expect(slot.width, greaterThanOrEqualTo(48));
+      }
+      final panel = tester.getRect(find.byKey(DayStrip.lockedKey));
+      expect(strip.intersect(panel).width, greaterThan(0));
+      expect(strip.intersect(panel).width, lessThan(48));
+      await tester.drag(find.byType(DayStrip), const Offset(400, 0));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.byKey(DayStrip.lockedKey)).left,
+        closeTo(strip.left, 0.01),
+      );
+    });
+
+    testWidgets('its days are not buttons, and are spoken as not open', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pump(tester, week(), size: const Size(1100, 800), lockedDays: 7);
+      expect(find.byType(AdaptivePressable), findsNWidgets(7));
+      expect(
+        find.bySemanticsLabel(RegExp(r'^يوم \S+ 2\d، لسه ما فتحش$')),
+        findsNWidgets(7),
+      );
+      handle.dispose();
+    });
+
+    for (final scale in componentScales) {
+      for (final lang in ['ar', 'en']) {
+        testWidgets('nothing is cut short, $lang x$scale', (tester) async {
+          await pump(
+            tester,
+            week(),
+            size: const Size(390, 800),
+            lockedDays: 7,
+            textScale: scale,
+            locale: Locale(lang),
+          );
+          expect(tester.takeException(), isNull);
+          expectNoTruncation(tester);
+        });
+      }
+    }
   });
 
   testWidgets('arrow keys move focus between days', (tester) async {

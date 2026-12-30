@@ -21,7 +21,7 @@ import 'schedule_harness.dart';
 /// overflow, no error and every tap target at least 48 (spec US7 scenarios 1,
 /// 2, 6; FR-039 – FR-043; SC-010).
 void main() {
-  const widths = [400.0, 700.0, 1000.0, 1300.0];
+  const widths = [400.0, 700.0, 1100.0, 1300.0];
 
   ScheduleSelection pick(
     String unit,

@@ -58,6 +58,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(sw);
+    await tester.pumpAndSettle();
     expect(SplashPolicy.always(prefs), isFalse);
     await tester.tap(sw);
     await tester.pumpAndSettle();

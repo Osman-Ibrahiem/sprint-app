@@ -15,9 +15,16 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 /// (one rule behind the dialog, the reminder and this screen); no status is
 /// assumed here.
 class DetailsActions extends ConsumerWidget {
-  const DetailsActions({required this.details, super.key});
+  const DetailsActions({required this.details, this.small = false, super.key});
 
   final BookingDetails details;
+
+  /// One small button in the title's row of a wide page.
+  final bool small;
+
+  /// Whether everything fits in that one button.
+  static bool fitSmall(BookingDetails d) =>
+      d.booking.status == BookingStatus.confirmed;
 
   static const cancelKey = ValueKey<String>('details-cancel');
   static const payKey = ValueKey<String>('details-pay');
@@ -55,7 +62,7 @@ class DetailsActions extends ConsumerWidget {
             SprintButton(
               key: cancelKey,
               label: l10n.bookingDetailsCancel,
-              variant: SprintButtonVariant.ghost,
+              variant: SprintButtonVariant.surface,
               expand: true,
               onPressed: cancel,
             ),
@@ -67,8 +74,10 @@ class DetailsActions extends ConsumerWidget {
       return SprintButton(
         key: cancelKey,
         label: l10n.bookingDetailsCancel,
-        variant: SprintButtonVariant.danger,
-        expand: true,
+        // White on the photo, not red: the dialog asks before anything goes.
+        variant: SprintButtonVariant.surface,
+        size: small ? SprintButtonSize.sm : SprintButtonSize.md,
+        expand: !small,
         onPressed: cancel,
       );
     }

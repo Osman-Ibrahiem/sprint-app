@@ -64,18 +64,18 @@ class VerificationSlot extends ConsumerWidget {
     final (actionLabel, actionVariant) = switch (state.nextAction) {
       VerificationNextAction.request => (
         l10n.verifActionRequest,
-        SprintButtonVariant.tonal,
+        SprintButtonVariant.soft,
       ),
       VerificationNextAction.renew => (
         l10n.verifActionRenew,
-        SprintButtonVariant.tonal,
+        SprintButtonVariant.soft,
       ),
       VerificationNextAction.requestAgain => (
         l10n.verifActionAgain,
-        SprintButtonVariant.tonal,
+        SprintButtonVariant.soft,
       ),
       VerificationNextAction.wait ||
-      VerificationNextAction.none => (null, SprintButtonVariant.tonal),
+      VerificationNextAction.none => (null, SprintButtonVariant.soft),
     };
     final reason = state == VerificationState.rejected ? v?.reason : null;
 

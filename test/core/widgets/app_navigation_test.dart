@@ -9,8 +9,8 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/app_navigation/app_navigation.dart';
 import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
-import 'package:sprint/core/widgets/app_navigation/sprint_nav_rail.dart';
 import 'package:sprint/core/widgets/app_navigation/sprint_tab_bar.dart';
+import 'package:sprint/core/widgets/app_navigation/sprint_top_bar.dart';
 import 'package:sprint/core/widgets/sprint_logo/sprint_logo.dart';
 
 import '../../helpers/widget_harness.dart';
@@ -95,103 +95,90 @@ void main() {
     return (box.decoration as BoxDecoration).color;
   }
 
-  testWidgets('tab bar active styling: Fill icon and primary label', (
+  testWidgets('tab bar: the open one is a nav-active capsule in primary-ink', (
     tester,
   ) async {
-    await pumpNav(tester, destinations(), form: NavigationForm.tabBar);
-    expect(find.byIcon(Icons.home), findsOneWidget);
-    expect(find.byIcon(Icons.home_outlined), findsNothing);
-    final label = tester.widget<Text>(find.text('الرئيسية'));
-    expect(label.style!.color, colors.primary);
+    for (final style in AdaptiveStyle.values) {
+      await pumpNav(
+        tester,
+        destinations(),
+        form: NavigationForm.tabBar,
+        style: style,
+      );
+      expect(find.byIcon(Icons.home), findsOneWidget);
+      expect(find.byIcon(Icons.home_outlined), findsNothing);
+      expect(
+        tester.widget<Text>(find.text('الرئيسية')).style!.color,
+        colors.primaryInk,
+      );
+      expect(surfaceColor(tester, find.text('الرئيسية')), colors.navActive);
+      expect(
+        tester.widget<Text>(find.text('المنشآت')).style!.color,
+        colors.ink,
+      );
+      expect(surfaceColor(tester, find.text('المنشآت')), Colors.transparent);
+    }
   });
 
-  testWidgets('Apple tab bar is translucent and has no pill', (tester) async {
+  testWidgets('tab bar: one capsule on every platform, 22 from the sides and '
+      '30 from the foot of a phone, 430 in the middle of a tablet', (
+    tester,
+  ) async {
+    Rect capsule() => tester.getRect(find.byKey(SprintTabBar.capsuleKey));
+    for (final style in AdaptiveStyle.values) {
+      await pumpNav(
+        tester,
+        destinations().take(4).toList(),
+        form: NavigationForm.tabBar,
+        style: style,
+      );
+      final box =
+          tester
+                  .widget<DecoratedBox>(find.byKey(SprintTabBar.capsuleKey))
+                  .decoration
+              as BoxDecoration;
+      expect(box.color, colors.navSurface);
+      final bar = tester.getRect(find.byType(SprintTabBar));
+      expect(capsule().left - bar.left, SprintSize.tabbarInset);
+      expect(bar.right - capsule().right, SprintSize.tabbarInset);
+    }
     await pumpNav(
       tester,
-      destinations(),
+      destinations().take(4).toList(),
       form: NavigationForm.tabBar,
-      style: AdaptiveStyle.apple,
+      size: const Size(820, 1180),
     );
-    final root = tester.widget<DecoratedBox>(
-      find
-          .descendant(
-            of: find.byType(SprintTabBar),
-            matching: find.byType(DecoratedBox),
-          )
-          .first,
-    );
-    expect(
-      (root.decoration as BoxDecoration).color,
-      colors.surface.withValues(alpha: 0.85),
-    );
-    expect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is DecoratedBox &&
-            w.decoration is BoxDecoration &&
-            (w.decoration as BoxDecoration).color == colors.primarySoft,
-      ),
-      findsNothing,
-    );
+    expect(capsule().width, SprintSize.tabbarWidth);
+    expect(capsule().height, SprintSize.tabbarHeight);
+    expect(capsule().center.dx, 410);
   });
 
-  testWidgets('Android tab bar is solid and shows the selected pill', (
+  testWidgets('top bar: the open one is heavier and primary-ink, no capsule', (
     tester,
   ) async {
-    await pumpNav(
-      tester,
-      destinations(),
-      form: NavigationForm.tabBar,
-      style: AdaptiveStyle.android,
-    );
-    expect(surfaceColor(tester, find.text('الرئيسية')), Colors.transparent);
-    expect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is DecoratedBox &&
-            w.decoration is BoxDecoration &&
-            (w.decoration as BoxDecoration).color == colors.primarySoft,
-      ),
-      findsWidgets,
-    );
+    await pumpNav(tester, destinations(), form: NavigationForm.topBar);
+    final open = tester.widget<Text>(find.text('الرئيسية')).style!;
+    final other = tester.widget<Text>(find.text('المنشآت')).style!;
+    expect(open.color, colors.primaryInk);
+    expect(other.color, colors.ink);
+    expect(open.fontWeight!.value, greaterThan(other.fontWeight!.value));
+    expect(surfaceColor(tester, find.text('الرئيسية')), isNull);
   });
 
-  testWidgets('rail active styling: primary-soft pill with on-primary-soft', (
-    tester,
-  ) async {
-    await pumpNav(tester, destinations(), form: NavigationForm.rail);
-    expect(surfaceColor(tester, find.text('الرئيسية')), colors.primarySoft);
-    expect(
-      tester.widget<Text>(find.text('الرئيسية')).style!.color,
-      colors.onPrimarySoft,
-    );
-  });
-
-  testWidgets('sidebar active styling: primary-soft row with on-primary-soft', (
-    tester,
-  ) async {
-    await pumpNav(tester, destinations(), form: NavigationForm.sidebar);
-    expect(surfaceColor(tester, find.text('الرئيسية')), colors.primarySoft);
-    expect(
-      tester.widget<Text>(find.text('الرئيسية')).style!.color,
-      colors.onPrimarySoft,
-    );
-  });
-
-  testWidgets('badges: danger on-danger, hidden at 0, 99+ above 99, spoken', (
+  testWidgets('badges: badge on-badge, hidden at 0, 99+ above 99, spoken', (
     tester,
   ) async {
     await pumpNav(
       tester,
       destinations(badgeAt: 2, badgeCount: 0),
-      form: NavigationForm.sidebar,
+      form: NavigationForm.topBar,
     );
     expect(find.byType(NavigationBadge), findsNothing);
 
     await pumpNav(
       tester,
       destinations(badgeAt: 2, badgeCount: 3),
-      form: NavigationForm.sidebar,
+      form: NavigationForm.topBar,
     );
     expect(find.text('3'), findsOneWidget);
     final badge = tester.widget<Text>(find.text('3'));
@@ -201,7 +188,7 @@ void main() {
           .ancestor(of: find.text('3'), matching: find.byType(DecoratedBox))
           .first,
     );
-    expect((badgeBox.decoration as BoxDecoration).color, colors.danger);
+    expect((badgeBox.decoration as BoxDecoration).color, colors.badge);
 
     final handle = tester.ensureSemantics();
     expect(find.bySemanticsLabel('حجوزاتي، 3 غير مقروء'), findsOneWidget);
@@ -214,7 +201,7 @@ void main() {
     await pumpNav(
       tester,
       destinations(badgeAt: 2, badgeCount: 120),
-      form: NavigationForm.sidebar,
+      form: NavigationForm.topBar,
     );
     expect(find.text('99+'), findsOneWidget);
   });
@@ -264,7 +251,7 @@ void main() {
     expect(find.text('المساعدة'), findsNothing);
   });
 
-  testWidgets('desktop hover shows surface-sunken and the focus ring', (
+  testWidgets('desktop hover shows nav-active and the focus ring', (
     tester,
   ) async {
     FocusManager.instance.highlightStrategy =
@@ -276,8 +263,9 @@ void main() {
     await pumpNav(
       tester,
       destinations(),
-      form: NavigationForm.sidebar,
+      form: NavigationForm.topBar,
       style: AdaptiveStyle.desktop,
+      size: const Size(1100, 800),
     );
 
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -285,7 +273,7 @@ void main() {
     addTearDown(gesture.removePointer);
     await gesture.moveTo(tester.getCenter(find.text('المنشآت')));
     await tester.pumpAndSettle();
-    expect(surfaceColor(tester, find.text('المنشآت')), colors.surfaceSunken);
+    expect(surfaceColor(tester, find.text('المنشآت')), colors.navActive);
 
     Focus.of(tester.element(find.text('المنشآت'))).requestFocus();
     await tester.pumpAndSettle();
@@ -300,7 +288,7 @@ void main() {
     await pumpNav(
       tester,
       destinations(),
-      form: NavigationForm.rail,
+      form: NavigationForm.topBar,
       style: AdaptiveStyle.desktop,
       onSelected: picked.add,
     );
@@ -312,53 +300,62 @@ void main() {
     expect(picked, [0, 2]);
   });
 
-  testWidgets('rail and sidebar sit on the start edge in both languages', (
-    tester,
-  ) async {
-    await pumpNav(tester, destinations(), form: NavigationForm.rail);
-    expect(tester.getRect(find.byType(SprintNavRail)).right, greaterThan(300));
-    await pumpNav(
-      tester,
-      destinations(),
-      form: NavigationForm.rail,
-      locale: const Locale('en'),
-    );
-    expect(tester.getRect(find.byType(SprintNavRail)).left, 0);
+  testWidgets('top bar: the logo at the start opens the first tab, and the '
+      'bell is at the end, in both languages', (tester) async {
+    final picked = <int>[];
+    const bell = Key('bell');
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      await pumpWidgetUnderAndSettle(
+        tester,
+        AppNavigation(
+          destinations: destinations(),
+          selected: 2,
+          onSelected: picked.add,
+          form: NavigationForm.topBar,
+          trailing: const SizedBox.square(key: bell, dimension: 48),
+        ),
+        locale: locale,
+        size: const Size(1100, 800),
+      );
+      expect(find.byType(SprintLogo), findsOneWidget);
+      final logo = tester.getRect(find.byKey(SprintTopBar.logoKey));
+      final end = tester.getRect(find.byKey(bell));
+      if (locale.languageCode == 'ar') {
+        expect(logo.right, 1100 - 16);
+        expect(end.left, 16);
+      } else {
+        expect(logo.left, 16);
+        expect(end.right, 1100 - 16);
+      }
+      await tester.tap(find.byKey(SprintTopBar.logoKey));
+    }
+    expect(picked, [0, 0]);
   });
 
-  testWidgets('the sidebar shows the Sprint lockup', (tester) async {
-    await pumpNav(tester, destinations(), form: NavigationForm.sidebar);
-    expect(find.byType(SprintLogo), findsOneWidget);
-  });
-
-  testWidgets('200% text keeps the tab and rail labels, their scale capped '
-      'at navLabelMaxTextScale, icons fixed (decision T2)', (tester) async {
-    for (final form in [NavigationForm.tabBar, NavigationForm.rail]) {
+  testWidgets('large text: the tab name stops at 13 and the top bar words at '
+      'navLabelMaxTextScale, icons fixed (decision T2)', (tester) async {
+    for (final (form, max) in [
+      (NavigationForm.tabBar, SprintExtras.tabLabelMaxTextScale),
+      (NavigationForm.topBar, SprintExtras.navLabelMaxTextScale),
+    ]) {
       final handle = tester.ensureSemantics();
-      await pumpNav(tester, destinations(), form: form, textScale: 2);
+      await pumpNav(tester, destinations(), form: form, textScale: 3);
       expect(tester.takeException(), isNull, reason: form.name);
-      expect(find.text('الرئيسية'), findsOneWidget, reason: form.name);
       expect(find.bySemanticsLabel('الرئيسية'), findsOneWidget);
       final scaler = MediaQuery.textScalerOf(
         tester.element(find.text('الرئيسية')),
       );
-      expect(
-        scaler.scale(10),
-        closeTo(10 * SprintExtras.navLabelMaxTextScale, 0.001),
-        reason: form.name,
-      );
+      expect(scaler.scale(10), closeTo(10 * max, 0.001), reason: form.name);
       handle.dispose();
     }
-    // An item grows a little (a capped label, on two lines at most); it never
-    // doubles with the text.
     await pumpNav(
       tester,
       destinations(),
       form: NavigationForm.tabBar,
-      textScale: 2,
+      textScale: 3,
     );
     expect(
-      tester.getSize(find.byType(AdaptivePressable).first).height,
+      tester.getSize(find.byKey(SprintTabBar.capsuleKey)).height,
       lessThan(SprintSize.tabbarHeight * 1.5),
     );
   });
@@ -379,7 +376,8 @@ void main() {
     await pumpNav(
       tester,
       destinations(),
-      form: NavigationForm.rail,
+      form: NavigationForm.topBar,
+      size: const Size(1100, 800),
       selected: 1,
       onSelected: picked.add,
     );

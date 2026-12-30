@@ -29,10 +29,12 @@ List<_Swatch> get _swatches {
     ('primary-hover', l.primaryHover, d.primaryHover),
     ('primary-pressed', l.primaryPressed, d.primaryPressed),
     ('on-primary', l.onPrimary, d.onPrimary),
+    ('primary-ink', l.primaryInk, d.primaryInk),
     ('primary-soft', l.primarySoft, d.primarySoft),
     ('on-primary-soft', l.onPrimarySoft, d.onPrimarySoft),
-    ('volt', l.volt, d.volt),
-    ('on-volt', l.onVolt, d.onVolt),
+    ('selected', l.selected, d.selected),
+    ('on-selected', l.onSelected, d.onSelected),
+    ('badge', l.badge, d.badge),
     ('success', l.success, d.success),
     ('success-soft', l.successSoft, d.successSoft),
     ('warning', l.warning, d.warning),
@@ -61,6 +63,7 @@ const _spacing = <(String, double)>[
 ];
 
 const _radii = <(String, double)>[
+  ('radius-xs', SprintRadius.xs),
   ('radius-sm', SprintRadius.sm),
   ('radius-md', SprintRadius.md),
   ('radius-lg', SprintRadius.lg),
@@ -72,15 +75,21 @@ const _types = <(String, TextStyle)>[
   ('display', SprintText.display),
   ('title-lg', SprintText.titleLg),
   ('title', SprintText.title),
+  ('page-title', SprintText.pageTitle),
+  ('dialog-title', SprintText.dialogTitle),
   ('headline', SprintText.headline),
   ('button', SprintText.button),
   ('number-lg', SprintText.numberLg),
+  ('number-day', SprintText.numberDay),
+  ('price', SprintText.price),
   ('number', SprintText.number),
   ('body', SprintText.body),
   ('body-strong', SprintText.bodyStrong),
   ('label', SprintText.label),
   ('caption', SprintText.caption),
   ('micro', SprintText.micro),
+  ('tab-label', SprintText.tabLabel),
+  ('day-name', SprintText.dayName),
   ('code', SprintText.code),
 ];
 
@@ -143,7 +152,7 @@ class TokenGallery extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: SprintSize.railWidth,
+                  width: SprintSpacing.space10 * 2,
                   child: Text(name, style: context.text.caption),
                 ),
                 Container(
@@ -163,8 +172,8 @@ class TokenGallery extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: SprintSize.railWidth,
-                    height: SprintSize.railWidth,
+                    width: SprintSpacing.space10 * 2,
+                    height: SprintSpacing.space10 * 2,
                     decoration: BoxDecoration(
                       color: colors.primarySoft,
                       border: Border.all(color: colors.controlBorder),
@@ -213,7 +222,7 @@ class _SwatchCard extends StatelessWidget {
       label: l10n.demoSwatchLabel(name),
       child: ExcludeSemantics(
         child: SizedBox(
-          width: SprintSize.sidebarWidth,
+          width: SprintSize.controlHeight * 6,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

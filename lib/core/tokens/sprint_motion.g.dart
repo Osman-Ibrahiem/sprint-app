@@ -1,9 +1,10 @@
 // GENERATED CODE - DO NOT EDIT.
-// Source: docs/design-system/tokens.json (run `dart run tool/gen_tokens.dart`).
+// Source: docs/design-system-v2/tokens.json (run `dart run tool/gen_tokens.dart`).
 // dart format off
 import 'package:flutter/animation.dart';
 
 abstract final class SprintMotion {
+  static const Duration durationPress = Duration(milliseconds: 120);
   static const Duration durationFast = Duration(milliseconds: 150);
   static const Duration durationBase = Duration(milliseconds: 250);
   static const Duration durationSlow = Duration(milliseconds: 350);

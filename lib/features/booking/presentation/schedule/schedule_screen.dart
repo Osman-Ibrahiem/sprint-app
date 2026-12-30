@@ -27,6 +27,7 @@ import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/widgets/form_card/form_card.dart';
 import 'package:sprint/features/booking/domain/facility_schedule.dart';
 import 'package:sprint/features/booking/domain/schedule_notice.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
@@ -41,6 +42,7 @@ import 'package:sprint/features/booking/presentation/schedule/trainer_step.dart'
 import 'package:sprint/features/booking/presentation/schedule/unit_picker.dart';
 import 'package:sprint/features/booking/presentation/widgets/booking_error_view.dart';
 import 'package:sprint/features/booking/presentation/widgets/empty_state.dart';
+import 'package:sprint/features/catalogue/presentation/facility_place_look.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// The schedule of one facility: days, units and slots over the booking
@@ -360,18 +362,18 @@ class _Loading extends StatelessWidget {
     physics: const NeverScrollableScrollPhysics(),
     padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
     children: [
-      const Skeleton(height: SprintExtras.dayItemHeight),
+      const Skeleton(height: SprintSize.dayHeight),
       const SizedBox(height: SprintSpacing.space4),
       const Skeleton(height: SprintSize.controlHeight),
       const SizedBox(height: SprintSpacing.space4),
       Wrap(
-        spacing: SprintSpacing.space2,
-        runSpacing: SprintSpacing.space2,
+        spacing: SprintSpacing.space1,
+        runSpacing: SprintSpacing.space1,
         children: [
           for (var i = 0; i < SprintExtras.bookingSkeletonChips; i++)
             const Skeleton(
-              width: SprintSize.slotChipMinWidth,
-              height: SprintSize.slotChipMinHeight,
+              width: SprintSize.slotMinWidth,
+              height: SprintSize.slotHeight,
             ),
         ],
       ),
@@ -570,13 +572,19 @@ class _Loaded extends ConsumerWidget {
             ),
             const SizedBox(height: SprintSpacing.space3),
           ],
-          SlotGrid(
-            slots: grid,
-            units: {for (final u in schedule.units) u.id: u},
-            selection: selection,
-            tier: session.isGuest ? null : session.tier,
-            onTap: (slot) => onTap(schedule, selection, slot),
-          ),
+          // Grey hours need white behind them until the ticket comes.
+          if (grid.isNotEmpty)
+            FormCard(
+              padding: SprintSpacing.space3,
+              child: SlotGrid(
+                slots: grid,
+                units: {for (final u in schedule.units) u.id: u},
+                selection: selection,
+                place: schedule.facility.type.placeLook,
+                tier: session.isGuest ? null : session.tier,
+                onTap: (slot) => onTap(schedule, selection, slot),
+              ),
+            ),
         ],
       ),
     );

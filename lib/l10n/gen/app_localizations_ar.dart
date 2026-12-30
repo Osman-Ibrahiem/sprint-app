@@ -374,10 +374,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get buttonBusy => 'جاري التحميل';
 
   @override
-  String get fieldShowPassword => 'إظهار';
+  String get fieldShowPassword => 'إظهار الباسورد';
 
   @override
-  String get fieldHidePassword => 'إخفاء';
+  String get fieldHidePassword => 'إخفاء الباسورد';
 
   @override
   String get codeEntryLabel => 'كود التأكيد';
@@ -411,7 +411,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count أماكن',
+      other: '$count مكان',
+      few: '$count أماكن',
       two: 'مكانين',
       one: 'مكان واحد',
     );
@@ -438,7 +439,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'فاضل $count أماكن',
+      other: 'فاضل $count مكان',
+      few: 'فاضل $count أماكن',
       two: 'فاضل مكانين',
       one: 'فاضل مكان واحد',
     );
@@ -466,6 +468,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dayToday => 'النهارده';
+
+  @override
+  String get dayTomorrow => 'بكرة';
 
   @override
   String get dayTodayShort => 'اليوم';
@@ -526,27 +531,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusResolved => 'اتحل';
 
   @override
-  String get facilityPhotoPlaceholder => 'صورة المنشأة';
-
-  @override
-  String get facilityTrainerTag => 'بمدرب';
-
-  @override
-  String get facilityFreeTag => 'مجاني';
-
-  @override
-  String facilityUnitCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count وحدات',
-      two: 'وحدتين',
-      one: 'وحدة واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilityAvailabilityPlenty => 'متاح النهارده';
 
   @override
@@ -573,10 +557,6 @@ class AppLocalizationsAr extends AppLocalizations {
   ) {
     return 'منشأة $name، $unit، $availability، $price';
   }
-
-  @override
-  String get ticketShowTrainer =>
-      'الكود بيتعرض للمدرب عند الدخول · السطوع العالي أوضح';
 
   @override
   String get ticketCodeLabel => 'كود الحجز';
@@ -610,12 +590,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navMore => 'المزيد';
-
-  @override
-  String get navSidebarCollapse => 'طي الشريط الجانبي';
-
-  @override
-  String get navSidebarExpand => 'توسيع الشريط الجانبي';
 
   @override
   String navBadgeSpoken(int count) {
@@ -1063,15 +1037,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cataloguePanePrompt => 'اختيار منشأة لعرض تفاصيلها';
 
   @override
-  String cataloguePriceRange(String min, String max) {
-    return '$min–$max ج.م';
-  }
-
-  @override
   String get catalogueTagFree => 'مجاني';
-
-  @override
-  String get catalogueTagTrainer => 'بمدرب';
 
   @override
   String get catalogueHomeTitle => 'اكتشاف المنشآت';
@@ -2313,12 +2279,29 @@ class AppLocalizationsAr extends AppLocalizations {
       'مفيش إيصال للحجز ده. الإيصال بيظهر بعد دفع ناجح.';
 
   @override
-  String get confirmedTitle => 'حجزك اتأكد';
+  String get confirmedTitle => 'تم الحجز';
 
   @override
-  String confirmedSubtitle(String lead) {
-    return 'وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ$lead.';
+  String get photoNextBooking => 'حجزك الجاي';
+
+  @override
+  String get photoTicket => 'التذكرة';
+
+  @override
+  String get photoTicketReady => 'التذكرة جاهزة للدخول';
+
+  @override
+  String photoRefundUntil(String when) {
+    return 'الاسترداد متاح لحد $when';
   }
+
+  @override
+  String photoEntryFrom(String time) {
+    return 'الدخول متاح من $time';
+  }
+
+  @override
+  String get photoDone => 'تم';
 
   @override
   String get confirmedReceiptRow => 'إيصال الدفع';
@@ -2395,7 +2378,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ticketQrLabel => 'رمز الحضور، بيتعرض للمدرب عند الدخول';
+  String get ticketQrLabel => 'كود الدخول';
 
   @override
   String get splashTagline => 'حجز من غير زحمة';
@@ -2463,7 +2446,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gallery007SampleAction => 'عرض التذكرة';
 
   @override
-  String get gallery007SampleUpcoming => 'الجاية (3)';
+  String get gallery007SampleUpcoming => 'الجاية';
 
   @override
   String get gallery007SamplePast => 'اللي فاتت';
@@ -2519,27 +2502,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingsTitle => 'حجوزاتي';
 
   @override
-  String bookingsSegmentUpcoming(int count) {
-    return 'الجاية ($count)';
-  }
-
-  @override
-  String get bookingsSegmentUpcomingPlain => 'الجاية';
+  String get bookingsSegmentUpcoming => 'الجاية';
 
   @override
   String get bookingsSegmentPast => 'اللي فاتت';
-
-  @override
-  String bookingsSegmentUpcomingSpoken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count حجوزات',
-      two: 'حجزين',
-      one: 'حجز واحد',
-    );
-    return 'الجاية، $_temp0';
-  }
 
   @override
   String get bookingsEmptyTitle => 'لسه مفيش حجوزات.';
@@ -2577,6 +2543,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingsNoteFree => 'مجاني';
+
+  @override
+  String bookingsNoteRefunded(String amount) {
+    return 'رجع $amount';
+  }
+
+  @override
+  String get bookingsNoteNoRefund => 'من غير استرداد';
 
   @override
   String bookingsNoteTrainer(String name) {
@@ -2997,4 +2971,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get facilitiesSearchPlaceholder => 'البحث عن منشأة أو رياضة';
+
+  @override
+  String get slotFree => 'فاضي';
+
+  @override
+  String get slotTaken => 'محجوز';
+
+  @override
+  String slotDiscount(int percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String dayWindowLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الحجز لحد $count يوم من النهارده',
+      few: 'الحجز لحد $count أيام من النهارده',
+      two: 'الحجز لحد يومين من النهارده',
+      one: 'الحجز للنهارده بس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayLockedSpoken(String day, String number) {
+    return 'يوم $day $number، لسه ما فتحش';
+  }
+
+  @override
+  String get ticketTime => 'الساعة';
+
+  @override
+  String facilityNearest(String time) {
+    return 'أقرب ميعاد $time';
+  }
+
+  @override
+  String facilityPriceFrom(String price) {
+    return 'من $price';
+  }
+
+  @override
+  String get facilityVacant => 'فاضي';
 }

@@ -5,6 +5,7 @@ import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
+import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/catalogue/domain/facility_details.dart';
 import 'package:sprint/features/catalogue/presentation/details/availability_section.dart';
 import 'package:sprint/features/catalogue/presentation/details/hours_section.dart';
@@ -72,7 +73,12 @@ class _Loaded extends ConsumerWidget {
     ];
 
     return ListView(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        SprintSpacing.space4,
+        SprintSpacing.space4,
+        SprintSpacing.space4,
+        bottomClearance(context),
+      ),
       children: [
         // Photos are not seeded yet; the carousel shows its placeholder.
         const PhotoCarousel(photos: []),

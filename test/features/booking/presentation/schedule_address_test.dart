@@ -38,6 +38,8 @@ void main() {
     tester,
   ) async {
     await openSchedule(tester, pool, selection: sel(2, SeedIds.pool1));
+    await tester.ensureVisible(find.text('حارة 3'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('حارة 3'));
     await tester.pumpAndSettle();
     expect(currentUri(tester).queryParameters, {

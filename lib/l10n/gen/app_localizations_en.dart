@@ -376,10 +376,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonBusy => 'Loading';
 
   @override
-  String get fieldShowPassword => 'Show';
+  String get fieldShowPassword => 'Show password';
 
   @override
-  String get fieldHidePassword => 'Hide';
+  String get fieldHidePassword => 'Hide password';
 
   @override
   String get codeEntryLabel => 'Confirmation code';
@@ -468,6 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayToday => 'Today';
 
   @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
   String get dayTodayShort => 'Today';
 
   @override
@@ -526,26 +529,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusResolved => 'Resolved';
 
   @override
-  String get facilityPhotoPlaceholder => 'Facility photo';
-
-  @override
-  String get facilityTrainerTag => 'With trainer';
-
-  @override
-  String get facilityFreeTag => 'Free';
-
-  @override
-  String facilityUnitCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count units',
-      one: '1 unit',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilityAvailabilityPlenty => 'Available today';
 
   @override
@@ -572,10 +555,6 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Facility $name, $unit, $availability, $price';
   }
-
-  @override
-  String get ticketShowTrainer =>
-      'The code is shown to the trainer at the entrance · high brightness is clearer';
 
   @override
   String get ticketCodeLabel => 'Booking code';
@@ -609,12 +588,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
-
-  @override
-  String get navSidebarCollapse => 'Collapse sidebar';
-
-  @override
-  String get navSidebarExpand => 'Expand sidebar';
 
   @override
   String navBadgeSpoken(int count) {
@@ -1072,15 +1045,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cataloguePanePrompt => 'Pick a facility to see its details';
 
   @override
-  String cataloguePriceRange(String min, String max) {
-    return 'EGP $min–$max';
-  }
-
-  @override
   String get catalogueTagFree => 'Free';
-
-  @override
-  String get catalogueTagTrainer => 'With a trainer';
 
   @override
   String get catalogueHomeTitle => 'Discover facilities';
@@ -2334,12 +2299,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no receipt for this booking. A receipt appears after a successful payment.';
 
   @override
-  String get confirmedTitle => 'Your booking\'s confirmed';
+  String get confirmedTitle => 'Booking done';
 
   @override
-  String confirmedSubtitle(String lead) {
-    return 'You got a notification with the details, and we\'ll remind you $lead before.';
+  String get photoNextBooking => 'Your next booking';
+
+  @override
+  String get photoTicket => 'Ticket';
+
+  @override
+  String get photoTicketReady => 'The ticket is ready for entry';
+
+  @override
+  String photoRefundUntil(String when) {
+    return 'Refundable until $when';
   }
+
+  @override
+  String photoEntryFrom(String time) {
+    return 'Entry opens at $time';
+  }
+
+  @override
+  String get photoDone => 'Done';
 
   @override
   String get confirmedReceiptRow => 'Payment receipt';
@@ -2413,8 +2395,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ticketQrLabel =>
-      'Attendance code, shown to the trainer at the entrance';
+  String get ticketQrLabel => 'Entry code';
 
   @override
   String get splashTagline => 'Book without the crowd';
@@ -2481,7 +2462,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallery007SampleAction => 'View ticket';
 
   @override
-  String get gallery007SampleUpcoming => 'Upcoming (3)';
+  String get gallery007SampleUpcoming => 'Upcoming';
 
   @override
   String get gallery007SamplePast => 'Past';
@@ -2537,26 +2518,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingsTitle => 'My bookings';
 
   @override
-  String bookingsSegmentUpcoming(int count) {
-    return 'Upcoming ($count)';
-  }
-
-  @override
-  String get bookingsSegmentUpcomingPlain => 'Upcoming';
+  String get bookingsSegmentUpcoming => 'Upcoming';
 
   @override
   String get bookingsSegmentPast => 'Past';
-
-  @override
-  String bookingsSegmentUpcomingSpoken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count bookings',
-      one: '1 booking',
-    );
-    return 'Upcoming, $_temp0';
-  }
 
   @override
   String get bookingsEmptyTitle => 'No bookings yet.';
@@ -2594,6 +2559,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingsNoteFree => 'Free';
+
+  @override
+  String bookingsNoteRefunded(String amount) {
+    return '$amount refunded';
+  }
+
+  @override
+  String get bookingsNoteNoRefund => 'No refund';
 
   @override
   String bookingsNoteTrainer(String name) {
@@ -3028,4 +3001,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facilitiesSearchPlaceholder => 'Search a facility or a sport';
+
+  @override
+  String get slotFree => 'Open';
+
+  @override
+  String get slotTaken => 'Booked';
+
+  @override
+  String slotDiscount(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String dayWindowLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Booking opens $count days ahead',
+      one: 'Booking is open for today only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayLockedSpoken(String day, String number) {
+    return '$day $number, not open yet';
+  }
+
+  @override
+  String get ticketTime => 'Time';
+
+  @override
+  String facilityNearest(String time) {
+    return 'Next at $time';
+  }
+
+  @override
+  String facilityPriceFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get facilityVacant => 'Open';
 }

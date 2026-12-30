@@ -128,7 +128,7 @@ void expectNoTruncation(
 /// than `Text`.
 final _ownWidget = RegExp(
   r'^(Sprint\w+|Adaptive\w+|Facility\w+|Booking\w+|Slot\w+|DayStrip|'
-  r'StatTile|StatusBadge|NotificationCard|NotificationBell|SettingsRow|'
-  r'SegmentedControl|Avatar|WideDialog|HoldBanner|MomentPlaceholder|'
+  r'StatTile|StatusBadge|NotificationCard|NotificationBell|SettingsRow|ListRow|'
+  r'SegmentedControl|Avatar|WideDialog|HoldBanner|PhotoPage|MomentPlaceholder|'
   r'CodeEntry|Gallery\w+|\w+Screen|\w+View|\w+Section|\w+Card)$',
 );

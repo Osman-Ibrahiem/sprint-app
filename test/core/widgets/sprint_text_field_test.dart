@@ -47,7 +47,7 @@ void main() {
   });
 
   testWidgets('an error replaces the helper with an icon and message, a 2px '
-      'danger border and danger-soft fill, and is in the semantics', (
+      'danger line on the same grey, and is in the semantics', (
     tester,
   ) async {
     await pump(
@@ -63,7 +63,7 @@ void main() {
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
 
     final decoration = fieldDecoration(tester);
-    expect(decoration.color, colors.dangerSoft);
+    expect(decoration.color, colors.surfaceSunken);
     final border = decoration.border! as Border;
     expect(border.top.color, colors.danger);
     expect(border.top.width, SprintExtras.focusRingWidth);
@@ -73,7 +73,7 @@ void main() {
     expect(semantics.label, contains('الإيميل مش صح'));
   });
 
-  testWidgets('focus draws a 2px primary border', (tester) async {
+  testWidgets('focus draws a 2px focus-ring border', (tester) async {
     await pump(
       tester,
       const SprintTextField(label: 'الاسم', placeholder: 'اسمك'),
@@ -81,8 +81,26 @@ void main() {
     await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();
     final border = fieldDecoration(tester).border! as Border;
-    expect(border.top.color, colors.primary);
+    expect(border.top.color, colors.focusRing);
     expect(border.top.width, SprintExtras.focusRingWidth);
+  });
+
+  testWidgets('under Increase Contrast a resting field gets its border', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(highContrast: true),
+          child: const SprintTextField(label: 'الاسم'),
+        ),
+      ),
+    );
+    expect(
+      (fieldDecoration(tester).border! as Border).top.color,
+      colors.controlBorder,
+    );
   });
 
   testWidgets('the inner text field draws no border of its own, so the '
@@ -158,7 +176,8 @@ void main() {
     );
   });
 
-  testWidgets('search is a pill on surface-sunken with a search icon', (
+  testWidgets('search stands on the page: white with the card shadow, no '
+      'border, and a search icon', (
     tester,
   ) async {
     await pump(
@@ -166,10 +185,10 @@ void main() {
       const SprintTextField(label: 'بحث', type: SprintTextFieldType.search),
     );
     final decoration = fieldDecoration(tester);
-    expect(decoration.color, colors.surfaceSunken);
-    expect(decoration.borderRadius, SprintRadius.fullBorder);
-    // The pill keeps a control-border edge like every control (X11).
-    expect((decoration.border! as Border).top.color, colors.controlBorder);
+    expect(decoration.color, colors.surface);
+    expect(decoration.boxShadow, colors.shadowCard);
+    expect(decoration.borderRadius, SprintRadius.smBorder);
+    expect(decoration.border, isNull);
     expect(find.byIcon(Icons.search), findsOneWidget);
   });
 
@@ -270,7 +289,7 @@ void main() {
       testWidgets('${type.name}: resting, filled, focused, error, locked and '
           'disabled each draw their look', (tester) async {
         final search = type == SprintTextFieldType.search;
-        final restingFill = search ? colors.surfaceSunken : colors.surface;
+        final restingFill = search ? colors.surface : colors.surfaceSunken;
 
         // Resting.
         final controller = TextEditingController();
@@ -280,6 +299,7 @@ void main() {
           SprintTextField(label: 'حقل', type: type, controller: controller),
         );
         expect(fieldDecoration(tester).color, restingFill);
+        expect(fieldDecoration(tester).border, isNull);
 
         // Filled: same container, the value in ink.
         controller.text = 'قيمة';
@@ -288,23 +308,27 @@ void main() {
         final editable = tester.widget<EditableText>(find.byType(EditableText));
         expect(editable.style.color, colors.ink);
 
-        // Focused: 2px primary.
+        // Focused: 2px focus-ring.
         await tester.tap(find.byType(TextField));
         await tester.pump();
         expect(
           (fieldDecoration(tester).border! as Border).top,
-          BorderSide(color: colors.primary, width: SprintExtras.focusRingWidth),
+          BorderSide(
+            color: colors.focusRing,
+            width: SprintExtras.focusRingWidth,
+          ),
         );
 
-        // Error: danger-soft, except on search (decision U2).
+        // Error: a danger line, except on search (decision U2).
         await tester.pumpWidget(const SizedBox());
         await pump(
           tester,
           SprintTextField(label: 'حقل', type: type, error: 'غلط'),
         );
+        expect(fieldDecoration(tester).color, restingFill);
         expect(
-          fieldDecoration(tester).color,
-          search ? restingFill : colors.dangerSoft,
+          (fieldDecoration(tester).border as Border?)?.top.color,
+          search ? isNull : colors.danger,
         );
         expect(find.text('غلط'), search ? findsNothing : findsOneWidget);
 
@@ -325,50 +349,55 @@ void main() {
           type == SprintTextFieldType.password ? findsNothing : findsOneWidget,
         );
 
-        // Disabled: sunken and not editable.
+        // Disabled: the same fill, greyed text and not editable.
         await pump(
           tester,
           SprintTextField(label: 'حقل', type: type, enabled: false),
         );
-        expect(fieldDecoration(tester).color, colors.surfaceSunken);
+        expect(fieldDecoration(tester).color, restingFill);
         expect(tester.widget<TextField>(find.byType(TextField)).enabled, false);
       });
     }
   });
 
-  testWidgets('password: the toggle shows a word with the icon, 48 high, and '
-      'the word is the spoken label (decision V3)', (tester) async {
+  testWidgets('password: the toggle is the eye alone, 48 high, and its action '
+      'is spoken', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(
       tester,
       const SprintTextField(label: 'كلمة السر', type: SprintTextFieldType.password),
     );
-    expect(find.text('إظهار'), findsOneWidget);
+    // The eye alone; its label is spoken (Osman, 2026-12-30).
+    expect(find.textContaining('إظهار'), findsNothing);
     expect(
       tester.getSize(find.byKey(SprintTextField.revealKey)).height,
       greaterThanOrEqualTo(48),
     );
-    expect(find.bySemanticsLabel('إظهار'), findsOneWidget);
+    expect(find.bySemanticsLabel('إظهار الباسورد'), findsOneWidget);
     expect(tester.widget<TextField>(find.byType(TextField)).obscureText, true);
 
     await tester.tap(find.byKey(SprintTextField.revealKey));
     await tester.pump();
-    expect(find.text('إخفاء'), findsOneWidget);
-    expect(find.bySemanticsLabel('إخفاء'), findsOneWidget);
+    expect(find.textContaining('إخفاء'), findsNothing);
+    expect(find.bySemanticsLabel('إخفاء الباسورد'), findsOneWidget);
     expect(tester.widget<TextField>(find.byType(TextField)).obscureText, false);
     handle.dispose();
   });
 
-  testWidgets('password toggle reads Show / Hide in English', (tester) async {
+  testWidgets('password toggle is spoken as Show / Hide password in English', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
     await pump(
       tester,
       const SprintTextField(label: 'Password', type: SprintTextFieldType.password),
       locale: const Locale('en'),
     );
-    expect(find.text('Show'), findsOneWidget);
+    expect(find.bySemanticsLabel('Show password'), findsOneWidget);
     await tester.tap(find.byKey(SprintTextField.revealKey));
     await tester.pump();
-    expect(find.text('Hide'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hide password'), findsOneWidget);
+    handle.dispose();
   });
 
   testWidgets('the password field sets no placeholder by default (U8)', (

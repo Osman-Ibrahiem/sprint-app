@@ -14,12 +14,15 @@ import '../../helpers/widget_harness.dart';
 /// keyboard focus.
 void main() {
   /// Families that paint their own fill (the row's container) are read there.
-  Color? ownFill(WidgetTester tester, Finder within) {
-    final c = tester.widget<Container>(
-      find.descendant(of: within, matching: find.byType(Container)).first,
-    );
-    return (c.decoration as BoxDecoration?)?.color;
-  }
+  /// A facility or a booking is its photo: hover lays a light veil over it.
+  Color? veil(WidgetTester tester, Finder within, Key key) => tester
+      .widget<ColoredBox>(
+        find.descendant(
+          of: within,
+          matching: find.byKey(key),
+        ),
+      )
+      .color;
 
   Color? fill(WidgetTester tester, Finder within) =>
       (tester
@@ -70,19 +73,28 @@ void main() {
     ),
     'settings row': () => Column(
       children: [
-        SettingsRow(label: 'اللغة', value: 'العربية', onTap: () {}),
-        SettingsRow(label: 'المظهر', value: 'فاتح', onTap: () {}),
+        SettingsRow(icon: PhosphorIconsRegular.globe, label: 'اللغة', value: 'العربية', onTap: () {}),
+        SettingsRow(icon: PhosphorIconsRegular.globe, label: 'المظهر', value: 'فاتح', onTap: () {}),
       ],
     ),
-    'booking row': () => BookingRow(
-      status: SprintStatus.confirmed,
-      facilityName: 'حمام السباحة',
-      notes: 'حارة 2',
-      dateLabel: 'الخميس 12 نوفمبر',
-      isToday: false,
-      code: 'SP-1042',
-      action: 'عرض التذكرة',
-      semanticLabel: 'حجز حمام السباحة',
+    'list row': () => RowCard.list(
+      children: [
+        ListRow(title: 'منى سالم', subtitle: 'طالبة', onTap: () {}),
+        ListRow(title: 'عمر خالد', subtitle: 'طالب', onTap: () {}),
+      ],
+    ),
+    'booking card': () => BookingCard.coming(
+      place: PlaceLook.pool,
+      name: 'حمام السباحة الأولمبي',
+      time: '6:00 – 8:00 م',
+      note: 'حارة 2 · مع كابتن أحمد سالم',
+      day: const BookingCardDay(
+        name: 'النهارده',
+        number: '12',
+        month: 'نوفمبر',
+        soon: true,
+      ),
+      semanticLabel: 'حجز',
       onTap: () {},
     ),
     'notification card': () => NotificationCard(
@@ -98,9 +110,7 @@ void main() {
       kind: FacilityKind.paid,
       name: 'حمام السباحة',
       owningUnit: 'كلية التربية الرياضية',
-      unitCount: 6,
-      tags: const [],
-      availability: AvailabilityLevel.plenty,
+      place: PlaceLook.pool,
       price: const FacilityPrice(amount: '120 ج.م'),
       onTap: () {},
     ),
@@ -118,28 +128,20 @@ void main() {
         form: NavigationForm.tabBar,
       ),
     ),
-    'rail item': () => SizedBox(
-      height: 400,
+    'top bar item': () => SizedBox(
+      width: 400,
       child: AppNavigation(
         destinations: navItems,
         selected: 0,
         onSelected: (_) {},
-        form: NavigationForm.rail,
+        form: NavigationForm.topBar,
       ),
     ),
-    'sidebar item': () => SizedBox(
-      height: 400,
-      child: AppNavigation(
-        destinations: navItems,
-        selected: 0,
-        onSelected: (_) {},
-        form: NavigationForm.sidebar,
-      ),
-    ),
-    'popover row': () => SprintPopover<String>(
+    'menu row': () => SprintMenu<String>(
+      label: 'اللغة',
       options: const [
-        PopoverOption(value: 'a', label: 'العربية', selected: true),
-        PopoverOption(value: 'b', label: 'English'),
+        SprintMenuOption(value: 'a', label: 'العربية', selected: true),
+        SprintMenuOption(value: 'b', label: 'English'),
       ],
       onSelected: (_) {},
     ),
@@ -162,7 +164,16 @@ void main() {
       );
       // The last pressable of the family (an unselected one where it matters).
       final target = find.byType(AdaptivePressable).last;
-      final read = name == 'booking row' ? ownFill : fill;
+      // The words of the top bar scroll in a narrow box.
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      final read = switch (name) {
+        'booking card' => (WidgetTester t, Finder f) =>
+            veil(t, f, BookingCard.veilKey),
+        'facility card' => (WidgetTester t, Finder f) =>
+            veil(t, f, FacilityCard.veilKey),
+        _ => fill,
+      };
       final resting = read(tester, target);
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);

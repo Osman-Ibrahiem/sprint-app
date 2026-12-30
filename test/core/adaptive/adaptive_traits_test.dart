@@ -21,22 +21,20 @@ void main() {
     return traits;
   }
 
-  testWidgets('Apple: fade, haptics, no tab-bar pill, no number shortcuts',
+  testWidgets('Apple: fade, haptics, no number shortcuts',
       (tester) async {
     final t = await traitsFor(tester, TargetPlatform.iOS);
     expect(t.pressFeedback, PressFeedback.fade);
     expect(t.hapticsOnSelect, isTrue);
-    expect(t.tabBarPill, isFalse);
     expect(t.numberShortcuts, isFalse);
     expect(t.keyboardFocusRing, isTrue);
   });
 
-  testWidgets('Android: ripple, haptics, pill allowed, no number shortcuts',
+  testWidgets('Android: ripple, haptics, no number shortcuts',
       (tester) async {
     final t = await traitsFor(tester, TargetPlatform.android);
     expect(t.pressFeedback, PressFeedback.ripple);
     expect(t.hapticsOnSelect, isTrue);
-    expect(t.tabBarPill, isTrue);
     expect(t.numberShortcuts, isFalse);
     expect(t.keyboardFocusRing, isTrue);
   });
@@ -45,7 +43,6 @@ void main() {
     final t = await traitsFor(tester, TargetPlatform.windows);
     expect(t.pressFeedback, PressFeedback.hover);
     expect(t.hapticsOnSelect, isFalse);
-    expect(t.tabBarPill, isFalse);
     expect(t.numberShortcuts, isTrue);
     expect(t.keyboardFocusRing, isTrue);
   });

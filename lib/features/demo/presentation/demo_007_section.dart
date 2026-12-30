@@ -62,7 +62,7 @@ class _Demo007SectionState extends ConsumerState<Demo007Section> {
             SprintButton(
               key: Demo007Section.reminderKey,
               label: l10n.demo007ShowReminder,
-              variant: SprintButtonVariant.secondary,
+              variant: SprintButtonVariant.surface,
               onPressed: () => _run(
                 (b) => ref.read(reminderSchedulerProvider).forceReminder(b.id),
               ),
@@ -70,7 +70,7 @@ class _Demo007SectionState extends ConsumerState<Demo007Section> {
             SprintButton(
               key: Demo007Section.adminCancelKey,
               label: l10n.demo007AdminCancel,
-              variant: SprintButtonVariant.secondary,
+              variant: SprintButtonVariant.surface,
               onPressed: () => _run((b) async {
                 // The super admin stands in for the facility (BR-32).
                 await ref.read(bookingRepositoryProvider).cancel(

@@ -53,7 +53,7 @@ void main() {
         .setType(FacilityType.gym);
     await tester.pumpAndSettle();
 
-    setWindow(tester, size: const Size(1000, 900));
+    setWindow(tester, size: const Size(1100, 900));
     await tester.pumpAndSettle();
     expect(find.byKey(FacilitiesScreen.listSlotKey), findsOneWidget);
     expect(find.byKey(FacilitiesScreen.detailsSlotKey), findsOneWidget);
@@ -73,7 +73,7 @@ void main() {
   testWidgets('tap at 1000px keeps the list; at 400px opens details alone', (
     tester,
   ) async {
-    await pumpSprintApp(tester, size: const Size(1000, 1800));
+    await pumpSprintApp(tester, size: const Size(1100, 1800));
     routerOf(tester).go('/facilities');
     await tester.pumpAndSettle();
     var card = find.byKey(FacilityListView.cardKey(SeedIds.poolFacility));

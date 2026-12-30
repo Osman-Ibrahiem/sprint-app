@@ -93,7 +93,7 @@ class _DemoCodeNoticeState extends ConsumerState<DemoCodeNotice> {
           SprintButton(
             key: DemoCodeNotice.dismissKey,
             label: l10n.demoNoticeDismiss,
-            variant: SprintButtonVariant.ghost,
+            variant: SprintButtonVariant.text,
             size: SprintButtonSize.sm,
             onPressed: () => setState(() => _dismissed = true),
           ),

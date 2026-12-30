@@ -122,7 +122,7 @@ class AccountCard extends ConsumerWidget {
           SprintButton(
             key: signOutKey,
             label: l10n.signOutConfirm,
-            variant: SprintButtonVariant.secondary,
+            variant: SprintButtonVariant.soft,
             onPressed: () => _confirmSignOut(context, ref),
           ),
         ],

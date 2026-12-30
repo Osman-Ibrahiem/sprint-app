@@ -132,7 +132,7 @@ class _TierRow extends StatelessWidget {
               Text(
                 value,
                 style: context.text.number.copyWith(
-                  color: yours ? colors.primary : colors.ink,
+                  color: yours ? colors.primaryInk : colors.ink,
                 ),
               ),
             ],

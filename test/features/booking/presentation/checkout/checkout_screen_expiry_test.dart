@@ -99,7 +99,7 @@ void main() {
     await env.advance(const Duration(minutes: 2));
     expect(find.text(ar.checkoutHoldRemaining('8:00')), findsOneWidget);
 
-    tester.view.physicalSize = const Size(1000, 900);
+    tester.view.physicalSize = const Size(1100, 900);
     await tester.pumpAndSettle();
     expect(find.text(ar.checkoutHoldRemaining('8:00')), findsOneWidget);
 

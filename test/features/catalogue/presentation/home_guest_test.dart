@@ -43,9 +43,9 @@ void main() {
         );
       }
 
-      // At most six featured cards.
+      // The five tiles of the mosaic.
       final cards = tester.widgetList<FacilityCard>(find.byType(FacilityCard));
-      expect(cards.length, lessThanOrEqualTo(6));
+      expect(cards.length, lessThanOrEqualTo(homeFeaturedLimit));
       expect(cards, isNotEmpty);
     },
   );
@@ -56,7 +56,7 @@ void main() {
     await pumpSprintApp(tester);
     final container = containerOf(tester);
     final content = container.read(homeContentProvider).value!;
-    expect(content.featured.length, lessThanOrEqualTo(6));
+    expect(content.featured.length, lessThanOrEqualTo(homeFeaturedLimit));
     for (var i = 0; i + 1 < content.featured.length; i++) {
       final a = content.featured[i];
       final b = content.featured[i + 1];
@@ -72,16 +72,16 @@ void main() {
     }
   });
 
-  testWidgets('a guest card shows both tiers', (tester) async {
+  testWidgets('a guest card shows the full price', (tester) async {
     await pumpSprintApp(tester);
-    final container = containerOf(tester);
-    final content = container.read(homeContentProvider).value!;
-    final pool = content.featured
-        .where((s) => s.facility.id == SeedIds.poolFacility)
-        .toList();
-    if (pool.isEmpty) return; // the pool may fall outside the six
-    expect(find.textContaining('20 ج.م'), findsWidgets);
-    expect(find.textContaining('40 ج.م'), findsWidgets);
+    final content = containerOf(tester).read(homeContentProvider).value!;
+    expect(
+      content.featured.map((s) => s.facility.id),
+      contains(SeedIds.poolFacility),
+    );
+    // Both tiers are on the facility's own page.
+    expect(find.text('40 ج.م'), findsWidgets);
+    expect(find.text('20 ج.م'), findsNothing);
   });
 
   testWidgets('tapping a type chip filters the list and opens it', (

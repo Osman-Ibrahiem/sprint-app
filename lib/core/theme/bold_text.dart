@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Bold Text (decision H1): under the system setting every text style goes up
-/// one weight step (400 to 500, 500 to 600, 600 to 700, 700 stays) instead of
+/// one weight step (400 to 500, 500 to 600, 600 to 700, 700 to 800, 800 stays) instead of
 /// Flutter's jump to bold. The app reads the setting once, here, and clears it
 /// below so `Text` does not bold again.
 class SprintBoldText extends InheritedWidget {
@@ -28,6 +28,7 @@ class SprintBoldText extends InheritedWidget {
     FontWeight.w400 => FontWeight.w500,
     FontWeight.w500 => FontWeight.w600,
     FontWeight.w600 => FontWeight.w700,
+    FontWeight.w700 => FontWeight.w800,
     _ => w,
   };
 

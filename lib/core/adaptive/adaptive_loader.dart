@@ -14,11 +14,21 @@ class AdaptiveLoader extends StatelessWidget {
   const AdaptiveLoader({
     required this.semanticLabel,
     this.size = SprintSize.iconLg,
+    this.color,
+    this.strokeWidth,
     super.key,
   });
 
   final String semanticLabel;
   final double size;
+
+  /// The colour of the content it stands in for, on a filled button for
+  /// example. By default the loader takes the platform's usual colour.
+  final Color? color;
+
+  /// The ring's thickness, thinner on a small loader. The platform's own when
+  /// null; Apple's indicator has no ring.
+  final double? strokeWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -36,15 +46,16 @@ class AdaptiveLoader extends StatelessWidget {
               ? (still
                     ? CupertinoActivityIndicator.partiallyRevealed(
                         radius: size / 2,
-                        color: colors.inkMuted,
+                        color: color ?? colors.inkMuted,
                         progress: SprintExtras.reducedMotionLoaderProgress,
                       )
                     : CupertinoActivityIndicator(
                         radius: size / 2,
-                        color: colors.inkMuted,
+                        color: color ?? colors.inkMuted,
                       ))
               : CircularProgressIndicator(
-                  color: colors.primary,
+                  color: color ?? colors.primary,
+                  strokeWidth: strokeWidth,
                   value: still
                       ? SprintExtras.reducedMotionLoaderProgress
                       : null,

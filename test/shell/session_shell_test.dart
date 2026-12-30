@@ -66,7 +66,7 @@ void main() {
   testWidgets('a verifier signing in gains Verification', (tester) async {
     await pumpSprintApp(
       tester,
-      size: const Size(1000, 800),
+      size: const Size(1100, 800),
       overrides: overrides,
     );
     await signIn(tester, '01000000007');
@@ -92,7 +92,7 @@ void main() {
   ) async {
     await pumpSprintApp(
       tester,
-      size: const Size(1000, 800),
+      size: const Size(1100, 800),
       overrides: overrides,
     );
     await signIn(tester, '01000000007');
@@ -103,6 +103,8 @@ void main() {
     // Sign out from Profile, through the confirmation.
     routerOf(tester).go('/profile');
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(AccountCard.signOutKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(AccountCard.signOutKey));
     await tester.pumpAndSettle();
     expect(find.text(ar.signOutTitle), findsOneWidget);
@@ -110,6 +112,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(containerOf(tester).read(currentSessionProvider).isGuest, isFalse);
 
+    await tester.ensureVisible(find.byKey(AccountCard.signOutKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(AccountCard.signOutKey));
     await tester.pumpAndSettle();
     await tester.tap(

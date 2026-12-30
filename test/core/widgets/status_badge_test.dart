@@ -6,6 +6,7 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/core/widgets/status_badge/status_badge.dart';
+import 'package:sprint/l10n/gen/app_localizations.dart';
 
 import '../../helpers/widget_harness.dart';
 
@@ -27,12 +28,16 @@ void main() {
         textScale: textScale,
       );
 
-  BoxDecoration decoration(WidgetTester tester) {
-    final container = tester.widget<Container>(
-      find.byKey(StatusBadge.containerKey),
-    );
-    return container.decoration! as BoxDecoration;
-  }
+  BoxDecoration decoration(WidgetTester tester) =>
+      tester
+              .widget<Container>(
+                find.descendant(
+                  of: find.byKey(StatusBadge.pillKey),
+                  matching: find.byType(Container),
+                ),
+              )
+              .decoration!
+          as BoxDecoration;
 
   final table = <SprintStatus, (String ar, String en, Color fg, Color bg)>{
     SprintStatus.confirmed: (
@@ -50,14 +55,14 @@ void main() {
     SprintStatus.cancelled: (
       'اتلغى',
       'Cancelled',
-      colors.danger,
-      colors.dangerSoft,
+      colors.ink,
+      colors.surfaceSunken,
     ),
     SprintStatus.attended: (
       'حضر',
       'Attended',
-      colors.onPrimarySoft,
-      colors.primarySoft,
+      colors.success,
+      colors.successSoft,
     ),
     SprintStatus.noShow: (
       'غاب',
@@ -74,8 +79,8 @@ void main() {
     SprintStatus.underReview: (
       'قيد المراجعة',
       'Under review',
-      colors.warning,
-      colors.warningSoft,
+      colors.ink,
+      colors.surfaceSunken,
     ),
     SprintStatus.verified: (
       'موثّق',
@@ -92,14 +97,14 @@ void main() {
     SprintStatus.open: (
       'مفتوح',
       'Open',
-      colors.warning,
-      colors.warningSoft,
+      colors.danger,
+      colors.dangerSoft,
     ),
     SprintStatus.inProgress: (
       'جاري',
       'In progress',
-      colors.onPrimarySoft,
-      colors.primarySoft,
+      colors.ink,
+      colors.surfaceSunken,
     ),
     SprintStatus.resolved: (
       'اتحل',
@@ -109,7 +114,7 @@ void main() {
     ),
   };
 
-  testWidgets('all twelve statuses show their word, icon and colours',
+  testWidgets('all twelve statuses show their word and colours, with no icon',
       (tester) async {
     expect(table.keys.toSet(), SprintStatus.values.toSet());
 
@@ -117,14 +122,12 @@ void main() {
         in table.entries) {
       await pump(tester, status);
       expect(find.text(ar), findsOneWidget, reason: status.name);
-      expect(find.byIcon(status.icon), findsOneWidget, reason: status.name);
+      expect(find.byType(Icon), findsNothing, reason: status.name);
 
       final box = decoration(tester);
       expect(box.color, bg, reason: '${status.name} background');
       final word = tester.widget<Text>(find.byKey(StatusBadge.wordKey));
       expect(word.style!.color, fg, reason: '${status.name} foreground');
-      final icon = tester.widget<Icon>(find.byIcon(status.icon));
-      expect(icon.color, fg, reason: '${status.name} icon');
 
       await pump(tester, status, locale: const Locale('en'));
       expect(find.text(en), findsOneWidget, reason: '${status.name} English');
@@ -148,24 +151,20 @@ void main() {
     }
   });
 
-  testWidgets('success and danger badges differ without colour', (tester) async {
-    await pump(tester, SprintStatus.confirmed);
-    expect(find.byIcon(SprintStatus.confirmed.icon), findsOneWidget);
-    expect(find.byIcon(SprintStatus.cancelled.icon), findsNothing);
-
-    await pump(tester, SprintStatus.cancelled);
-    expect(find.byIcon(SprintStatus.cancelled.icon), findsOneWidget);
-    expect(find.byIcon(SprintStatus.confirmed.icon), findsNothing);
-    expect(
-      SprintStatus.confirmed.icon,
-      isNot(SprintStatus.cancelled.icon),
-    );
+  test('no two statuses share a word, so colour is never the only signal', () {
+    for (final lang in ['ar', 'en']) {
+      final l10n = lookupAppLocalizations(Locale(lang));
+      expect(
+        {for (final s in SprintStatus.values) s.label(l10n)},
+        hasLength(SprintStatus.values.length),
+      );
+    }
   });
 
   testWidgets('the pill is 28 high with a full radius', (tester) async {
     await pump(tester, SprintStatus.confirmed);
     expect(
-      tester.getSize(find.byKey(StatusBadge.containerKey)).height,
+      tester.getSize(find.byKey(StatusBadge.pillKey)).height,
       SprintExtras.statusBadgeHeight,
     );
     expect(decoration(tester).borderRadius, SprintRadius.fullBorder);
@@ -202,7 +201,7 @@ void main() {
     handleEn.dispose();
   });
 
-  testWidgets('a status change swaps icon, word and colour together and is '
+  testWidgets('a status change swaps word and colour together and is '
       'announced', (tester) async {
     await pump(tester, SprintStatus.confirmed);
     expect(find.text('مؤكد'), findsOneWidget);
@@ -211,7 +210,6 @@ void main() {
     await pump(tester, SprintStatus.rejected);
     expect(find.text('مؤكد'), findsNothing);
     expect(find.text('مرفوض'), findsOneWidget);
-    expect(find.byIcon(SprintStatus.rejected.icon), findsOneWidget);
     expect(decoration(tester).color, colors.dangerSoft);
 
     final handle = tester.ensureSemantics();
