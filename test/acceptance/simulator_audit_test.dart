@@ -12,7 +12,7 @@ import 'package:sprint/core/theme/system_bars.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
-import 'package:sprint/core/widgets/sheet/sprint_sheet.dart';
+import 'package:sprint/core/widgets/menu/sprint_menu.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/features/auth/presentation/account_gate.dart';
 import 'package:sprint/features/booking/presentation/bookings/my_bookings_screen.dart';
@@ -307,17 +307,17 @@ void main() {
     expect(currentPath(t), AppPaths.profile);
   }, variant: phones);
 
-  testWidgets('no tab works while the language panel is open', (t) async {
+  testWidgets('no tab works while the language menu is open', (t) async {
     await pumpSprintApp(t);
     routerOf(t).go(AppPaths.profile);
     await t.pumpAndSettle();
     await t.tap(find.text(ar.languageTitle).first);
     await t.pumpAndSettle();
-    expect(find.byType(SprintSheet), findsOneWidget);
+    expect(find.byKey(SprintMenu.panelKey), findsOneWidget);
     expect(find.text(ar.navFacilities).hitTestable(), findsNothing);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
-    expect(find.byType(SprintSheet), findsNothing);
+    expect(find.byKey(SprintMenu.panelKey), findsNothing);
     expect(currentPath(t), AppPaths.profile);
   }, variant: phones);
 

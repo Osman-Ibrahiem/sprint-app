@@ -242,17 +242,17 @@ abstract final class SprintExtras {
   static const double mediumAccountColumn = 360;
   static const double wideDialogWidth = 400;
 
-  /// Popover README (decision K2): 260 wide at least, growing with its
-  /// longest label up to 380.
-  static const double popoverMinWidth = 260;
-  static const double popoverMaxWidth = 380;
+  /// Menu README: 180 to 270 wide, 6 around the rows, and the height of six
+  /// rows and a third of the seventh, so a longer menu shows that it scrolls.
+  static const double menuMinWidth = 180;
+  static const double menuMaxWidth = 270;
+  static const double menuPadding = 6;
+  static const double menuMaxHeight = 316;
 
-  /// The popover row's radio (Figma `Popover` 278:35507, decision K2): a 22
-  /// circle; selected is a `primary` ring 6 wide (its 10 centre shows the
-  /// panel through), unselected a `control-border` ring 2 wide.
-  static const double popoverRadioSize = choiceMarkSize;
-  static const double popoverRadioSelectedRing = 6;
-  static const double popoverRadioRing = 2;
+  /// A radio's ring: 6 wide when selected (its 10 centre shows the ground
+  /// through), 2 wide otherwise. A checkbox has the same 2 edge.
+  static const double radioSelectedRing = 6;
+  static const double radioRing = 2;
 
   static const double spacer32 = 32;
 
@@ -317,15 +317,4 @@ abstract final class SprintExtras {
   /// The app-wide text scale clamp: 300%, the iOS Dynamic Type accessibility
   /// sizes (decision H2).
   static const double maxTextScale = 3;
-
-  /// SprintSheet (Figma Sheet 460:38190, decision X16): the grabber is 36 by 5
-  /// on iOS and 32 by 4 on Android; the sheet opens at the medium detent,
-  /// drags to the large one, and closes below the minimum.
-  static const double sheetGrabberAppleWidth = 36;
-  static const double sheetGrabberAppleHeight = 5;
-  static const double sheetGrabberAndroidWidth = 32;
-  static const double sheetGrabberAndroidHeight = 4;
-  static const double sheetMediumDetent = 0.5;
-  static const double sheetLargeDetent = 0.9;
-  static const double sheetMinDetent = 0.25;
 }

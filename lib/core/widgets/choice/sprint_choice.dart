@@ -12,8 +12,7 @@ import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 /// `primary` ring 6 wide whose centre shows the ground through, unselected a
 /// `control-border` ring 2 wide, disabled a `line` ring, error a `danger`
 /// ring. The shape alone tells selected from not, so colour is never the only
-/// cue. Drawn without a target: rows (the popover, the Type menu) are the
-/// target themselves; use [SprintRadio] for a standalone control.
+/// cue. Drawn without a target; use [SprintRadio] for a standalone control.
 class SprintRadioMark extends StatelessWidget {
   const SprintRadioMark({
     required this.selected,
@@ -44,8 +43,8 @@ class SprintRadioMark extends StatelessWidget {
         border: Border.all(
           color: color,
           width: selected
-              ? SprintExtras.popoverRadioSelectedRing
-              : SprintExtras.popoverRadioRing,
+              ? SprintExtras.radioSelectedRing
+              : SprintExtras.radioRing,
         ),
       ),
     );
@@ -89,7 +88,7 @@ class SprintCheckboxMark extends StatelessWidget {
           color: edge,
           width: selected
               ? SprintStroke.hairline
-              : SprintExtras.popoverRadioRing,
+              : SprintExtras.radioRing,
         ),
       ),
       child: selected

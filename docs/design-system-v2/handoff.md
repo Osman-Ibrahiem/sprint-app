@@ -11,7 +11,7 @@
 | 1 | الوثائق: `CLAUDE.md` والـ constitution والـ BRD و `docs/decisions.md` | PR #45 |
 | 2 | الألوان والخط والزوايا والظلال | اتعملت على `design/ticket` |
 | 3 | اللوجو والأيقونة وألوان شاشة البداية | اتعملت مع خطوة 2، لأن البرق الليموني على البرتقاني مالوش معنى |
-| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`. الجاي: `Menu`، `ListRow`، `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
+| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`، `Menu`. الجاي: `ListRow`، `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
 | 5 | الشاشات المبنية فلو فلو: الهوم والمنشآت، الحجز، الدفع والتأكيد، حجوزاتي والإلغاء، الدخول والتوثيق، حسابي والإشعارات | |
 | 6 | القواعد الجديدة في الكود (جدول "الـ BRD" تحت)، كل واحدة مع شاشتها | |
 | 7 | feature 8 وطالع بيتبني على v2 على طول | |
@@ -40,6 +40,7 @@
 - **`FacilityCard`:** الصورة هي الكارت، بشكلين، ومعاه `PlacePhoto` و `FacilityMosaic`. الأماكن بقت أماكن أقرب ميعاد (`NextOpening`). تاجات الرياضة و"بمدرب" وعدد الأقسام اتشالت من الكارت زي الرسم. القايمة لسه جنبها صفحة المنشأة على الويب، والـ 3 أعمدة بتبان لما الشاشة نفسها تتنقل. ترتيب "أقرب ميعاد" والفلاتر المنسدلة مع شاشتهم.
 - **`AppNavigation`:** الـ rail والـ sidebar اتشالوا، والمقاس الواسع بيبدأ من 1024. الإشعارات مبقتش وجهة، والجرس في عنوان الشاشة، أو في الشريط على الويب الواسع. الشريط العايم على الويب بيتبع عرض النافذة: التابلت في المتصفح من 1024 بياخد شريط فوق.
 - **`SegmentedControl`:** كبسولة، والمختار بيتزحلق. العدد جنب "الجاية" اتشال زي الرسم، ومعاه `bookingsSegmentUpcomingPlain` و `bookingsSegmentUpcomingSpoken`. توكن جديد `shadow-segment`. باقي الأماكن المرسومة (سباحة حرة أو مع كابتن، ساعة أو ساعتين، النوع) بتيجي مع شاشاتها.
+- **`SprintMenu`:** بدل `SprintPopover` وبدل شيت الاختيار (`SprintSheet` و `showSprintPanel`)، والاتنين اتشالوا. شغالة في اللغة والمظهر، وسطر الحساب اللي بيفتحها سهمه لتحت (`SettingsRowType.menu`). الفلاتر والكابتن والحارة بتاخدها مع شاشاتها. شيت الاختيارات بتاع النظام (`showSprintSheet`: مصدر الصورة، "المزيد"، بوابة الحساب) لسه، ودوره مع `Dialog` والشاشات.
 - فرق مقصود: لون الضغطة بيتبدل على طول من غير الـ 120ms.
 
 ## الـ tokens اللي اتغير معناها
@@ -76,7 +77,7 @@
 | `BookingRow` | `BookingCard` |
 | `SettingsRow` | `ListRow` |
 | `SegmentedControl` | `Segmented` |
-| `SprintPopover` و `SprintSheet` | `Menu` على كل المقاسات |
+| `SprintPopover` و `SprintSheet` | `SprintMenu` على كل المقاسات |
 | `WideDialog` و `AdaptiveDialog` | `Dialog` واحد |
 | `NotificationBell` | على كل المقاسات، مش compact بس |
 | `AdaptiveAppBar` | مش مستخدم. `PhotoHeader` أو عنوان الصفحة |

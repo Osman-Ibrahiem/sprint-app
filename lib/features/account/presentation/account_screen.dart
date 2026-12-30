@@ -168,7 +168,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 Builder(
                   builder: (anchor) => SettingsRow(
                     label: l10n.languageTitle,
-                    type: SettingsRowType.value,
+                    type: SettingsRowType.menu,
                     value: locale.languageCode == 'ar'
                         ? l10n.languageAr
                         : l10n.languageEn,
@@ -179,7 +179,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 Builder(
                   builder: (anchor) => SettingsRow(
                     label: l10n.appearanceTitle,
-                    type: SettingsRowType.value,
+                    type: SettingsRowType.menu,
                     value: modeLabel,
                     icon: PhosphorIconsRegular.moon,
                     onTap: () => pickAppearance(anchor, ref),

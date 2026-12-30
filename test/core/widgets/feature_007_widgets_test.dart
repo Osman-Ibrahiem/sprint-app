@@ -8,7 +8,6 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
-import 'package:sprint/core/widgets/popover/popover.dart';
 import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
 import 'package:sprint/core/widgets/status_badge/status_badge.dart';
@@ -426,48 +425,6 @@ void main() {
         size: const Size(390, 800),
       );
       expect(tester.takeException(), isNull);
-    });
-  });
-
-  group('SprintPopover', () {
-    testWidgets('rows are 48 high, select returns the value, Escape closes', (
-      tester,
-    ) async {
-      String? chosen = 'unset';
-      await pumpWidgetUnder(
-        tester,
-        Builder(
-          builder: (context) => TextButton(
-            onPressed: () async {
-              chosen = await showSprintPopover<String>(
-                anchorContext: context,
-                options: const [
-                  PopoverOption(value: 'ar', label: 'العربية', selected: true),
-                  PopoverOption(value: 'en', label: 'English'),
-                ],
-              );
-            },
-            child: const Text('open'),
-          ),
-        ),
-      );
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(SprintPopover.panelKey), findsOneWidget);
-      expect(
-        tester.getSize(find.text('English')).height,
-        lessThanOrEqualTo(48),
-      );
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
-      expect(chosen, 'en');
-
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(find.byKey(SprintPopover.panelKey), findsNothing);
-      expect(chosen, isNull);
     });
   });
 

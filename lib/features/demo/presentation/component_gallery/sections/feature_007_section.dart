@@ -6,9 +6,9 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
 import 'package:sprint/core/widgets/booking_row/booking_row.dart';
+import 'package:sprint/core/widgets/menu/sprint_menu.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
-import 'package:sprint/core/widgets/popover/popover.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
 import 'package:sprint/core/widgets/settings_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
@@ -21,7 +21,7 @@ const double _frameWidth = SprintExtras.confirmationColumn;
 
 /// The feature 007 components with their states: bell, notification card,
 /// booking row (selected), segmented control, settings rows, avatar, banner
-/// tones, locked and search fields, dialog, popover and skeletons.
+/// tones, locked and search fields, dialog, menu and skeletons.
 class Feature007Section extends StatefulWidget {
   const Feature007Section({required this.l10n, super.key});
 
@@ -158,19 +158,38 @@ class _Feature007SectionState extends State<Feature007Section> {
           builder: (anchor) => SprintButton(
             label: l.gallery007OpenPopover,
             variant: SprintButtonVariant.surface,
-            onPressed: () => showSprintPopover<String>(
+            onPressed: () => showSprintMenu<String>(
               anchorContext: anchor,
+              label: l.languageTitle,
               options: [
-                PopoverOption(
+                SprintMenuOption(
                   value: 'ar',
                   label: l.gallery007SampleLanguageValue,
                   selected: true,
                 ),
-                // An unselected row, so the empty radio shows too (K2).
-                PopoverOption(value: 'en', label: l.languageEn),
+                SprintMenuOption(value: 'en', label: l.languageEn),
               ],
             ),
           ),
+        ),
+        // Notes at the end of the rows, and one that cannot be chosen.
+        SprintMenu<int>(
+          label: l.bookingUnitLabel,
+          options: [
+            SprintMenuOption(
+              value: 0,
+              label: l.gallery007SampleUpcoming,
+              note: l.gallery007SampleTime,
+              selected: true,
+            ),
+            SprintMenuOption(
+              value: 1,
+              label: l.gallery007SamplePast,
+              note: l.slotFull,
+              enabled: false,
+            ),
+          ],
+          onSelected: (_) {},
         ),
         const SizedBox(width: _frameWidth, child: ProfileCardSkeleton()),
         const SizedBox(width: _frameWidth, child: SettingsRowSkeleton()),

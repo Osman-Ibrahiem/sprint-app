@@ -135,10 +135,11 @@ void main() {
         form: NavigationForm.topBar,
       ),
     ),
-    'popover row': () => SprintPopover<String>(
+    'menu row': () => SprintMenu<String>(
+      label: 'اللغة',
       options: const [
-        PopoverOption(value: 'a', label: 'العربية', selected: true),
-        PopoverOption(value: 'b', label: 'English'),
+        SprintMenuOption(value: 'a', label: 'العربية', selected: true),
+        SprintMenuOption(value: 'b', label: 'English'),
       ],
       onSelected: (_) {},
     ),

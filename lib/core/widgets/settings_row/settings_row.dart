@@ -13,6 +13,9 @@ enum SettingsRowType {
   /// A label and the current value ("اللغة · العربية").
   value,
 
+  /// The same, opening a menu: the caret points down.
+  menu,
+
   /// A label and a mirrored chevron.
   navigation,
 
@@ -36,7 +39,7 @@ class SettingsRow extends StatelessWidget {
   final VoidCallback onTap;
   final SettingsRowType type;
 
-  /// The current value of a [SettingsRowType.value] row.
+  /// The current value of a [SettingsRowType.value] or `menu` row.
   final String? value;
 
   /// A leading icon (navigation and value rows); destructive rows draw the
@@ -98,7 +101,13 @@ class SettingsRow extends StatelessWidget {
                 ),
                 const SizedBox(width: SprintSpacing.space2),
               ],
-              if (!destructive)
+              if (type == SettingsRowType.menu)
+                SprintIcon(
+                  PhosphorIconsRegular.caretDown,
+                  size: SprintSize.iconMd,
+                  color: colors.inkMuted,
+                )
+              else if (!destructive)
                 DirectionalIcon(
                   PhosphorIconsRegular.caretRight,
                   size: SprintSize.iconMd,

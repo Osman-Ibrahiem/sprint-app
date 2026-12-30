@@ -21,16 +21,12 @@ class AdaptiveTraits {
     required this.hapticsOnSelect,
     required this.numberShortcuts,
     required this.keyboardFocusRing,
-    this.appleGrabber = false,
   });
 
   final PressFeedback pressFeedback;
   final bool hapticsOnSelect;
   final bool numberShortcuts;
   final bool keyboardFocusRing;
-
-  /// The sheet's grabber is the iOS size, 36 by 5 (Android: 32 by 4).
-  final bool appleGrabber;
 
   /// The trait table of the contract, bound to `adaptiveStyleOf` so widgets
   /// never name a platform (research R2).
@@ -41,7 +37,6 @@ class AdaptiveTraits {
             hapticsOnSelect: true,
             numberShortcuts: false,
             keyboardFocusRing: true,
-            appleGrabber: true,
           ),
         AdaptiveStyle.android => const AdaptiveTraits(
             pressFeedback: PressFeedback.ripple,
