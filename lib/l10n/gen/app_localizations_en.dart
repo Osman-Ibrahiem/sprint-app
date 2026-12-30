@@ -376,10 +376,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonBusy => 'Loading';
 
   @override
-  String get fieldShowPassword => 'Show';
+  String get fieldShowPassword => 'Show password';
 
   @override
-  String get fieldHidePassword => 'Hide';
+  String get fieldHidePassword => 'Hide password';
 
   @override
   String get codeEntryLabel => 'Confirmation code';
@@ -3028,4 +3028,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facilitiesSearchPlaceholder => 'Search a facility or a sport';
+
+  @override
+  String get slotFree => 'Open';
+
+  @override
+  String get slotTaken => 'Booked';
+
+  @override
+  String slotDiscount(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String dayWindowLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Booking opens $count days ahead',
+      one: 'Booking is open for today only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayLockedSpoken(String day, String number) {
+    return '$day $number, not open yet';
+  }
 }

@@ -431,8 +431,8 @@ class _SprintTextFieldState extends State<SprintTextField> {
     );
   }
 
-  /// The eye icon and its word, "إظهار" or "إخفاء" (decision V3): the word
-  /// is also the spoken label, and the whole control is a 48 target.
+  /// The eye alone, a 48 target; its spoken label says what it does (Osman,
+  /// 2026-12-30, in place of decision V3).
   Widget _revealToggle(
     BuildContext context,
     AppLocalizations l10n,
@@ -448,26 +448,17 @@ class _SprintTextFieldState extends State<SprintTextField> {
       // A step darker than the field's own grey.
       hoverColor: colors.primarySoftHover,
       pressedColor: colors.primarySoftPressed,
-      builder: (context, _) => Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: SprintSpacing.space2,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SprintIcon(
-              _revealed
-                  ? PhosphorIconsRegular.eyeSlash
-                  : PhosphorIconsRegular.eye,
-              size: SprintSize.iconMd,
-              color: colors.inkMuted,
-            ),
-            const SizedBox(width: SprintSpacing.space1),
-            Text(
-              word,
-              style: context.text.label.copyWith(color: colors.inkMuted),
-            ),
-          ],
+      borderRadius: SprintRadius.fullBorder,
+      builder: (context, _) => SizedBox.square(
+        dimension: SprintSize.controlHeightSm,
+        child: Center(
+          child: SprintIcon(
+            _revealed
+                ? PhosphorIconsRegular.eyeSlash
+                : PhosphorIconsRegular.eye,
+            size: SprintSize.iconMd,
+            color: colors.inkMuted,
+          ),
         ),
       ),
     );

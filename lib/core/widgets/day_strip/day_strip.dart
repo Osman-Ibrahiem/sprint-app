@@ -1,12 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
+import 'package:sprint/core/l10n/sprint_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
@@ -23,13 +24,21 @@ class DayStrip extends StatefulWidget {
     required this.today,
     required this.onSelected,
     this.selected,
+    this.lockedDays = 0,
     super.key,
-  }) : assert(days.length > 0);
+  }) : assert(days.length > 0),
+       assert(lockedDays >= 0);
 
   final List<DayStripDay> days;
   final DateTime today;
   final DateTime? selected;
   final ValueChanged<DayStripDay> onSelected;
+
+  /// How many of the days after the window to show, not open yet, under a line
+  /// that says how far ahead booking goes.
+  final int lockedDays;
+
+  static const lockedKey = ValueKey<String>('day-strip-locked');
 
   /// One day's whole item (its tail when selected), its circle and its name.
   static ValueKey<String> itemKey(DateTime d) =>
@@ -64,18 +73,17 @@ class DayStrip extends StatefulWidget {
     return fits ? full : short;
   }
 
-  /// The day's circle: 48 at least, growing with the date number so it stays a
+  /// The day's circle: `day-circle` at least, growing with the date number so it stays a
   /// circle at large text.
   static double circleDiameter(TextScaler scaler) {
     final number = SprintText.number;
     final line = scaler.scale(number.fontSize!) * number.height!;
-    // Figma: the number's line plus space-1 each side at large text (52 at
-    // 200%), never under `day-circle` (40).
+    // The number's line plus space-1 each side at large text (52 at 200%).
     return math.max(SprintSize.dayCircle, line + SprintSpacing.space1 * 2);
   }
 
-  /// The narrowest a day may be: 64, or its circle plus `space-2` each side
-  /// when large text makes the circle bigger.
+  /// The narrowest a day may be: a 48 target, or its circle plus `space-1`
+  /// each side when large text makes the circle bigger.
   static double minItemWidth(TextScaler scaler) => math.max(
     SprintExtras.dayItemMinWidth,
     circleDiameter(scaler) + SprintSpacing.space1 * 2,
@@ -103,12 +111,11 @@ class DayStrip extends StatefulWidget {
     return widest.ceilToDouble() + SprintSpacing.space1 * 2;
   }
 
-  /// Each day's width (decision "18 scroll cue"): when all [count] days fit at
-  /// [minWidth] they are spread evenly over the whole width (Osman,
-  /// 2026-11-26); otherwise the widest that shows
-  /// k whole days and half of the next, for the largest k with
-  /// (width - k·gap) / (k + 0.5) >= [minWidth]. The half day says the strip
-  /// scrolls.
+  /// Each day's width. When all [count] days fit at [minWidth] they share the
+  /// width, up to `dayItemMaxWidth` each, so they stay together on a wide
+  /// window; otherwise the widest that shows k whole days and half of the
+  /// next, for the largest k with (width - k·gap) / (k + 0.5) >= [minWidth].
+  /// The half day says the strip scrolls (decision "18 scroll cue").
   static double itemWidthFor({
     required double availableWidth,
     required int count,
@@ -116,8 +123,10 @@ class DayStrip extends StatefulWidget {
     double gap = SprintExtras.dayStripGap,
   }) {
     if (count * minWidth + (count - 1) * gap <= availableWidth) {
-      // All fit: spread evenly over the whole strip, no empty space after it.
-      return (availableWidth - (count - 1) * gap) / count;
+      return math.min(
+        (availableWidth - (count - 1) * gap) / count,
+        math.max(minWidth, SprintExtras.dayItemMaxWidth),
+      );
     }
     final k = ((availableWidth - minWidth / 2) / (minWidth + gap)).floor();
     if (k < 1) return minWidth;
@@ -249,6 +258,8 @@ class _DayStripState extends State<DayStrip> {
                 _isSameDay(day.date, widget.today)
                     ? l10n.dayTodayShort
                     : format.dayName(day.date, short: true),
+              for (var i = 1; i <= widget.lockedDays; i++)
+                format.dayName(_lockedDay(widget.days.last.date, i), short: true),
             ],
             style: _drawn(context, context.text.dayName),
             scaler: scaler.clamp(
@@ -257,14 +268,29 @@ class _DayStripState extends State<DayStrip> {
             direction: Directionality.of(context),
           ),
         );
-        final itemWidth = DayStrip.itemWidthFor(
-          availableWidth: constraints.maxWidth,
-          count: count,
-          minWidth: minWidth,
-        );
-        final allFit =
-            count * minWidth + (count - 1) * SprintExtras.dayStripGap <=
-            constraints.maxWidth;
+        // With a locked week: both weeks when they fit; else the open days,
+        // and a sliver of the locked ones to say that the strip scrolls.
+        final locked = widget.lockedDays;
+        final width = constraints.maxWidth;
+        final lockedGap = locked > 0 ? SprintExtras.dayLockedGap : 0.0;
+        final allFit = (count + locked) * minWidth + lockedGap <= width;
+        final openFit = count * minWidth <= width;
+        final itemWidth = allFit
+            ? DayStrip.itemWidthFor(
+                availableWidth: width - lockedGap,
+                count: count + locked,
+                minWidth: minWidth,
+              )
+            : DayStrip.itemWidthFor(
+                availableWidth: openFit && locked > 0
+                    ? math.max(
+                        count * minWidth,
+                        width - SprintExtras.dayLockedPeek,
+                      )
+                    : width,
+                count: count,
+                minWidth: minWidth,
+              );
         Widget item(int i) => _DayItem(
           key: _isSameDay(widget.days[i].date, chosen) ? _selectedKey : null,
           slotWidth: itemWidth,
@@ -279,37 +305,37 @@ class _DayStripState extends State<DayStrip> {
                   widget.onSelected(widget.days[i]);
                 },
         );
-        List<Widget> gapped(Widget Function(int i) slot) => [
-          for (var i = 0; i < count; i++) ...[
-            if (i > 0) const SizedBox(width: SprintExtras.dayStripGap),
-            slot(i),
+        final row = Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < count; i++)
+              SizedBox(
+                key: DayStrip.slotKey(widget.days[i].date),
+                width: itemWidth,
+                child: item(i),
+              ),
+            if (locked > 0) ...[
+              SizedBox(width: lockedGap),
+              _LockedDays(
+                key: DayStrip.lockedKey,
+                last: widget.days.last.date,
+                count: locked,
+                windowDays: count,
+                itemWidth: itemWidth,
+              ),
+            ],
           ],
-        ];
-
-        // All fit: spread over the whole width with nothing to scroll.
-        // Otherwise: a scrolling strip of whole days plus half of the next.
-        final strip = allFit
-            ? Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: gapped(
-                  (i) => Expanded(
-                    key: DayStrip.slotKey(widget.days[i].date),
-                    child: item(i),
-                  ),
-                ),
+        );
+        final strip = allFit || (openFit && locked == 0)
+            ? Align(
+                alignment: AlignmentDirectional.topStart,
+                heightFactor: 1,
+                child: row,
               )
             : SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: gapped(
-                    (i) => SizedBox(
-                      key: DayStrip.slotKey(widget.days[i].date),
-                      width: itemWidth,
-                      child: item(i),
-                    ),
-                  ),
-                ),
+                child: row,
               );
 
         return CallbackShortcuts(
@@ -336,19 +362,133 @@ class _DayStripState extends State<DayStrip> {
 TextStyle _drawn(BuildContext context, TextStyle style) =>
     DefaultTextStyle.of(context).style.merge(style);
 
-/// One day of the strip, v2 (decision 18 of refactor 000, approved
-/// 2026-11-24; Figma "DayItem v2"): the date number alone in a circle of at
-/// least 48, the day name under it and the availability dot under the name.
+/// The [i]th day after the [last] open one.
+DateTime _lockedDay(DateTime last, int i) =>
+    DateTime(last.year, last.month, last.day + i);
+
+/// The days after the booking window: numbers and names on one grey panel,
+/// under a lock and how far ahead booking goes. Nothing in it is pressed.
+class _LockedDays extends StatelessWidget {
+  const _LockedDays({
+    required this.last,
+    required this.count,
+    required this.windowDays,
+    required this.itemWidth,
+    super.key,
+  });
+
+  /// The last open day; the panel starts the day after it.
+  final DateTime last;
+  final int count;
+  final int windowDays;
+  final double itemWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
+    final format = SprintFormat.of(context);
+    final nameScaler = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: SprintExtras.navLabelMaxTextScale);
+    final nameStyle = context.text.dayName;
+
+    Widget day(DateTime date) {
+      final full = format.dayStripName(date);
+      return SizedBox(
+        width: itemWidth,
+        child: Semantics(
+          container: true,
+          label: l10n.dayLockedSpoken(full, format.number(date.day)),
+          child: ExcludeSemantics(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  format.number(date.day),
+                  style: context.text.number.copyWith(color: colors.inkMuted),
+                ),
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: SprintExtras.navLabelMaxTextScale,
+                  child: Text(
+                    DayStrip.fittingName(
+                      full: full,
+                      short: format.dayName(date, short: true),
+                      slotWidth: itemWidth,
+                      style: _drawn(context, nameStyle),
+                      scaler: nameScaler,
+                      direction: Directionality.of(context),
+                    ),
+                    textAlign: TextAlign.center,
+                    style: nameStyle.copyWith(color: colors.inkMuted),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: itemWidth * count,
+      constraints: const BoxConstraints(minHeight: SprintSize.dayHeight),
+      padding: const EdgeInsetsDirectional.symmetric(
+        vertical: SprintSpacing.space1,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceTrack,
+        borderRadius: SprintRadius.smBorder,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: SprintSpacing.space2,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SprintIcon(
+                  PhosphorIconsRegular.lock,
+                  size: SprintSize.iconSm,
+                  color: colors.inkMuted,
+                ),
+                const SizedBox(width: SprintSpacing.space1),
+                Flexible(
+                  child: Text(
+                    l10n.dayWindowLimit(windowDays),
+                    style: context.text.micro.copyWith(color: colors.inkMuted),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              for (var i = 1; i <= count; i++)
+                day(_lockedDay(last, i)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One day of the strip: a capsule with the date in a circle and the day name
+/// under it (DayStrip README).
 ///
-/// - Selected: a `primary` tail behind circle and name; the circle stays
-///   `surface` with the number in `primary`, the name and dot `on-primary`.
-/// - Today: a `primary` ring and the name in `primary`.
-/// - Closed: a dashed `control-border` circle, disabled text, no dot.
+/// - Selected: the capsule is `selected`, the circle `on-selected` with the
+///   number in `selected`.
+/// - Closed: a dashed `day-ring` circle and ink-muted text; not pressed.
+/// - Whether a day has places is spoken, and shown by its hours.
 ///
 /// Large text: the number scales fully (the circle grows with it); the name's
 /// scale stops at `navLabelMaxTextScale` (1.3) so the longest name
-/// ("الأربعاء", "النهارده") fits whole, and it keeps at least `space-2` on
-/// each side inside the tail, which may grow a little past the circle.
+/// ("الأربعاء", "النهارده") fits whole inside the capsule.
 class _DayItem extends StatelessWidget {
   const _DayItem({
     required this.slotWidth,
@@ -404,13 +544,9 @@ class _DayItem extends StatelessWidget {
     );
 
     final closed = day.isClosed;
-    final nameColor = selected
-        ? colors.onSelected
-        : isToday && !closed
-        ? colors.ink
-        : colors.inkMuted;
     // A closed day is information: ink-muted, never ink-disabled (X5); the
     // dashed circle is the cue.
+    final nameColor = selected ? colors.onSelected : colors.inkMuted;
     final numberColor = closed
         ? colors.inkMuted
         : selected
@@ -421,31 +557,26 @@ class _DayItem extends StatelessWidget {
     final number = context.text.number;
     final diameter = DayStrip.circleDiameter(MediaQuery.textScalerOf(context));
 
-    final ringColor = isToday && !closed
-        ? colors.ink
-        : colors.dayRing;
-    final ringWidth = isToday && !closed
-        ? SprintExtras.selectedBorderWidth
-        : SprintStroke.hairline;
-
     final Widget circle = SizedBox.square(
       key: DayStrip.circleKey(day.date),
       dimension: diameter,
-      // The closed day's dashes are drawn over its `surface` fill.
       child: CustomPaint(
         foregroundPainter: closed
             ? _DashedCirclePainter(
-                color: colors.controlBorder,
-                width: SprintStroke.hairline,
+                color: colors.dayRing,
+                width: SprintExtras.dayRingWidth,
               )
             : null,
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: selected ? colors.onSelected : colors.surface,
+            color: selected ? colors.onSelected : null,
             border: closed
                 ? null
-                : Border.all(color: ringColor, width: ringWidth),
+                : Border.all(
+                    color: selected ? colors.onSelected : colors.dayRing,
+                    width: SprintExtras.dayRingWidth,
+                  ),
           ),
           child: Center(
             child: Text(
@@ -470,9 +601,9 @@ class _DayItem extends StatelessWidget {
       builder: (context, _) => Container(
         key: DayStrip.itemKey(day.date),
         constraints: const BoxConstraints(
-          minHeight: SprintExtras.dayItemHeight,
+          minWidth: SprintSize.dayWidth,
+          minHeight: SprintSize.dayHeight,
         ),
-        // Figma: space-1 above the circle, space-2 under the dot.
         padding: const EdgeInsetsDirectional.only(
           start: SprintSpacing.space1,
           end: SprintSpacing.space1,
@@ -481,7 +612,6 @@ class _DayItem extends StatelessWidget {
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             circle,
             const SizedBox(height: SprintSpacing.space1),
@@ -494,19 +624,6 @@ class _DayItem extends StatelessWidget {
                 style: nameStyle.copyWith(color: nameColor),
               ),
             ),
-            const SizedBox(height: SprintSpacing.space1),
-            Container(
-              width: SprintExtras.dayDotSize,
-              height: SprintExtras.dayDotSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: closed || !day.hasAvailability
-                    ? Colors.transparent
-                    : selected
-                    ? colors.onSelected
-                    : colors.success,
-              ),
-            ),
           ],
         ),
       ),
@@ -514,7 +631,7 @@ class _DayItem extends StatelessWidget {
   }
 }
 
-/// The closed day's circle: a dashed `control-border` outline.
+/// The closed day's circle: a dashed `day-ring` outline.
 class _DashedCirclePainter extends CustomPainter {
   const _DashedCirclePainter({required this.color, required this.width});
 

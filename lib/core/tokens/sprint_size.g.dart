@@ -8,11 +8,11 @@ abstract final class SprintSize {
   static const double codeBoxHeight = 60.0;
   static const double fieldHeight = 50.0;
   static const double slotHeight = 56.0;
+  static const double slotHeightWide = 52.0;
+  static const double slotMinWidth = 72.0;
   static const double dayWidth = 47.0;
   static const double dayHeight = 74.0;
-  static const double dayCircle = 40.0;
-  static const double slotChipMinHeight = 56.0;
-  static const double slotChipMinWidth = 100.0;
+  static const double dayCircle = 39.0;
   static const double rowHeight = 60.0;
   static const double iconTile = 38.0;
   static const double iconSm = 18.0;

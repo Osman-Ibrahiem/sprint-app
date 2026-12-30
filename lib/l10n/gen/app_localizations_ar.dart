@@ -374,10 +374,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get buttonBusy => 'جاري التحميل';
 
   @override
-  String get fieldShowPassword => 'إظهار';
+  String get fieldShowPassword => 'إظهار الباسورد';
 
   @override
-  String get fieldHidePassword => 'إخفاء';
+  String get fieldHidePassword => 'إخفاء الباسورد';
 
   @override
   String get codeEntryLabel => 'كود التأكيد';
@@ -2997,4 +2997,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get facilitiesSearchPlaceholder => 'البحث عن منشأة أو رياضة';
+
+  @override
+  String get slotFree => 'فاضي';
+
+  @override
+  String get slotTaken => 'محجوز';
+
+  @override
+  String slotDiscount(int percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String dayWindowLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الحجز لحد $count أيام من النهارده',
+      two: 'الحجز لحد يومين من النهارده',
+      one: 'الحجز للنهارده بس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayLockedSpoken(String day, String number) {
+    return 'يوم $day $number، لسه ما فتحش';
+  }
 }

@@ -46,8 +46,8 @@ void main() {
               hoverColor: colors.primaryHover,
               borderRadius: BorderRadius.zero,
               builder: (context, state) => const SizedBox(
-                width: SprintSize.slotChipMinWidth,
-                height: SprintSize.slotChipMinHeight,
+                width: SprintSize.slotMinWidth,
+                height: SprintSize.slotHeight,
                 child: Text('chip', textDirection: TextDirection.rtl),
               ),
             ),
@@ -201,8 +201,8 @@ void main() {
               hoverColor: colors.primaryHover,
               borderRadius: BorderRadius.zero,
               builder: (context, state) => const SizedBox(
-                width: SprintSize.slotChipMinWidth,
-                height: SprintSize.slotChipMinHeight,
+                width: SprintSize.slotMinWidth,
+                height: SprintSize.slotHeight,
               ),
             ),
           ),
@@ -241,8 +241,8 @@ void main() {
               builder: (context, state) {
                 lastState = state;
                 return const SizedBox(
-                  width: SprintSize.slotChipMinWidth,
-                  height: SprintSize.slotChipMinHeight,
+                  width: SprintSize.slotMinWidth,
+                  height: SprintSize.slotHeight,
                 );
               },
             ),
@@ -277,8 +277,8 @@ void main() {
                 onTap: () {},
                 borderRadius: BorderRadius.zero,
                 builder: (context, state) => const SizedBox(
-                  width: SprintSize.slotChipMinWidth,
-                  height: SprintSize.slotChipMinHeight,
+                  width: SprintSize.slotMinWidth,
+                  height: SprintSize.slotHeight,
                 ),
               ),
             ),

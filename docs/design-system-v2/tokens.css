@@ -248,11 +248,11 @@
   --code-box-height: 60px;
   --field-height: 50px;
   --slot-height: 56px;
+  --slot-height-wide: 52px;
+  --slot-min-width: 72px;
   --day-width: 47px;
   --day-height: 74px;
-  --day-circle: 40px;
-  --slot-chip-min-height: 56px;
-  --slot-chip-min-width: 100px;
+  --day-circle: 39px;
   --row-height: 60px;
   --icon-tile: 38px;
   --icon-sm: 18px;

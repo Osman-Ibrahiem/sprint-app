@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// No description provided for @fieldShowPassword.
   ///
   /// In ar, this message translates to:
-  /// **'إظهار'**
+  /// **'إظهار الباسورد'**
   String get fieldShowPassword;
 
   /// No description provided for @fieldHidePassword.
   ///
   /// In ar, this message translates to:
-  /// **'إخفاء'**
+  /// **'إخفاء الباسورد'**
   String get fieldHidePassword;
 
   /// No description provided for @codeEntryLabel.
@@ -5045,6 +5045,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'البحث عن منشأة أو رياضة'**
   String get facilitiesSearchPlaceholder;
+
+  /// No description provided for @slotFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضي'**
+  String get slotFree;
+
+  /// No description provided for @slotTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز'**
+  String get slotTaken;
+
+  /// No description provided for @slotDiscount.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصم {percent}%'**
+  String slotDiscount(int percent);
+
+  /// No description provided for @dayWindowLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} other{الحجز لحد {count} أيام من النهارده}}'**
+  String dayWindowLimit(int count);
+
+  /// No description provided for @dayLockedSpoken.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {day} {number}، لسه ما فتحش'**
+  String dayLockedSpoken(String day, String number);
 }
 
 class _AppLocalizationsDelegate

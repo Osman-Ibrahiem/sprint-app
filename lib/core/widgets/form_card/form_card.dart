@@ -3,12 +3,17 @@ import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 
-/// The white card a form sits in. Fields are grey and have no border (TextField
-/// README), so they need it behind them to show.
+/// The white card behind grey controls that have no border: the fields of a
+/// form, the hours of a day. On the page itself they would not show.
 class FormCard extends StatelessWidget {
-  const FormCard({required this.child, super.key});
+  const FormCard({
+    required this.child,
+    this.padding = SprintSpacing.space4,
+    super.key,
+  });
 
   final Widget child;
+  final double padding;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +25,7 @@ class FormCard extends StatelessWidget {
         boxShadow: colors.shadowCard,
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
+        padding: EdgeInsetsDirectional.all(padding),
         child: child,
       ),
     );

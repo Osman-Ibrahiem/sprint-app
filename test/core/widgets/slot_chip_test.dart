@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
@@ -7,6 +9,8 @@ import 'package:sprint/core/adaptive/platform.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
+import 'package:sprint/core/widgets/place/place_material.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_chip.dart';
 import 'package:sprint/core/widgets/slot_chip/slot_state.dart';
 
@@ -25,8 +29,12 @@ void main() {
     SlotState state = SlotState.available,
     int? remaining = 5,
     num? price,
+    int? discountPercent,
+    PlaceLook? place,
     double textScale = 1,
     bool reduceMotion = true,
+    bool dark = false,
+    Size size = const Size(400, 800),
   }) => pumpWidgetUnderAndSettle(
     tester,
     SlotChip(
@@ -35,10 +43,14 @@ void main() {
       remaining: remaining,
       fewLeftThreshold: 2,
       price: price,
+      discountPercent: discountPercent,
+      place: place,
       onSelected: () => selected++,
     ),
     textScale: textScale,
     reduceMotion: reduceMotion,
+    dark: dark,
+    size: size,
   );
 
   Color? background(WidgetTester tester) {
@@ -48,31 +60,84 @@ void main() {
     return (box.decoration! as BoxDecoration).color;
   }
 
-  testWidgets('the five states use the README colours and words', (
-    tester,
-  ) async {
+  Text text(WidgetTester tester, String value) =>
+      tester.widget<Text>(find.text(value));
+
+  Border? edge(WidgetTester tester) =>
+      (tester
+                      .widget<AnimatedContainer>(find.byKey(SlotChip.visualKey))
+                      .foregroundDecoration!
+                  as BoxDecoration)
+              .border
+          as Border?;
+
+  const time = '6:00\u00A0م';
+
+  testWidgets('the states use the README colours and words', (tester) async {
     await pump(tester);
-    expect(background(tester), colors.surface);
-    expect(find.text('5 أماكن'), findsOneWidget);
+    expect(background(tester), colors.surfaceSunken);
+    expect(edge(tester), isNull);
+    expect(text(tester, '5 أماكن').style!.color, colors.inkMuted);
 
-    await pump(tester, state: SlotState.selected);
-    expect(background(tester), colors.selected);
-    expect(find.text('مختار'), findsOneWidget);
-
+    // Only the word is orange, not the time.
     await pump(tester, state: SlotState.fewLeft, remaining: 2);
     expect(background(tester), colors.surfaceSunken);
-    expect(
-      tester.widget<Text>(find.text('فاضل مكانين')).style!.color,
-      colors.warning,
-    );
+    expect(text(tester, time).style!.color, colors.ink);
+    expect(text(tester, 'فاضل مكانين').style!.color, colors.warning);
 
-    await pump(tester, state: SlotState.full, remaining: 0);
+    await pump(tester, discountPercent: 30);
     expect(background(tester), colors.surfaceSunken);
+    expect(text(tester, 'خصم 30%').style!.color, colors.success);
+
+    // Gone: no fill of its own, and the time crossed out.
+    await pump(tester, state: SlotState.full, remaining: 0);
+    expect(background(tester), isNull);
     expect(find.text('مكتمل'), findsOneWidget);
+    expect(text(tester, time).style!.decoration, TextDecoration.lineThrough);
 
     await pump(tester, state: SlotState.past, remaining: 0);
     expect(background(tester), isNull);
     expect(find.text('فات'), findsOneWidget);
+    expect(text(tester, time).style!.decoration, isNull);
+  });
+
+  testWidgets('a chosen hour keeps its word and takes the material of its '
+      'place, in white; the hours between look the same', (tester) async {
+    for (final state in [SlotState.selected, SlotState.inRange]) {
+      for (final place in PlaceLook.values) {
+        await pump(tester, state: state, place: place);
+        expect(
+          tester.widget<PlaceMaterial>(find.byType(PlaceMaterial)).place,
+          place,
+        );
+        expect(text(tester, time).style!.color, colors.onPhotoLight);
+        expect(text(tester, '5 أماكن').style!.color, colors.onPhotoLight);
+        expect(find.text('مختار'), findsNothing);
+        expect(edge(tester), isNull);
+      }
+    }
+    await pump(tester, state: SlotState.selected, remaining: 1);
+    expect(find.byType(PlaceMaterial), findsNothing);
+    expect(background(tester), colors.selected);
+    expect(text(tester, 'فاضل 1').style!.color, colors.onSelected);
+  });
+
+  testWidgets('in Dark the chosen hour has a line round it as well, because '
+      'the materials are close to the dark card', (tester) async {
+    await pump(
+      tester,
+      state: SlotState.selected,
+      place: PlaceLook.gym,
+      dark: true,
+    );
+    expect(edge(tester)!.top.color, SprintColors.dark.selected);
+    expect(text(tester, time).style!.color, SprintColors.dark.onPhotoLight);
+  });
+
+  testWidgets('every material is bundled', (tester) async {
+    for (final place in PlaceLook.values) {
+      expect(File(place.material).existsSync(), isTrue, reason: place.name);
+    }
   });
 
   testWidgets('a shared unit shows its count; an exclusive one shows no '
@@ -82,6 +147,10 @@ void main() {
 
     await pump(tester, remaining: null);
     expect(find.textContaining('أماكن'), findsNothing);
+    expect(find.text('فاضي'), findsOneWidget);
+
+    await pump(tester, state: SlotState.full, remaining: null);
+    expect(find.text('محجوز'), findsOneWidget);
   });
 
   testWidgets('the Arabic few-left forms 1, 2 and 5', (tester) async {
@@ -95,11 +164,17 @@ void main() {
     }
   });
 
-  testWidgets('at least 56 x 100', (tester) async {
-    await pump(tester);
-    final size = tester.getSize(find.byKey(SlotChip.visualKey));
-    expect(size.height, greaterThanOrEqualTo(SprintSize.slotChipMinHeight));
-    expect(size.width, greaterThanOrEqualTo(SprintSize.slotChipMinWidth));
+  testWidgets('56 high on a phone and 52 from the medium class, 72 wide at '
+      'least', (tester) async {
+    for (final (width, height) in [
+      (400.0, SprintSize.slotHeight),
+      (800.0, SprintSize.slotHeightWide),
+    ]) {
+      await pump(tester, size: Size(width, 800));
+      final size = tester.getSize(find.byKey(SlotChip.visualKey));
+      expect(size.height, height);
+      expect(size.width, greaterThanOrEqualTo(SprintSize.slotMinWidth));
+    }
   });
 
   testWidgets('full and past ignore presses', (tester) async {
@@ -119,21 +194,10 @@ void main() {
     expect(semantics.label, contains('120 ج.م'));
   });
 
-  testWidgets('in-range is tinted primary-soft and carries its word', (
+  testWidgets('an hour between the two ends is spoken as part of the range', (
     tester,
   ) async {
-    await pumpWidgetUnderAndSettle(
-      tester,
-      SlotChip(
-        start: start,
-        state: SlotState.inRange,
-        remaining: 5,
-        fewLeftThreshold: 2,
-        onSelected: () {},
-      ),
-    );
-    expect(background(tester), colors.primarySoft);
-    expect(find.text('ضمن النطاق'), findsOneWidget);
+    await pump(tester, state: SlotState.inRange);
     expect(
       tester.getSemantics(find.byType(SlotChip)).label,
       contains('ضمن النطاق'),
@@ -202,7 +266,7 @@ void main() {
       'duration-base, and announces it', (tester) async {
     await pump(tester, reduceMotion: false);
     final switcher = tester.widget<AnimatedSwitcher>(
-      find.byType(AnimatedSwitcher),
+      find.byKey(SlotChip.wordKey),
     );
     expect(switcher.duration, SprintMotion.durationBase);
     final box = tester.widget<AnimatedContainer>(
@@ -240,7 +304,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       tester.getSize(find.byKey(SlotChip.visualKey)).height,
-      greaterThanOrEqualTo(SprintSize.slotChipMinHeight),
+      greaterThanOrEqualTo(SprintSize.slotHeight),
     );
   });
 
@@ -261,10 +325,10 @@ void main() {
                 .decoration!
             as BoxDecoration;
     final expected = {
-      SlotState.available: (colors.surfaceSunken, colors.primarySoftHover),
+      SlotState.available: (colors.primarySoftHover, colors.primarySoftPressed),
       SlotState.selected: (colors.selectedHover, colors.selectedPressed),
       SlotState.fewLeft: (colors.primarySoftHover, colors.primarySoftPressed),
-      SlotState.inRange: (colors.primarySoftHover, colors.primarySoftPressed),
+      SlotState.inRange: (colors.selectedHover, colors.selectedPressed),
     };
     for (final MapEntry(key: st, value: (hover, pressed)) in expected.entries) {
       await pumpWidgetUnderAndSettle(
@@ -291,21 +355,6 @@ void main() {
       await mouse.moveTo(Offset.zero);
       await tester.pumpAndSettle();
     }
-    // A hovered available chip has a darker edge, so it is not the full look.
-    await pumpWidgetUnderAndSettle(
-      tester,
-      SlotChip(
-        start: start,
-        state: SlotState.available,
-        remaining: 5,
-        fewLeftThreshold: 2,
-        onSelected: () {},
-      ),
-      style: AdaptiveStyle.desktop,
-    );
-    await mouse.moveTo(tester.getCenter(find.byType(SlotChip)));
-    await tester.pumpAndSettle();
-    expect((deco().border! as Border).top.color, colors.inkMuted);
   });
 
   testWidgets('full and past have no hover and past text is ink-muted (X5)', (

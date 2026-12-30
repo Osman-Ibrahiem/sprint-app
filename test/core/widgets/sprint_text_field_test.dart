@@ -367,12 +367,13 @@ void main() {
       tester,
       const SprintTextField(label: 'كلمة السر', type: SprintTextFieldType.password),
     );
-    expect(find.text('إظهار'), findsOneWidget);
+    // The eye alone; its label is spoken (Osman, 2026-12-30).
+    expect(find.textContaining('إظهار'), findsNothing);
     expect(
       tester.getSize(find.byKey(SprintTextField.revealKey)).height,
       greaterThanOrEqualTo(48),
     );
-    expect(find.bySemanticsLabel('إظهار'), findsOneWidget);
+    expect(find.bySemanticsLabel('إظهار الباسورد'), findsOneWidget);
     expect(tester.widget<TextField>(find.byType(TextField)).obscureText, true);
 
     await tester.tap(find.byKey(SprintTextField.revealKey));

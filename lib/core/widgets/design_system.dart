@@ -7,6 +7,8 @@ export 'app_navigation/nav_destination.dart';
 export 'day_strip/day_strip.dart';
 export 'day_strip/day_strip_day.dart';
 export 'option_group.dart';
+export 'place/place_look.dart';
+export 'place/place_material.dart';
 export 'slot_chip/slot_chip.dart';
 export 'slot_chip/slot_state.dart';
 export 'sprint_button/sprint_button.dart';

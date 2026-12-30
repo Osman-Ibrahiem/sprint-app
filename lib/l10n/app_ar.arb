@@ -174,8 +174,8 @@
   },
   "buttonDisabledSuffix": "، غير متاح",
   "buttonBusy": "جاري التحميل",
-  "fieldShowPassword": "إظهار",
-  "fieldHidePassword": "إخفاء",
+  "fieldShowPassword": "إظهار الباسورد",
+  "fieldHidePassword": "إخفاء الباسورد",
   "codeEntryLabel": "كود التأكيد",
   "codeBoxEmpty": "الخانة {index} من {count}، فاضية",
   "@codeBoxEmpty": {
@@ -1844,5 +1844,34 @@
   },
   "bookingDetailsRefundedRow": "المسترد",
   "bookingDetailsRefundWay": "الفلوس بترجع على نفس وسيلة الدفع",
-  "facilitiesSearchPlaceholder": "البحث عن منشأة أو رياضة"
+  "facilitiesSearchPlaceholder": "البحث عن منشأة أو رياضة",
+  "slotFree": "فاضي",
+  "slotTaken": "محجوز",
+  "slotDiscount": "خصم {percent}%",
+  "@slotDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dayWindowLimit": "{count, plural, =1{الحجز للنهارده بس} =2{الحجز لحد يومين من النهارده} other{الحجز لحد {count} أيام من النهارده}}",
+  "@dayWindowLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayLockedSpoken": "يوم {day} {number}، لسه ما فتحش",
+  "@dayLockedSpoken": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

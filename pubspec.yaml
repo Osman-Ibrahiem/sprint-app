@@ -92,6 +92,7 @@ flutter:
     - docs/design-system-v2/logo/svg/sprint-tile.svg
     - docs/design-system-v2/logo/svg/sprint-tile-dark.svg
     - assets/demo/
+    - assets/materials/
 
   fonts:
     - family: Cairo

@@ -34,15 +34,17 @@ abstract final class SprintExtras {
   /// The old day pill height (64), still the unit of a few skeletons.
   static const double dayPillHeight = 64;
 
-  /// DayStrip, compact week (decision "18 compact week", Figma 2026-11-27):
-  /// the day item is 82 high at 100% text: space-1, the 40 circle
-  /// (`day-circle`), space-1, the 16 name line, space-1, the 6 dot, space-2.
-  /// It grows with large text (about 99 at 200%). The schedule's loading
-  /// skeleton uses it too.
-  static const double dayItemHeight = 82;
+  /// DayStrip: the ring round the date (README: 1.5).
+  static const double dayRingWidth = 1.5;
 
-  /// The availability dot under the day name (Figma: 6).
-  static const double dayDotSize = 6;
+  /// DayStrip: a day never spreads wider than this, so the days stay together
+  /// on a wide window (Osman, 2026-12-29).
+  static const double dayItemMaxWidth = 64;
+
+  /// Between the open days and the week that is not open yet, and how much of
+  /// that week shows on a phone to say that the strip scrolls.
+  static const double dayLockedGap = 6;
+  static const double dayLockedPeek = 12;
 
   /// The confirmation code: between two boxes, and around the perforation in
   /// the middle.
@@ -52,6 +54,15 @@ abstract final class SprintExtras {
   /// The narrowest day item: the tap target, `control-height` (48); at large
   /// text the circle plus `space-1` on each side.
   static const double dayItemMinWidth = SprintSize.controlHeight;
+
+  /// The place's material behind the chosen hour: drawn 420 wide from a 500
+  /// picture, and it drifts once over 16 seconds.
+  static const double materialPixelScale = 500 / 420;
+  static const Duration materialDrift = Duration(seconds: 16);
+
+  /// How much the place's colour darkens its material on hover and press.
+  static const double materialHoverShade = 0.2;
+  static const double materialPressedShade = 0.4;
 
   /// No gap between day items (compact week); the selected capsule's own
   /// `space-1` padding separates it from its neighbours.

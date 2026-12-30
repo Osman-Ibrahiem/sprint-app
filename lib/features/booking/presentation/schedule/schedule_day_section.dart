@@ -30,6 +30,8 @@ class ScheduleDaySection extends StatelessWidget {
         ),
     ],
     today: today,
+    // The week after the window, shown but not open yet.
+    lockedDays: DateTime.daysPerWeek,
     selected: selected,
     onSelected: (d) => onSelected(d.date),
   );

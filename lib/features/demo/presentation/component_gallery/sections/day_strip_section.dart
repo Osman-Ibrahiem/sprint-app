@@ -50,6 +50,7 @@ class _DayStripSectionState extends State<DayStripSection> {
         DayStrip(
           days: _days,
           today: _today,
+          lockedDays: DateTime.daysPerWeek,
           selected: _selected,
           onSelected: (day) => setState(() => _selected = day.date),
         ),

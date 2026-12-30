@@ -170,8 +170,8 @@
   },
   "buttonDisabledSuffix": ", unavailable",
   "buttonBusy": "Loading",
-  "fieldShowPassword": "Show",
-  "fieldHidePassword": "Hide",
+  "fieldShowPassword": "Show password",
+  "fieldHidePassword": "Hide password",
   "codeEntryLabel": "Confirmation code",
   "codeBoxEmpty": "Box {index} of {count}, empty",
   "@codeBoxEmpty": {
@@ -1840,5 +1840,34 @@
   },
   "bookingDetailsRefundedRow": "Refunded",
   "bookingDetailsRefundWay": "The money goes back to the same payment method",
-  "facilitiesSearchPlaceholder": "Search a facility or a sport"
+  "facilitiesSearchPlaceholder": "Search a facility or a sport",
+  "slotFree": "Open",
+  "slotTaken": "Booked",
+  "slotDiscount": "{percent}% off",
+  "@slotDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dayWindowLimit": "{count, plural, =1{Booking is open for today only} other{Booking opens {count} days ahead}}",
+  "@dayWindowLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayLockedSpoken": "{day} {number}, not open yet",
+  "@dayLockedSpoken": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }
