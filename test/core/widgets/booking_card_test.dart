@@ -137,7 +137,12 @@ void main() {
     tester,
   ) async {
     for (final card in [coming(selected: true), over(selected: true)]) {
-      await pumpWidgetUnderAndSettle(tester, wide(card));
+      // The test font is much wider than Cairo.
+      await pumpWidgetUnderAndSettle(
+        tester,
+        wide(card, 560),
+        size: const Size(600, 800),
+      );
       final frame = tester.getRect(find.byKey(BookingCard.selectedKey));
       final box = tester.getRect(find.byType(BookingCard));
       expect(box.height, SprintExtras.bookingCardHeight);
