@@ -50,8 +50,8 @@ enum PlaceLook {
         PlaceLook.pool =>
           across
               ? (at: const Alignment(-1, -0.55), zoom: 1.45, flip: true)
-              // The swimmer as far from the title as the photo allows.
-              : (at: const Alignment(1, -1), zoom: 1, flip: false),
+              // The swimmer stays clear of the title on a phone.
+              : (at: const Alignment(1, -1), zoom: 1.2, flip: false),
         PlaceLook.tennis =>
           across
               ? (at: const Alignment(-0.2, -0.3), zoom: 1.2, flip: false)
