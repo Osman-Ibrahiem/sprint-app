@@ -5,7 +5,6 @@ import 'package:sprint/core/widgets/day_strip/day_strip.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip_day.dart';
 import 'package:sprint/core/widgets/list_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
-import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 
 import '../../helpers/no_truncation.dart';
 import '../../helpers/widget_harness.dart';
