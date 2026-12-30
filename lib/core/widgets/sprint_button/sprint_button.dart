@@ -3,6 +3,7 @@ import 'package:sprint/core/adaptive/adaptive_loader.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/directional_icon.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
+import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
@@ -102,11 +103,16 @@ class SprintButton extends StatelessWidget {
 
     // Loading keeps the button's own label; the loader takes the place of
     // the icon, so the width does not change (decision X13). With no icon the
-    // loader sits over the start padding instead.
+    // loader sits in the start padding instead, beside the label.
+    final md = size == SprintButtonSize.md;
+    final sidePadding = md ? SprintSpacing.space5 : SprintSpacing.space4;
     final loader = AdaptiveLoader(
       semanticLabel: loadingLabel ?? l10n.buttonBusy,
-      size: SprintSize.iconSm,
+      size: icon == null
+          ? sidePadding - SprintExtras.buttonLoaderGap * 2
+          : SprintSize.iconSm,
       color: foreground,
+      strokeWidth: SprintExtras.buttonLoaderStroke,
     );
     Widget iconWidget() => DirectionalIcon(
       icon!.icon,
@@ -121,7 +127,6 @@ class SprintButton extends StatelessWidget {
     final leading = atStart ? (busy ? _slot(loader) : iconWidget()) : null;
     final trailing = atEnd ? (busy ? _slot(loader) : iconWidget()) : null;
 
-    final md = size == SprintButtonSize.md;
     // The thumb-sized button of the phone: the main action, and whatever is
     // stacked with it at full width.
     final tall =
@@ -166,40 +171,41 @@ class SprintButton extends StatelessWidget {
         constraints: BoxConstraints(minHeight: height),
         child: Padding(
           padding: EdgeInsetsDirectional.symmetric(
-            horizontal: md ? SprintSpacing.space5 : SprintSpacing.space4,
+            horizontal: sidePadding,
             vertical: md ? SprintSpacing.space2 : SprintSpacing.space1,
           ),
-          child: Stack(
-            fit: StackFit.passthrough,
-            alignment: AlignmentDirectional.center,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (busy && icon == null)
-                PositionedDirectional(
-                  start: SprintSpacing.space1 / 2,
-                  child: loader,
-                ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (leading != null) ...[
-                    leading,
-                    const SizedBox(width: SprintSpacing.space2),
-                  ],
-                  Flexible(
-                    child: Text(
+              if (leading != null) ...[
+                leading,
+                const SizedBox(width: SprintSpacing.space2),
+              ],
+              Flexible(
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Text(
                       label,
                       style: (md ? context.text.button : context.text.label)
                           .copyWith(color: foreground),
                       textAlign: TextAlign.center,
                     ),
-                  ),
-                  if (trailing != null) ...[
-                    const SizedBox(width: SprintSpacing.space2),
-                    trailing,
+                    if (busy && icon == null)
+                      PositionedDirectional(
+                        start: SprintExtras.buttonLoaderGap - sidePadding,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(child: loader),
+                      ),
                   ],
-                ],
+                ),
               ),
+              if (trailing != null) ...[
+                const SizedBox(width: SprintSpacing.space2),
+                trailing,
+              ],
             ],
           ),
         ),

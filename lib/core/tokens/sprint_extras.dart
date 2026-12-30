@@ -26,6 +26,11 @@ abstract final class SprintExtras {
   /// three-quarter ring, so the busy state stays visible without motion.
   static const double reducedMotionLoaderProgress = 0.75;
 
+  /// A busy button with no icon shows its loader in the start padding, this
+  /// far from the label and from the edge.
+  static const double buttonLoaderGap = 3;
+  static const double buttonLoaderStroke = 2;
+
   /// The old day pill height (64), still the unit of a few skeletons.
   static const double dayPillHeight = 64;
 

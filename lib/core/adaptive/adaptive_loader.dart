@@ -15,6 +15,7 @@ class AdaptiveLoader extends StatelessWidget {
     required this.semanticLabel,
     this.size = SprintSize.iconLg,
     this.color,
+    this.strokeWidth,
     super.key,
   });
 
@@ -24,6 +25,10 @@ class AdaptiveLoader extends StatelessWidget {
   /// The colour of the content it stands in for, on a filled button for
   /// example. By default the loader takes the platform's usual colour.
   final Color? color;
+
+  /// The ring's thickness, thinner on a small loader. The platform's own when
+  /// null; Apple's indicator has no ring.
+  final double? strokeWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +55,7 @@ class AdaptiveLoader extends StatelessWidget {
                       ))
               : CircularProgressIndicator(
                   color: color ?? colors.primary,
+                  strokeWidth: strokeWidth,
                   value: still
                       ? SprintExtras.reducedMotionLoaderProgress
                       : null,

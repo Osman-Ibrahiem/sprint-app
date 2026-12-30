@@ -355,6 +355,30 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('the loader stands beside the label, inside the button', (
+    tester,
+  ) async {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      for (final size in SprintButtonSize.values) {
+        await pump(
+          tester,
+          SprintButton(
+            label: 'سبرنت',
+            size: size,
+            loading: true,
+            onPressed: () {},
+          ),
+          locale: locale,
+        );
+        final loader = tester.getRect(find.byType(AdaptiveLoader));
+        final button = tester.getRect(find.byKey(SprintButton.visualKey));
+        expect(loader.overlaps(tester.getRect(find.text('سبرنت'))), isFalse);
+        expect(button.left, lessThan(loader.left));
+        expect(button.right, greaterThan(loader.right));
+      }
+    }
+  });
+
   testWidgets('disabled keeps the label and announces it unavailable', (
     tester,
   ) async {
