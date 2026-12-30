@@ -69,7 +69,7 @@ class DayStrip extends StatefulWidget {
   static double circleDiameter(TextScaler scaler) {
     final number = SprintText.number;
     final line = scaler.scale(number.fontSize!) * number.height!;
-    // Figma: the number's line plus space-1 each side at large text (56 at
+    // Figma: the number's line plus space-1 each side at large text (52 at
     // 200%), never under `day-circle` (40).
     return math.max(SprintSize.dayCircle, line + SprintSpacing.space1 * 2);
   }
@@ -250,7 +250,7 @@ class _DayStripState extends State<DayStrip> {
                     ? l10n.dayTodayShort
                     : format.dayName(day.date, short: true),
             ],
-            style: _drawn(context, context.text.micro),
+            style: _drawn(context, context.text.dayName),
             scaler: scaler.clamp(
               maxScaleFactor: SprintExtras.navLabelMaxTextScale,
             ),
@@ -378,7 +378,7 @@ class _DayItem extends StatelessWidget {
         day.date.month == today.month &&
         day.date.day == today.day;
 
-    final nameStyle = context.text.micro;
+    final nameStyle = context.text.dayName;
     final nameScaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: SprintExtras.navLabelMaxTextScale);
     // Today: "النهارده" when it fits, else "اليوم" (compact week).

@@ -8,33 +8,26 @@
 
 | # | الخطوة | الحالة |
 | --- | --- | --- |
-| 1 | الوثائق: `CLAUDE.md` والـ constitution والـ BRD و `docs/decisions.md` | في PR الـ branch `docs/design-ticket` |
-| 2 | الألوان والخط (التفاصيل تحت) | الجاية |
-| 3 | اللوجو والأيقونة وألوان شاشة البداية | |
-| 4 | المكونات بالترتيب: `Button`، `TextField`، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`. وبعدهم `Segmented`، `Menu`، `ListRow`، `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
+| 1 | الوثائق: `CLAUDE.md` والـ constitution والـ BRD و `docs/decisions.md` | PR #45 |
+| 2 | الألوان والخط والزوايا والظلال | اتعملت على `design/ticket` |
+| 3 | اللوجو والأيقونة وألوان شاشة البداية | اتعملت مع خطوة 2، لأن البرق الليموني على البرتقاني مالوش معنى |
+| 4 | المكونات بالترتيب (الجاية): `Button`، `TextField`، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`. وبعدهم `Segmented`، `Menu`، `ListRow`، `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
 | 5 | الشاشات المبنية فلو فلو: الهوم والمنشآت، الحجز، الدفع والتأكيد، حجوزاتي والإلغاء، الدخول والتوثيق، حسابي والإشعارات | |
 | 6 | القواعد الجديدة في الكود (جدول "الـ BRD" تحت)، كل واحدة مع شاشتها | |
 | 7 | feature 8 وطالع بيتبني على v2 على طول | |
 
-في الخطوات 2 لـ 5 التطبيق هيبقى نص قديم ونص جديد، والديمو اللي د. سارة بتفتحه بيتنشر من `develop`. فالأحسن الخطوات تتجمع على branch واحد طويل (`design/ticket`)، وكل PR يدخل عليه، ويدخل `develop` لما فلو الحاجز يكمل. *(اقتراح من كلود، محتاج كلمة عثمان.)*
+**الـ branch:** التحويل كله على `design/ticket` (PR #46، draft)، وبيدخل `develop` لما فلو الحاجز يكمل، عشان لينك الديمو ما يبقاش نص قديم ونص جديد. عثمان وافق 30 ديسمبر 2026.
 
-## خطوة 2: الألوان والخط
+## خطوة 2 و 3: اللي اتعمل
 
-1. `git mv docs/design-system docs/design-system-v1`، و `git mv docs/design-system-v2 docs/design-system`. قبلها اتساب v1 في مكانه، لأن الحاجات دي بتقرا منه بالاسم:
-   - `tool/gen_tokens.dart` (المصدر، ومكان `tokens.css`).
-   - `test/core/tokens/tokens_drift_test.dart` و `test/web/splash_test.dart`.
-   - اللوجو القديم: `pubspec.yaml` و `lib/core/splash/sprint_splash.dart` و `lib/core/widgets/sprint_logo/sprint_logo.dart`. مساراتهم بتبقى `docs/design-system-v1/logo/` لحد خطوة 3.
-   - تعليقات في `web/index.html` و `android/app/src/main/res/`.
-   - `canvas/` و `screens/` مش في git، فبيتنقلوا مع الفولدر على جهاز عثمان بـ `mv`.
-2. `fonts/Cairo-ExtraBold.ttf` لـ `assets/fonts/`، ووزن 800 في `pubspec.yaml`. من غيره `tokens_drift_test` بيقع.
-3. `dart run tool/gen_tokens.dart`. الملف بنفس الشكل الأخير (`highContrast` و `blur` و `opacity` و `stroke`)، وكل أسماء v1 موجودة ما عدا `volt` و `volt-hover` و `volt-pressed` و `on-volt`.
-4. اللي بيستخدم `volt` في الكود: `booking_row.dart`، `booking_ticket.dart`، `facility_card.dart`، `slot_chip.dart`، `sprint_theme.dart`، `sprint_extras.dart`، `token_gallery.dart`، `sprint_logo.dart`، `sprint_splash.dart`. البديل المؤقت لحد ما كل مكون ييجي دوره: `surface-sunken` بنص `warning` لـ "فاضل"، و `selected` بنص `on-selected` لشريط ميعاد التذكرة.
-5. `primary` كنص أو أيقونة بيبقى `primary-ink`. ده أكتر تعديل متكرر، لأن `primary` ثابت في الـ Dark ومش بيتقري كنص (3.4:1).
-6. الاختبارات اللي بتتغير، ومعاها السبب في الـ PR:
-   - `token_contrast_test.dart`: أزواج `primary` كنص تبقى `primary-ink`، وأزواج `volt` تتشال، والقيم المتقاسة بتاعة C1 و C2 تتحدّث، ويتضاف: `on-selected` على `selected`، و `on-badge` على `badge`، و `ink-muted` على `surface-track` و `row-selected`.
-   - `slot_chip_test`، `booking_ticket_test`، `facility_card_test`، `sprint_button_test`، `sprint_logo_test`، `splash_test`، `source_scan_test`: فيهم `volt`.
+- `tool/gen_tokens.dart` والاختبارات بيقروا من `docs/design-system-v2/`. الفولدر ما اتنقلش مكان v1، عشان `canvas/` و `screens/` مش في git. v1 بقى مرجع بس، ومفيش كود بيقرا منه.
+- `volt` اتشال من كل مكان. مؤقتًا لحد ما كل مكون ييجي دوره: "فاضل" كلمة `warning` على `surface-sunken`، وشريط ميعاد التذكرة وتاريخ النهارده `selected`، وتاج العرض `success`.
+- أي حاجة مختارة بقت `selected`، والبرتقاني كنص `primary-ink`. فيه اختبار في `source_scan_test` بيمنع `primary` كنص.
+- اليوم المقفول نصه `ink-muted` (قرار X5، والكود كان لسه `ink-disabled`).
+- شاشة البداية: العلامة الجديدة أبيض على `primary`، والخطوط البيضا مكان الليموني. تصميم جديد ليها لسه مش مرسوم.
+- أيقونة macOS اتعملت من أيقونة iOS بنفس مقاس وزوايا القديمة.
 
-الأزواج دي كلها متقاسة على `tokens.json` بنفس حدود الاختبار، في الثيمين ومع زيادة التباين، وعدّت. المتقاس حساب، مش تشغيل للاختبار نفسه.
+**مقاسات متسابة على القديم لحد خطوة مكونها:** `bp-expanded` (840، وبتبقى 1024 مع التنقل)، `blur-bar` (10، وبتبقى 30 مع التنقل)، `day-circle` (40، وبتبقى 39)، `slot-chip-min-width` (100، وبتبقى 72)، `control-height-sm` (36، وبتبقى 44). مكتوب جنب كل واحدة في `tokens.json`.
 
 ## الـ tokens اللي اتغير معناها
 

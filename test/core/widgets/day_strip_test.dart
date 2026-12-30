@@ -302,8 +302,8 @@ void main() {
     });
   });
 
-  testWidgets('200%: circle 56 (line + space-1 each side), capsule 64 '
-      'around it, item about 103 high (Figma compact week)', (tester) async {
+  testWidgets('200%: circle 52 (line + space-1 each side), capsule 60 '
+      'around it, item about 99 high', (tester) async {
     final sun = DateTime(2026, 11, 15);
     await pump(
       tester,
@@ -314,12 +314,12 @@ void main() {
     );
     expect(
       tester.getSize(find.byKey(DayStrip.circleKey(sun))),
-      const Size.square(56),
+      const Size.square(52),
     );
-    expect(DayStrip.minItemWidth(const TextScaler.linear(2)), 64);
+    expect(DayStrip.minItemWidth(const TextScaler.linear(2)), closeTo(60, 1e-6));
     final item = tester.getSize(find.byKey(DayStrip.itemKey(sun)));
-    expect(item.width, 64);
-    expect(item.height, closeTo(103, 0.5));
+    expect(item.width, closeTo(60, 0.01));
+    expect(item.height, closeTo(98.8, 0.5));
   });
 
   testWidgets('358, seven days: every day shows its full name (ar)', (

@@ -195,13 +195,13 @@ void main() {
     });
   }
 
-  testWidgets('a wrapped label makes a 72 row, the radio centred, at least '
+  testWidgets('a wrapped label makes a 70 row, the radio centred, at least '
       'space-3 from the label', (tester) async {
     await open(tester, options: long);
     final row = tester.getRect(find.byKey(SprintPopover.rowKey(0)));
     final radio = tester.getRect(find.byKey(SprintPopover.radioKey(0)));
     final label = tester.getRect(find.text(long.first.label));
-    expect(row.height, 72);
+    expect(row.height, 70);
     expect(radio.center.dy, closeTo(row.center.dy, 0.01));
     expect(
       label.left - radio.right,

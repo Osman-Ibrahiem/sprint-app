@@ -15,8 +15,7 @@ Sync Impact Report
   - ✅ .specify/templates/*: no edit needed
   - ✅ CLAUDE.md, docs/decisions.md and docs/BRD.md: updated in the same pull request
   - ✅ .claude/skills/design-check/SKILL.md: marked paused
-- Deferred TODOs: the code still runs on the v1 tokens until step 2 of
-  docs/design-system-v2/handoff.md; design-check needs a rewrite for the canvas
+- Deferred TODOs: design-check needs a rewrite for the canvas
 -->
 # Sprint (سبرنت) Constitution
 
@@ -24,8 +23,8 @@ Sync Impact Report
 
 ### I. The Repository Is the Source of Truth
 `docs/` wins over the design canvas, over Figma and over the claude.ai artifacts. The design
-system is `docs/design-system-v2/`; `docs/design-system/` (v1) only feeds the generated code until
-the move in `docs/design-system-v2/handoff.md` replaces it. Any change to requirements, tokens or
+system is `docs/design-system-v2/`; `docs/design-system/` (v1) is kept for reference until the move
+in `docs/design-system-v2/handoff.md` ends. Any change to requirements, tokens or
 components lands in this repository first, through a pull request; the canvas and Flutter follow.
 Every spec cites the BRD
 IDs it covers (`US-xx`, `FR-xx`, `BR-xx`). A decision recorded in `docs/decisions.md` MUST NOT be

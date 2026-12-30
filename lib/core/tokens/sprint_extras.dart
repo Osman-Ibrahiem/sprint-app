@@ -32,7 +32,7 @@ abstract final class SprintExtras {
   /// DayStrip, compact week (decision "18 compact week", Figma 2026-11-27):
   /// the day item is 82 high at 100% text: space-1, the 40 circle
   /// (`day-circle`), space-1, the 16 name line, space-1, the 6 dot, space-2.
-  /// It grows with large text (about 103 at 200%). The schedule's loading
+  /// It grows with large text (about 99 at 200%). The schedule's loading
   /// skeleton uses it too.
   static const double dayItemHeight = 82;
 

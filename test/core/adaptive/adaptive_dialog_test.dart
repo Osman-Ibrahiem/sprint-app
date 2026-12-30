@@ -196,8 +196,10 @@ void main() {
     expect(find.byType(CupertinoAlertDialog), findsNothing);
     final del = tester.getTopLeft(find.text('حذف'));
     final cancel = tester.getTopLeft(find.text('تراجع'));
-    // Safe first in reading order (to the right in RTL), destructive last.
-    expect(del.dx, lessThan(cancel.dx));
+    // Safe first in reading order (above, or to the right in RTL),
+    // destructive last.
+    expect(del.dy > cancel.dy || del.dx < cancel.dx, isTrue);
+    expect(del.dy, greaterThanOrEqualTo(cancel.dy));
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(find.byType(WideDialog), findsNothing);

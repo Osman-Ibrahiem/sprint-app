@@ -95,7 +95,7 @@ abstract final class SprintTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
-        titleTextStyle: SprintText.title.copyWith(color: c.ink),
+        titleTextStyle: SprintText.dialogTitle.copyWith(color: c.ink),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(

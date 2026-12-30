@@ -9,7 +9,9 @@
 | `android/play-store-512.png` | صورة الأيقونة في Play Console |
 | `web/icons` و `web/favicon.png` | `web/` |
 | `windows/app_icon.ico` | `windows/runner/resources/app_icon.ico` |
-| `svg` | الأصل، لأي مقاس تاني |
+| `svg/sprint-tile*` | اللوجو جوه مربع مدوّر، لشريط الويب |
+| `svg/sprint-mark-*` | العلامة لوحدها: `clay` على الخلفيات العادية، و `white` على البرتقاني |
+| `svg/sprint-icon*` | الأصل، لأي مقاس تاني |
 
 الألوان: خلفية `#C2441D` والرسم أبيض. الـ Dark خلفية `#0D1416` والرسم `#E2592C`.
 

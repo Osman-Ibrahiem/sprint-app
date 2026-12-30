@@ -57,7 +57,7 @@ void main() {
   }
 
   for (final dark in [false, true]) {
-    testWidgets('surface-raised, radius-xl top corners, shadow-sheet '
+    testWidgets('surface-raised, radius-xl top corners, shadow-nav '
         '(${dark ? 'dark' : 'light'})', (tester) async {
       final colors = dark ? SprintColors.dark : SprintColors.light;
       await open(tester, dark: dark);
@@ -69,7 +69,7 @@ void main() {
         deco.borderRadius,
         const BorderRadius.vertical(top: SprintRadius.xlRadius),
       );
-      expect(deco.boxShadow, colors.shadowSheet);
+      expect(deco.boxShadow, colors.shadowNav);
     });
   }
 

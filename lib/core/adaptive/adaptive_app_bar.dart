@@ -69,7 +69,7 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
       );
     }
     return AppBar(
-      title: Text(title, style: SprintText.title.copyWith(color: colors.ink)),
+      title: Text(title, style: SprintText.dialogTitle.copyWith(color: colors.ink)),
       centerTitle: false,
       leading: leading,
       automaticallyImplyLeading: leading == null,
@@ -122,7 +122,7 @@ class AdaptiveSliverAppBar extends StatelessWidget {
     }
     return SliverAppBar(
       pinned: true,
-      title: Text(title, style: SprintText.title.copyWith(color: colors.ink)),
+      title: Text(title, style: SprintText.dialogTitle.copyWith(color: colors.ink)),
       centerTitle: false,
       leading: leading,
       automaticallyImplyLeading: leading == null,
