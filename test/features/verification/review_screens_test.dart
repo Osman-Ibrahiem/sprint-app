@@ -72,10 +72,8 @@ void main() {
       find.descendant(of: pe, matching: find.text(ar.verifRevWaitDays(1))),
       findsOneWidget,
     );
-    expect(
-      find.descendant(of: pe, matching: find.text(ar.verifRevPricing)),
-      findsOneWidget,
-    );
+    // The same for every request, so it is said once under them.
+    expect(find.text(ar.verifRevPricing), findsOneWidget);
     // The full national ID never shows in the list (FR-033).
     expect(find.textContaining('30003030300033'), findsNothing);
   });

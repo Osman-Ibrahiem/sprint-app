@@ -6,11 +6,13 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/banner/banner.dart';
 import 'package:sprint/core/widgets/booking_row/booking_row.dart';
+import 'package:sprint/core/widgets/list_row/list_row.dart';
+import 'package:sprint/core/widgets/list_row/row_card.dart';
+import 'package:sprint/core/widgets/list_row/settings_row.dart';
 import 'package:sprint/core/widgets/menu/sprint_menu.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
-import 'package:sprint/core/widgets/settings_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
@@ -93,20 +95,43 @@ class _Feature007SectionState extends State<Feature007Section> {
         ),
         SizedBox(
           width: _frameWidth,
-          child: Column(
+          child: RowCard.settings(
             children: [
               SettingsRow(
+                icon: PhosphorIconsRegular.globe,
                 label: l.gallery007SampleLanguage,
                 value: l.gallery007SampleLanguageValue,
-                type: SettingsRowType.value,
+                opensMenu: true,
                 onTap: () {},
               ),
-              SettingsRow(label: l.gallery007SampleLanguage, onTap: () {}),
               SettingsRow(
-                label: l.gallery007SampleSignOut,
-                type: SettingsRowType.destructive,
+                icon: PhosphorIconsRegular.user,
+                label: l.gallery007SampleName,
+                selected: true,
                 onTap: () {},
               ),
+              SettingsRow(
+                icon: PhosphorIconsRegular.signOut,
+                mirrorIcon: true,
+                label: l.gallery007SampleSignOut,
+                danger: true,
+                onTap: () {},
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          width: _frameWidth,
+          child: RowCard.list(
+            children: [
+              for (final selected in [true, false])
+                ListRow(
+                  title: l.gallery007SampleName,
+                  subtitle: l.gallery007SampleBody,
+                  note: l.gallery007SampleTime,
+                  selected: selected,
+                  onTap: () {},
+                ),
             ],
           ),
         ),

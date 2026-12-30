@@ -11,7 +11,7 @@
 | 1 | الوثائق: `CLAUDE.md` والـ constitution والـ BRD و `docs/decisions.md` | PR #45 |
 | 2 | الألوان والخط والزوايا والظلال | اتعملت على `design/ticket` |
 | 3 | اللوجو والأيقونة وألوان شاشة البداية | اتعملت مع خطوة 2، لأن البرق الليموني على البرتقاني مالوش معنى |
-| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`، `Menu`. الجاي: `ListRow`، `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
+| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`، `Menu`، `ListRow`. الجاي: `PhotoHeader`، `BookingCard`، `NotificationBell`، `Dialog` | |
 | 5 | الشاشات المبنية فلو فلو: الهوم والمنشآت، الحجز، الدفع والتأكيد، حجوزاتي والإلغاء، الدخول والتوثيق، حسابي والإشعارات | |
 | 6 | القواعد الجديدة في الكود (جدول "الـ BRD" تحت)، كل واحدة مع شاشتها | |
 | 7 | feature 8 وطالع بيتبني على v2 على طول | |
@@ -41,6 +41,7 @@
 - **`AppNavigation`:** الـ rail والـ sidebar اتشالوا، والمقاس الواسع بيبدأ من 1024. الإشعارات مبقتش وجهة، والجرس في عنوان الشاشة، أو في الشريط على الويب الواسع. الشريط العايم على الويب بيتبع عرض النافذة: التابلت في المتصفح من 1024 بياخد شريط فوق.
 - **`SegmentedControl`:** كبسولة، والمختار بيتزحلق. العدد جنب "الجاية" اتشال زي الرسم، ومعاه `bookingsSegmentUpcomingPlain` و `bookingsSegmentUpcomingSpoken`. توكن جديد `shadow-segment`. باقي الأماكن المرسومة (سباحة حرة أو مع كابتن، ساعة أو ساعتين، النوع) بتيجي مع شاشاتها.
 - **`SprintMenu`:** بدل `SprintPopover` وبدل شيت الاختيار (`SprintSheet` و `showSprintPanel`)، والاتنين اتشالوا. شغالة في اللغة والمظهر، وسطر الحساب اللي بيفتحها سهمه لتحت (`SettingsRowType.menu`). الفلاتر والكابتن والحارة بتاخدها مع شاشاتها. شيت الاختيارات بتاع النظام (`showSprintSheet`: مصدر الصورة، "المزيد"، بوابة الحساب) لسه، ودوره مع `Dialog` والشاشات.
+- **`RowCard` و `SettingsRow` و `ListRow`:** سطور "حسابي" بالمربع الرمادي، وتسجيل الخروج مش أحمر. قايمة طلبات التوثيق بقت كارت واحد بسطور، وجملة السعر الداخلي بقت مرة واحدة تحته بدل ما تتكرر في كل طلب. `SettingsRowType` اتشال.
 - فرق مقصود: لون الضغطة بيتبدل على طول من غير الـ 120ms.
 
 ## الـ tokens اللي اتغير معناها
@@ -75,7 +76,7 @@
 | `FacilityCard` | صورة كاملة بدل كارت، وشكلين: موزاييك وبالعرض |
 | `DayStrip` | كبسولة، 7 مفتوحين و7 مقفولين، ومن غير نقطة التوفر |
 | `BookingRow` | `BookingCard` |
-| `SettingsRow` | `ListRow` |
+| `SettingsRow` | `SettingsRow` جوه `RowCard.settings`، ومعاه `ListRow` جوه `RowCard.list` |
 | `SegmentedControl` | `Segmented` |
 | `SprintPopover` و `SprintSheet` | `SprintMenu` على كل المقاسات |
 | `WideDialog` و `AdaptiveDialog` | `Dialog` واحد |

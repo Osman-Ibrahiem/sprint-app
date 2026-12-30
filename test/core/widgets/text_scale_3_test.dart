@@ -26,7 +26,18 @@ void main() {
       icon: PhosphorIconsRegular.swimmingPool,
       onTap: () {},
     ),
+    'ListRow': RowCard.list(
+      children: [
+        ListRow(
+          title: 'مريم عادل عبد الرحمن',
+          subtitle: 'عضو تدريس · كلية التربية الرياضية',
+          note: 'مستني من 3 ساعات',
+          onTap: () {},
+        ),
+      ],
+    ),
     'SettingsRow': SettingsRow(
+      icon: PhosphorIconsRegular.bell,
       label: 'إشعارات الحجوزات والتذكيرات',
       value: 'العربية',
       onTap: () {},

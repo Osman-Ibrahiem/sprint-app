@@ -14,7 +14,6 @@ import 'package:sprint/core/widgets/status_badge/status_badge.dart';
 import 'package:sprint/core/widgets/notification_bell/notification_bell.dart';
 import 'package:sprint/core/widgets/notification_card/notification_card.dart';
 import 'package:sprint/core/widgets/segmented_control/segmented_control.dart';
-import 'package:sprint/core/widgets/settings_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/core/motion/skeleton.dart';
@@ -251,35 +250,7 @@ void main() {
     });
   });
 
-  group('SettingsRow and Avatar', () {
-    testWidgets('rows are at least 52 high and tap', (tester) async {
-      var taps = 0;
-      await pumpWidgetUnder(
-        tester,
-        Column(
-          children: [
-            SettingsRow(label: 'اللغة', value: 'العربية', onTap: () => taps++),
-            SettingsRow(
-              label: 'تسجيل الخروج',
-              type: SettingsRowType.destructive,
-              onTap: () => taps++,
-            ),
-          ],
-        ),
-      );
-      for (final r in tester.widgetList<SettingsRow>(
-        find.byType(SettingsRow),
-      )) {
-        expect(
-          tester.getSize(find.byWidget(r)).height,
-          greaterThanOrEqualTo(52),
-        );
-      }
-      await tester.tap(find.text('اللغة'));
-      await tester.tap(find.text('تسجيل الخروج'));
-      expect(taps, 2);
-    });
-
+  group('Avatar', () {
     testWidgets('avatar: initial without a photo, photo with bytes', (
       tester,
     ) async {
@@ -495,7 +466,7 @@ void main() {
       const Column(children: [ProfileCardSkeleton(), SettingsRowSkeleton()]),
     );
     expect(tester.getSize(find.byKey(ProfileCardSkeleton.key0)).height, 140);
-    expect(tester.getSize(find.byKey(SettingsRowSkeleton.key0)).height, 52);
+    expect(tester.getSize(find.byKey(SettingsRowSkeleton.key0)).height, 60);
   });
 
   testWidgets('M3: the ticket shows a past status once, not twice', (t) async {

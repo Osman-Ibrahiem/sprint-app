@@ -16,7 +16,8 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/avatar/avatar.dart';
 import 'package:sprint/core/widgets/content_column/content_column.dart';
-import 'package:sprint/core/widgets/settings_row/settings_row.dart';
+import 'package:sprint/core/widgets/list_row/row_card.dart';
+import 'package:sprint/core/widgets/list_row/settings_row.dart';
 import 'package:sprint/core/window/bottom_clearance.dart';
 import 'package:sprint/features/account/presentation/pickers.dart';
 import 'package:sprint/features/account/presentation/sign_out_flow.dart';
@@ -60,14 +61,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       ThemeMode.light => l10n.appearanceLight,
       ThemeMode.dark => l10n.appearanceDark,
     };
-
-    Widget card(List<Widget> rows) => Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: SprintRadius.lgBorder,
-      ),
-      child: Column(children: rows),
-    );
 
     final photo = user?.avatarId == null
         ? null
@@ -157,64 +150,68 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 VerificationSlot(session: session, showNationalId: false),
                 const SizedBox(height: SprintSpacing.space4),
               ],
-              card([
-                if (user != null)
+              RowCard.settings(
+                children: [
+                  if (user != null) ...[
+                    SettingsRow(
+                      key: AccountScreen.personalKey,
+                      label: l10n.accountPersonalData,
+                      icon: PhosphorIconsRegular.user,
+                      onTap: () => context.go(AppPaths.profileEdit),
+                    ),
+                    SettingsRow(
+                      key: AccountScreen.notificationsKey,
+                      label: l10n.accountNotifications,
+                      value: permission == NotificationPermission.granted
+                          ? l10n.accountNotificationsOn
+                          : l10n.accountNotificationsOff,
+                      icon: PhosphorIconsRegular.bell,
+                      onTap: () async {
+                        await askNotificationPermission(context, ref);
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ],
+                  Builder(
+                    builder: (anchor) => SettingsRow(
+                      label: l10n.languageTitle,
+                      value: locale.languageCode == 'ar'
+                          ? l10n.languageAr
+                          : l10n.languageEn,
+                      icon: PhosphorIconsRegular.globe,
+                      opensMenu: true,
+                      onTap: () => pickLanguage(anchor, ref),
+                    ),
+                  ),
+                  Builder(
+                    builder: (anchor) => SettingsRow(
+                      label: l10n.appearanceTitle,
+                      value: modeLabel,
+                      icon: PhosphorIconsRegular.moon,
+                      opensMenu: true,
+                      onTap: () => pickAppearance(anchor, ref),
+                    ),
+                  ),
                   SettingsRow(
-                    key: AccountScreen.personalKey,
-                    label: l10n.accountPersonalData,
-                    icon: PhosphorIconsRegular.user,
-                    onTap: () => context.go(AppPaths.profileEdit),
+                    label: l10n.demoEntry,
+                    icon: PhosphorIconsRegular.flask,
+                    onTap: () => context.push(AppPaths.demo),
                   ),
-                Builder(
-                  builder: (anchor) => SettingsRow(
-                    label: l10n.languageTitle,
-                    type: SettingsRowType.menu,
-                    value: locale.languageCode == 'ar'
-                        ? l10n.languageAr
-                        : l10n.languageEn,
-                    icon: PhosphorIconsRegular.globe,
-                    onTap: () => pickLanguage(anchor, ref),
-                  ),
-                ),
-                Builder(
-                  builder: (anchor) => SettingsRow(
-                    label: l10n.appearanceTitle,
-                    type: SettingsRowType.menu,
-                    value: modeLabel,
-                    icon: PhosphorIconsRegular.moon,
-                    onTap: () => pickAppearance(anchor, ref),
-                  ),
-                ),
-                if (user != null)
-                  SettingsRow(
-                    key: AccountScreen.notificationsKey,
-                    label: l10n.accountNotifications,
-                    type: SettingsRowType.value,
-                    value: permission == NotificationPermission.granted
-                        ? l10n.accountNotificationsOn
-                        : l10n.accountNotificationsOff,
-                    icon: PhosphorIconsRegular.bell,
-                    onTap: () async {
-                      await askNotificationPermission(context, ref);
-                      if (mounted) setState(() {});
-                    },
-                  ),
-                SettingsRow(
-                  label: l10n.demoEntry,
-                  icon: PhosphorIconsRegular.flask,
-                  onTap: () => context.push(AppPaths.demo),
-                ),
-              ]),
+                ],
+              ),
               if (user != null) ...[
-                const SizedBox(height: SprintSpacing.space4),
-                card([
-                  SettingsRow(
-                    key: AccountCard.signOutKey,
-                    label: l10n.signOutConfirm,
-                    type: SettingsRowType.destructive,
-                    onTap: () => confirmSignOut(context, ref),
-                  ),
-                ]),
+                const SizedBox(height: SprintSpacing.space3),
+                RowCard.settings(
+                  children: [
+                    SettingsRow(
+                      key: AccountCard.signOutKey,
+                      label: l10n.signOutConfirm,
+                      icon: PhosphorIconsRegular.signOut,
+                      mirrorIcon: true,
+                      onTap: () => confirmSignOut(context, ref),
+                    ),
+                  ],
+                ),
               ],
             ],
           ),

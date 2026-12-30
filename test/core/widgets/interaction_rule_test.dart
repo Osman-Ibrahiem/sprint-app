@@ -80,8 +80,14 @@ void main() {
     ),
     'settings row': () => Column(
       children: [
-        SettingsRow(label: 'اللغة', value: 'العربية', onTap: () {}),
-        SettingsRow(label: 'المظهر', value: 'فاتح', onTap: () {}),
+        SettingsRow(icon: PhosphorIconsRegular.globe, label: 'اللغة', value: 'العربية', onTap: () {}),
+        SettingsRow(icon: PhosphorIconsRegular.globe, label: 'المظهر', value: 'فاتح', onTap: () {}),
+      ],
+    ),
+    'list row': () => RowCard.list(
+      children: [
+        ListRow(title: 'منى سالم', subtitle: 'طالبة', onTap: () {}),
+        ListRow(title: 'عمر خالد', subtitle: 'طالب', onTap: () {}),
       ],
     ),
     'booking row': () => BookingRow(

@@ -49,7 +49,7 @@ Future<T?> _choose<T>(
   anchorContext: anchor,
   label: title,
   edge: SprintMenuEdge.end,
-  inset: SprintSpacing.space2,
+  inset: SprintSpacing.space1,
   options: [
     for (final (value, label, selected) in options)
       SprintMenuOption<T>(value: value, label: label, selected: selected),

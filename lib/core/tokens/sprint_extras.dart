@@ -260,9 +260,16 @@ abstract final class SprintExtras {
   static const double bookingRowHeight = 190;
   static const double bookingRowSelectedHeight = 194;
   static const double bookingRowWrappedHeight = 210;
-  static const double settingsRowHeight = 52;
   static const double notificationCardHeight = 110;
   static const double profileCardHeight = 140;
+
+  /// ListRow README: a row of people or things is 70 high. A settings row is
+  /// a capsule 6 inside the card, with 10 after its arrow. Over this text
+  /// scale the value or the note of a row goes under its name.
+  static const double listRowHeight = 70;
+  static const double settingsRowInset = 6;
+  static const double settingsRowEnd = 10;
+  static const double rowStackTextScale = 1.3;
 
   /// NotificationBell and NotificationCard anatomy.
   static const double bellBadgeMinWidth = 18;

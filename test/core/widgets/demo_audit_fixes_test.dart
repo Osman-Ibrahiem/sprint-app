@@ -4,7 +4,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip_day.dart';
-import 'package:sprint/core/widgets/settings_row/settings_row.dart';
+import 'package:sprint/core/widgets/list_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 
@@ -90,15 +90,15 @@ void main() {
           width: 343,
           child: Column(
             children: [
-              SettingsRow(label: 'البيانات الشخصية', onTap: () {}),
-              SettingsRow(label: 'اللغة', value: 'العربية', onTap: () {}),
-              SettingsRow(label: 'المظهر', value: 'حسب الجهاز', onTap: () {}),
+              SettingsRow(icon: PhosphorIconsRegular.globe, label: 'البيانات الشخصية', onTap: () {}),
+              SettingsRow(icon: PhosphorIconsRegular.globe, label: 'اللغة', value: 'العربية', onTap: () {}),
+              SettingsRow(icon: PhosphorIconsRegular.globe, label: 'المظهر', value: 'حسب الجهاز', onTap: () {}),
             ],
           ),
         ),
         locale: locale,
       );
-      final arrows = find.byIcon(PhosphorIconsRegular.caretRight);
+      final arrows = find.byIcon(PhosphorIconsBold.caretRight);
       expect(arrows, findsNWidgets(3));
       expect(
         {for (var i = 0; i < 3; i++) tester.getCenter(arrows.at(i)).dx},
