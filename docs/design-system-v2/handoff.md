@@ -11,7 +11,7 @@
 | 1 | الوثائق: `CLAUDE.md` والـ constitution والـ BRD و `docs/decisions.md` | PR #45 |
 | 2 | الألوان والخط والزوايا والظلال | اتعملت على `design/ticket` |
 | 3 | اللوجو والأيقونة وألوان شاشة البداية | اتعملت مع خطوة 2، لأن البرق الليموني على البرتقاني مالوش معنى |
-| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`، `Menu`، `ListRow`، `PhotoHeader`، `BookingCard`. الجاي: `BookingCard`، `NotificationBell`، `Dialog` | |
+| 4 | المكونات بالترتيب. خلص: `Button`، `TextField` (ومعاه مربعات الكود)، `SlotChip`، `DayStrip`، `StatusBadge`، `BookingTicket`، `FacilityCard`، `AppNavigation`، `Segmented`، `Menu`، `ListRow`، `PhotoHeader`، `BookingCard`. الجاي: `NotificationBell`، `Dialog` | |
 | 5 | الشاشات المبنية فلو فلو: الهوم والمنشآت، الحجز، الدفع والتأكيد، حجوزاتي والإلغاء، الدخول والتوثيق، حسابي والإشعارات | |
 | 6 | القواعد الجديدة في الكود (جدول "الـ BRD" تحت)، كل واحدة مع شاشتها | |
 | 7 | feature 8 وطالع بيتبني على v2 على طول | |

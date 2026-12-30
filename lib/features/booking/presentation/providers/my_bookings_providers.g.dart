@@ -122,7 +122,7 @@ final class MyBookingRowsProvider
         $FutureModifier<List<BookingRowInfo>>,
         $FutureProvider<List<BookingRowInfo>> {
   /// The same lists with what each card shows: the place, the unit, the trainer,
-/// and for a booking that is over the money paid and returned.
+  /// and for a booking that is over the money paid and returned.
   MyBookingRowsProvider._({
     required MyBookingRowsFamily super.from,
     required BookingSegment super.argument,
@@ -167,7 +167,7 @@ final class MyBookingRowsProvider
   }
 }
 
-String _$myBookingRowsHash() => r'092115d95243c18cfd41d5139911be6afb131f40';
+String _$myBookingRowsHash() => r'c04944dd17f7e9b15e5ffb020ef2e0d0aee279e3';
 
 /// The same lists with what each card shows: the place, the unit, the trainer,
 /// and for a booking that is over the money paid and returned.
@@ -188,7 +188,7 @@ final class MyBookingRowsFamily extends $Family
       );
 
   /// The same lists with what each card shows: the place, the unit, the trainer,
-/// and for a booking that is over the money paid and returned.
+  /// and for a booking that is over the money paid and returned.
 
   MyBookingRowsProvider call(BookingSegment segment) =>
       MyBookingRowsProvider._(argument: segment, from: this);
@@ -263,7 +263,7 @@ final class BookingDetailsProvider
   }
 }
 
-String _$bookingDetailsHash() => r'd18dfa5f821007fe5f97b6495133bab1f3bfd85f';
+String _$bookingDetailsHash() => r'1cc1ef6ef29eb04db700ce19bdbe394e5eece36b';
 
 /// The details of one booking of the signed-in person, or null when it does
 /// not exist or is somebody else's (FR-009: nothing is revealed). Reloads when
