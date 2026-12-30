@@ -2296,12 +2296,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no receipt for this booking. A receipt appears after a successful payment.';
 
   @override
-  String get confirmedTitle => 'Your booking\'s confirmed';
+  String get confirmedTitle => 'Booking done';
 
   @override
-  String confirmedSubtitle(String lead) {
-    return 'You got a notification with the details, and we\'ll remind you $lead before.';
+  String get photoNextBooking => 'Your next booking';
+
+  @override
+  String get photoTicket => 'Ticket';
+
+  @override
+  String get photoTicketReady => 'The ticket is ready for entry';
+
+  @override
+  String photoRefundUntil(String when) {
+    return 'Refund available until $when';
   }
+
+  @override
+  String photoEntryFrom(String time) {
+    return 'Entry opens at $time';
+  }
+
+  @override
+  String get photoDone => 'Done';
 
   @override
   String get confirmedReceiptRow => 'Payment receipt';

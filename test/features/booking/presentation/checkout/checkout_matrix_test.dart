@@ -157,16 +157,6 @@ void main() {
             await tester.pumpAndSettle();
             expect(find.byType(BookingConfirmedScreen), findsOneWidget);
             noOverflow(tester, 'ticket $name');
-            final twoColumns = find.byWidgetPredicate((x) =>
-                x is SizedBox && x.width == SprintExtras.confirmationColumn);
-            // Two columns when the window has room for both.
-            expect(
-              twoColumns,
-              w >= SprintExtras.confirmationTwoColumnsMinWidth
-                  ? findsNWidgets(2)
-                  : findsNothing,
-            );
-
             if (!free) {
               routerOf(tester).go(AppPaths.bookingReceipt(b.id));
               await tester.pumpAndSettle();

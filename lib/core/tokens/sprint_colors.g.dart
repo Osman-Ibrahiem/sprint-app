@@ -52,6 +52,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.navSurface,
     required this.navActive,
     required this.headerSurface,
+    required this.photoMist,
     required this.onPhotoLight,
     required this.onPhotoDark,
     required this.onPhotoFew,
@@ -129,6 +130,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color navSurface;
   final Color navActive;
   final Color headerSurface;
+  final Color photoMist;
   final Color onPhotoLight;
   final Color onPhotoDark;
   final Color onPhotoFew;
@@ -206,6 +208,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     navSurface: Color(0xF0FFFFFF),
     navActive: Color(0x140D1416),
     headerSurface: Color(0xEDFBFCFC),
+    photoMist: Color(0xFFD6F6F8),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
     onPhotoFew: Color(0xFFFFC2AB),
@@ -294,6 +297,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     navSurface: Color(0xF0262E30),
     navActive: Color(0x1FFFFFFF),
     headerSurface: Color(0xED141B1D),
+    photoMist: Color(0xFFD6F6F8),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
     onPhotoFew: Color(0xFFFFC2AB),
@@ -378,6 +382,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     navSurface: Color(0xF0FFFFFF),
     navActive: Color(0x140D1416),
     headerSurface: Color(0xEDFBFCFC),
+    photoMist: Color(0xFFD6F6F8),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
     onPhotoFew: Color(0xFFFFC2AB),
@@ -466,6 +471,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     navSurface: Color(0xF0262E30),
     navActive: Color(0x1FFFFFFF),
     headerSurface: Color(0xED141B1D),
+    photoMist: Color(0xFFD6F6F8),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
     onPhotoFew: Color(0xFFFFC2AB),
@@ -551,6 +557,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? navSurface,
     Color? navActive,
     Color? headerSurface,
+    Color? photoMist,
     Color? onPhotoLight,
     Color? onPhotoDark,
     Color? onPhotoFew,
@@ -628,6 +635,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       navSurface: navSurface ?? this.navSurface,
       navActive: navActive ?? this.navActive,
       headerSurface: headerSurface ?? this.headerSurface,
+      photoMist: photoMist ?? this.photoMist,
       onPhotoLight: onPhotoLight ?? this.onPhotoLight,
       onPhotoDark: onPhotoDark ?? this.onPhotoDark,
       onPhotoFew: onPhotoFew ?? this.onPhotoFew,
@@ -710,6 +718,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       navSurface: Color.lerp(navSurface, other.navSurface, t)!,
       navActive: Color.lerp(navActive, other.navActive, t)!,
       headerSurface: Color.lerp(headerSurface, other.headerSurface, t)!,
+      photoMist: Color.lerp(photoMist, other.photoMist, t)!,
       onPhotoLight: Color.lerp(onPhotoLight, other.onPhotoLight, t)!,
       onPhotoDark: Color.lerp(onPhotoDark, other.onPhotoDark, t)!,
       onPhotoFew: Color.lerp(onPhotoFew, other.onPhotoFew, t)!,

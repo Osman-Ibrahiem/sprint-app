@@ -2276,12 +2276,29 @@ class AppLocalizationsAr extends AppLocalizations {
       'مفيش إيصال للحجز ده. الإيصال بيظهر بعد دفع ناجح.';
 
   @override
-  String get confirmedTitle => 'حجزك اتأكد';
+  String get confirmedTitle => 'تم الحجز';
 
   @override
-  String confirmedSubtitle(String lead) {
-    return 'وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ$lead.';
+  String get photoNextBooking => 'حجزك الجاي';
+
+  @override
+  String get photoTicket => 'التذكرة';
+
+  @override
+  String get photoTicketReady => 'التذكرة جاهزة للدخول';
+
+  @override
+  String photoRefundUntil(String when) {
+    return 'الاسترداد متاح لحد $when';
   }
+
+  @override
+  String photoEntryFrom(String time) {
+    return 'الدخول متاح من $time';
+  }
+
+  @override
+  String get photoDone => 'تم';
 
   @override
   String get confirmedReceiptRow => 'إيصال الدفع';

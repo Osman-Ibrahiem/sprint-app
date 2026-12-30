@@ -12,10 +12,9 @@ import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
+import 'package:sprint/core/widgets/photo_page/photo_page.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
-import 'package:sprint/features/booking/presentation/checkout/moment_placeholder.dart';
 import 'package:sprint/features/booking/presentation/confirmed/booking_confirmed_screen.dart';
-import 'package:sprint/features/booking/presentation/providers/checkout_providers.dart';
 import 'package:flutter_riverpod/misc.dart' as rp;
 
 import '../../../../helpers/pump_app.dart';
@@ -34,7 +33,6 @@ void main() {
     WidgetTester tester,
     Booking Function() pick, {
     DateTime? now,
-    int? leadMinutes,
     Size size = const Size(400, 1600),
   }) async {
     layer = InMemoryDataLayer.create(
@@ -53,15 +51,6 @@ void main() {
     await pumpSprintApp(tester, size: size, overrides: <rp.Override>[
       dataLayerProvider.overrideWithValue(layer),
       appClockProvider.overrideWithValue(Clock(() => at)),
-      if (leadMinutes != null)
-        checkoutSettingsProvider.overrideWith(
-          (ref, id) async => CheckoutSettings(
-            cancellationCutoffHours: 2,
-            refundPercent: 50,
-            reminderLeadMinutes: leadMinutes,
-            isTestProvider: true,
-          ),
-        ),
     ]);
     await containerOf(tester)
         .read(sessionProvider.notifier)
@@ -71,12 +60,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a paid booking: moment, title, ticket, paid amount, receipt '
-      'row; no way back to payment', (tester) async {
+  testWidgets('a paid booking: title on the photo, ticket, paid amount, '
+      'receipt row; no way back to payment', (tester) async {
     await open(tester, () => paid);
     expect(find.byType(BookingConfirmedScreen), findsOneWidget);
-    expect(find.byType(MomentPlaceholder), findsOneWidget);
-    expect(find.text(ar.confirmedTitle), findsWidgets);
+    expect(find.byType(PhotoPage), findsOneWidget);
+    expect(find.text(ar.confirmedTitle), findsOneWidget);
+    expect(find.text(ar.photoTicketReady), findsOneWidget);
     expect(find.byType(BookingTicket), findsOneWidget);
     expect(find.byKey(BookingTicket.qrKey), findsOneWidget);
     expect(find.text(paid.code), findsOneWidget);
@@ -84,18 +74,10 @@ void main() {
     expect(find.text('20 ج.م'), findsWidgets);
     expect(find.byKey(BookingConfirmedScreen.receiptKey), findsOneWidget);
     expect(find.byType(AdaptiveBackButton), findsNothing);
+    expect(find.byKey(PhotoPage.backKey), findsNothing);
     // The booking is under "حجوزاتي"; payment is not in the stack.
     expect(currentUri(tester).path, AppPaths.bookingConfirmed(paid.id));
   });
-
-  for (final (minutes, expected) in [(180, '3 ساعات'), (60, 'ساعة')]) {
-    testWidgets('the reminder line comes from reminderLeadMinutes ($minutes)',
-        (tester) async {
-      await open(tester, () => paid, leadMinutes: minutes);
-      final text = tester.widget<Text>(find.byKey(BookingConfirmedScreen.subtitleKey));
-      expect(text.data, ar.confirmedSubtitle(expected));
-    });
-  }
 
   testWidgets('the cancellation line before the cutoff names the time',
       (tester) async {

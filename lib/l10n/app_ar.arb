@@ -1358,15 +1358,27 @@
   "receiptPdfFailed": "الـ PDF ماتعملش. اتشاركت نسخة نصية بدله",
   "receiptNotFoundTitle": "الإيصال مش موجود",
   "receiptNotFoundBody": "مفيش إيصال للحجز ده. الإيصال بيظهر بعد دفع ناجح.",
-  "confirmedTitle": "حجزك اتأكد",
-  "confirmedSubtitle": "وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ{lead}.",
-  "@confirmedSubtitle": {
+  "confirmedTitle": "تم الحجز",
+  "photoNextBooking": "حجزك الجاي",
+  "photoTicket": "التذكرة",
+  "photoTicketReady": "التذكرة جاهزة للدخول",
+  "photoRefundUntil": "الاسترداد متاح لحد {when}",
+  "@photoRefundUntil": {
     "placeholders": {
-      "lead": {
+      "when": {
         "type": "String"
       }
     }
   },
+  "photoEntryFrom": "الدخول متاح من {time}",
+  "@photoEntryFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDone": "تم",
   "confirmedReceiptRow": "إيصال الدفع",
   "leadHours": "{hours, plural, =1{ساعة} =2{ساعتين} other{{hours} ساعات}}",
   "@leadHours": {

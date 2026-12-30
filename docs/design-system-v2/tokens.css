@@ -46,6 +46,7 @@
   --nav-surface: rgba(255, 255, 255, 0.94);
   --nav-active: rgba(13, 20, 22, 0.08);
   --header-surface: rgba(251, 252, 252, 0.93);
+  --photo-mist: #d6f6f8;
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
   --on-photo-few: #ffc2ab;
@@ -123,6 +124,7 @@
   --nav-surface: rgba(38, 46, 48, 0.94);
   --nav-active: rgba(255, 255, 255, 0.12);
   --header-surface: rgba(20, 27, 29, 0.93);
+  --photo-mist: #d6f6f8;
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
   --on-photo-few: #ffc2ab;
@@ -200,6 +202,7 @@
   --nav-surface: rgba(38, 46, 48, 0.94);
   --nav-active: rgba(255, 255, 255, 0.12);
   --header-surface: rgba(20, 27, 29, 0.93);
+  --photo-mist: #d6f6f8;
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
   --on-photo-few: #ffc2ab;

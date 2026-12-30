@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sprint/features/booking/presentation/confirmed/just_confirmed.dart';
 import 'package:sprint/core/widgets/toast/sprint_toast.dart';
-import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +9,7 @@ import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/app/shell/tab_reset.dart';
 import 'package:sprint/core/adaptive/adaptive_app_bar.dart';
+import 'package:sprint/core/adaptive/adaptive_haptics.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/time/clock_provider.dart';
@@ -18,23 +18,24 @@ import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
+import 'package:sprint/core/widgets/photo_page/photo_page.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/core/widgets/ticket/ticket_link_row.dart';
-import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
+import 'package:sprint/features/catalogue/presentation/facility_place_look.dart';
+import 'package:sprint/features/catalogue/presentation/providers/catalogue_providers.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
-import 'package:sprint/features/booking/presentation/checkout/moment_placeholder.dart';
-import 'package:sprint/features/booking/presentation/lead_time_text.dart';
 import 'package:sprint/features/booking/presentation/providers/checkout_providers.dart';
 import 'package:sprint/features/booking/presentation/widgets/empty_state.dart';
 import 'package:sprint/features/payments/domain/payment.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
-/// The confirmation ticket of a paid or a free booking (US-12, BR-19, BR-28):
-/// the success moment, the reminder lead, the ticket with its QR and code, the
-/// cancellation line and a link to the receipt (paid only), and the way home. It
-/// is reached with `go`, so there is no way back to payment. A booking that is
+/// The confirmation ticket of a paid or a free booking (US-12, BR-19, BR-28)
+/// over the photo of its place: "تم الحجز", the ticket with its QR and code,
+/// the cancellation line and a link to the receipt (paid only), and the way
+/// home. It is reached with `go`, so there is no way back to payment. A booking that is
 /// not confirmed (yet) is sent to its checkout.
 class BookingConfirmedScreen extends ConsumerStatefulWidget {
   const BookingConfirmedScreen({required this.bookingId, super.key});
@@ -44,7 +45,6 @@ class BookingConfirmedScreen extends ConsumerStatefulWidget {
   static const homeKey = ValueKey<String>('confirmed-home');
   static const receiptKey = ValueKey<String>('confirmed-receipt');
   static const notFoundKey = ValueKey<String>('confirmed-not-found');
-  static const subtitleKey = ValueKey<String>('confirmed-subtitle');
 
   @override
   ConsumerState<BookingConfirmedScreen> createState() =>
@@ -102,6 +102,9 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
       return _notFound(context);
     }
 
+    // A place taken off the catalogue since then still has a ticket.
+    final facility = ref.watch(facilityByIdProvider(b.facilityId));
+    if (facility.isLoading) return _loading(context);
     final view = summary.value!;
     final paid = state.latestPayment?.status == PaymentStatus.succeeded
         ? state.latestPayment
@@ -113,10 +116,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
       Duration(hours: settings.cancellationCutoffHours),
     );
 
-    final message = _Message(
-      lead: leadTimeText(l10n, settings.reminderLeadMinutes),
-      fresh: _fresh,
-    );
     final ticket = BookingTicket(
       state: cairoDayOf(b.start) == cairoDayOf(now)
           ? BookingTicketState.today
@@ -142,6 +141,7 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
               label: l10n.confirmedReceiptRow,
               onTap: () => context.push(AppPaths.bookingReceipt(id)),
             ),
+      overPhoto: true,
       onCodeCopied: () {
         SemanticsService.sendAnnouncement(
           View.of(context),
@@ -155,116 +155,52 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
         );
       },
     );
-    final home = SprintButton(
+    SprintButton home({required bool small}) => SprintButton(
       key: BookingConfirmedScreen.homeKey,
-      label: l10n.backToHome,
-      variant: SprintButtonVariant.text,
-      expand: true,
+      label: l10n.photoDone,
+      variant: SprintButtonVariant.surface,
+      size: small ? SprintButtonSize.sm : SprintButtonSize.md,
+      expand: !small,
       onPressed: _goHome,
     );
 
-    return Column(
-      children: [
-        AdaptiveAppBar(
+    final page = LayoutBuilder(
+      builder: (context, box) {
+        // On a wide page the one button moves up beside the title.
+        final small =
+            box.maxWidth - PhotoPage.marginFor(box.maxWidth) * 2 >=
+            SprintExtras.ticketWideMinWidth;
+        return PhotoPage(
+          place: facility.value?.type.placeLook ?? PlaceLook.hall,
           title: l10n.confirmedTitle,
-          leading: const SizedBox.shrink(),
-        ),
-        Expanded(
-          // Two columns need the room for both (358 + 48 + 358 and the
-          // margins): a sidebar leaves less than the window class suggests.
-          child: LayoutBuilder(
-            builder: (context, box) =>
-                box.maxWidth >= SprintExtras.confirmationTwoColumnsMinWidth
-                ? _wide(message, ticket, home)
-                : _narrow(context, message, ticket, home),
+          subtitle: l10n.photoTicketReady,
+          announce: true,
+          action: small ? home(small: true) : null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ticket,
+              if (!small)
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: SprintExtras.ticketWidth,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        top: SprintSpacing.space4,
+                      ),
+                      child: home(small: false),
+                    ),
+                  ),
+                ),
+            ],
           ),
-        ),
-      ],
+        );
+      },
     );
-  }
-
-  /// Compact and medium: one column; on compact the way home sits in a fixed
-  /// bar, from medium it ends the column.
-  Widget _narrow(
-    BuildContext context,
-    Widget message,
-    Widget ticket,
-    Widget home,
-  ) {
-    final compact = WindowSize.of(context).isCompact;
-    final colors = context.colors;
-    final content = ListView(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: SprintExtras.centredColumn,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                message,
-                const SizedBox(height: SprintSpacing.space4),
-                ticket,
-                if (!compact) ...[
-                  const SizedBox(height: SprintSpacing.space4),
-                  home,
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-    if (!compact) return content;
-    return Column(
-      // The bar spans the width, so its surface and its button do too.
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: content),
-        Container(
-          decoration: BoxDecoration(
-            color: colors.surface,
-            border: Border(
-              top: BorderSide(color: colors.line, width: SprintStroke.hairline),
-            ),
-          ),
-          padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-          child: SafeArea(top: false, child: home),
-        ),
-      ],
-    );
-  }
-
-  /// From expanded: the ticket beside the message and the buttons.
-  Widget _wide(Widget message, Widget ticket, Widget home) {
-    return SingleChildScrollView(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space6),
-      child: Center(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          // Reading order, as the design has it: the message and the way
-          // home beside the navigation, the ticket on the far side.
-          children: [
-            SizedBox(
-              width: SprintExtras.confirmationColumn,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  message,
-                  const SizedBox(height: SprintSpacing.space4),
-                  home,
-                ],
-              ),
-            ),
-            const SizedBox(width: SprintExtras.confirmationGap),
-            SizedBox(width: SprintExtras.confirmationColumn, child: ticket),
-          ],
-        ),
-      ),
-    );
+    // Only a booking confirmed just now plays the success haptic (H7).
+    return _fresh ? HapticOnce(success: true, child: page) : page;
   }
 
   Widget _loading(BuildContext context) => Column(
@@ -301,38 +237,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
             actionLabel: l10n.backToHome,
             onAction: _goHome,
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.lead, required this.fresh});
-
-  final String lead;
-
-  /// Plays the success haptic: only for a booking confirmed just now.
-  final bool fresh;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
-    return Column(
-      children: [
-        MomentPlaceholder(
-          kind: MomentKind.success,
-          title: l10n.confirmedTitle,
-          announce: true,
-          haptic: fresh,
-        ),
-        const SizedBox(height: SprintSpacing.space2),
-        Text(
-          l10n.confirmedSubtitle(lead),
-          key: BookingConfirmedScreen.subtitleKey,
-          style: context.text.body.copyWith(color: colors.inkMuted),
-          textAlign: TextAlign.center,
         ),
       ],
     );

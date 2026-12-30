@@ -45,6 +45,8 @@ class BookingTicket extends StatefulWidget {
     this.onCodeCopied,
     this.priceLabel,
     this.footer,
+    this.cancelLine = true,
+    this.overPhoto = false,
     super.key,
   }) : isLoading = false;
 
@@ -63,6 +65,8 @@ class BookingTicket extends StatefulWidget {
       onCodeCopied = null,
       priceLabel = null,
       footer = null,
+      cancelLine = true,
+      overPhoto = false,
       isLoading = true;
 
   final BookingTicketState state;
@@ -88,6 +92,12 @@ class BookingTicket extends StatefulWidget {
 
   /// Ends the ticket under a line: the receipt's `TicketLinkRow`.
   final Widget? footer;
+
+  /// Says until when it can be cancelled. False where the page's title does.
+  final bool cancelLine;
+
+  /// On a `PhotoPage`: the deep shadow.
+  final bool overPhoto;
   final bool isLoading;
 
   static const qrKey = ValueKey<String>('ticket-qr');
@@ -196,6 +206,7 @@ class _BookingTicketState extends State<BookingTicket> {
           key: BookingTicket.cardKey,
           axis: wide ? Axis.horizontal : Axis.vertical,
           torn: _over,
+          overPhoto: widget.overPhoto,
           body: entry == null || wide ? info : entry,
           stub: entry == null
               ? null
@@ -267,7 +278,7 @@ class _BookingTicketState extends State<BookingTicket> {
             // With a QR the code is under it.
             code: _showQr ? null : (l10n.ticketCodeLabel, widget.code),
           ),
-          if (_showQr) ...[
+          if (_showQr && widget.cancelLine) ...[
             const SizedBox(height: SprintSpacing.space3),
             _cancelLine(context, l10n, format),
           ],

@@ -178,39 +178,6 @@ class _DetailPane extends StatelessWidget {
         ),
       );
     }
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // An opaque, fixed heading above a clipped scroll area (nothing
-          // scrolls up behind it).
-          ColoredBox(
-            color: colors.bg,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                SprintSpacing.space6,
-                SprintSpacing.space6,
-                SprintSpacing.space6,
-                SprintSpacing.space2,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.bookingDetailsTitle,
-                    style: context.text.title.copyWith(color: colors.ink),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ClipRect(child: BookingDetailsView(bookingId: bookingId!)),
-          ),
-        ],
-      ),
-    );
+    return BookingDetailsView(bookingId: bookingId!, panel: true);
   }
 }

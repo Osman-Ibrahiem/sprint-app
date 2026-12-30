@@ -6,6 +6,8 @@ import 'package:sprint/core/seed/seed_ids.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
+import 'package:sprint/core/widgets/photo_page/photo_page.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/features/booking/domain/booking_repository.dart';
 import 'package:sprint/features/catalogue/domain/catalogue_repository.dart';
@@ -58,7 +60,11 @@ class BookingTicketSection extends ConsumerWidget {
     final b = bookings.first;
     final facility = await catalogue.getFacility(b.facilityId);
     final unit = await catalogue.getUnit(b.unitId);
-    Widget booking(BookingTicketState state, SprintStatus status) =>
+    Widget booking(
+      BookingTicketState state,
+      SprintStatus status, {
+      bool overPhoto = false,
+    }) =>
         BookingTicket(
           state: state,
           status: status,
@@ -72,6 +78,7 @@ class BookingTicketSection extends ConsumerWidget {
           cancelUntil: state == BookingTicketState.past
               ? null
               : b.start.subtract(const Duration(hours: 24)),
+          overPhoto: overPhoto,
         );
     Widget ticket(BookingTicketState state, SprintStatus status) => SizedBox(
       width: SprintExtras.ticketWidth,
@@ -85,6 +92,23 @@ class BookingTicketSection extends ConsumerWidget {
       ticket(BookingTicketState.past, SprintStatus.cancelled),
       // Its own width: on its side where there is room.
       booking(BookingTicketState.upcoming, SprintStatus.confirmed),
+      // Over the photo of its place, one for each colour of title.
+      for (final place in const [PlaceLook.pool, PlaceLook.hall])
+        SizedBox(
+          width: SprintExtras.ticketWidth + SprintSpacing.space8,
+          height: SprintExtras.galleryPhotoPageHeight,
+          child: PhotoPage(
+            place: place,
+            title: l10n.photoNextBooking,
+            subtitle: l10n.photoTicketReady,
+            panel: true,
+            child: booking(
+              BookingTicketState.upcoming,
+              SprintStatus.confirmed,
+              overPhoto: true,
+            ),
+          ),
+        ),
     ];
   }
 }

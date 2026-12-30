@@ -26,6 +26,63 @@ class PlacePhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (:at, :zoom) = place.crop(across: across);
+    return _Photo(
+      place: place,
+      across: across,
+      at: at,
+      zoom: close ? zoom : 1 + (zoom - 1) / 3,
+      // The quiet side of a wide photo is on the right, under Arabic text.
+      // English starts on the left.
+      flipX: across && Directionality.of(context) == TextDirection.ltr,
+    );
+  }
+}
+
+/// The place filling a whole page or a panel behind a ticket, upright in a
+/// tall box and on its side in a wide one. The title's side stays quiet in
+/// both languages.
+class PlaceBackdrop extends StatelessWidget {
+  const PlaceBackdrop({required this.place, super.key});
+
+  final PlaceLook place;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final across = box.maxWidth > box.maxHeight;
+      final (:at, :zoom, :flip) = place.backdrop(across: across);
+      return _Photo(
+        place: place,
+        across: across,
+        // Named on the page as it is seen, so turned over with the photo.
+        at: flip ? Alignment(at.x, -at.y) : at,
+        zoom: zoom,
+        flipX: Directionality.of(context) == TextDirection.ltr,
+        flipY: flip,
+      );
+    },
+  );
+}
+
+class _Photo extends StatelessWidget {
+  const _Photo({
+    required this.place,
+    required this.across,
+    required this.at,
+    required this.zoom,
+    required this.flipX,
+    this.flipY = false,
+  });
+
+  final PlaceLook place;
+  final bool across;
+  final Alignment at;
+  final double zoom;
+  final bool flipX;
+  final bool flipY;
+
+  @override
+  Widget build(BuildContext context) {
     final photo = Image.asset(
       place.photo,
       fit: BoxFit.cover,
@@ -46,11 +103,10 @@ class PlacePhoto extends StatelessWidget {
         color: place.color(context.colors),
         child: ClipRect(
           child: Transform.flip(
-            // The quiet side of a wide photo is on the right, under Arabic
-            // text. English starts on the left.
-            flipX: across && Directionality.of(context) == TextDirection.ltr,
+            flipX: flipX,
+            flipY: flipY,
             child: Transform.scale(
-              scale: close ? zoom : 1 + (zoom - 1) / 3,
+              scale: zoom,
               alignment: at,
               child: SizedBox.expand(
                 child: across ? RotatedBox(quarterTurns: 3, child: photo) : photo,

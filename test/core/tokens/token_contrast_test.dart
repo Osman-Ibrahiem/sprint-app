@@ -51,6 +51,7 @@ void main() {
     ('ink-muted on surface-track', c.inkMuted, c.surfaceTrack, text),
     ('ink on segment-on', c.ink, c.segmentOn, text),
     ('ink-muted on row-selected', c.inkMuted, c.rowSelected, text),
+    ('on-photo-dark on photo-mist', c.onPhotoDark, c.photoMist, text),
     ('on-badge on badge', c.onBadge, c.badge, text),
     // Fills and their labels, every state (U1 hover and pressed).
     ('on-primary on primary', c.onPrimary, c.primary, text),

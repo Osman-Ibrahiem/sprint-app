@@ -3884,14 +3884,44 @@ abstract class AppLocalizations {
   /// No description provided for @confirmedTitle.
   ///
   /// In ar, this message translates to:
-  /// **'حجزك اتأكد'**
+  /// **'تم الحجز'**
   String get confirmedTitle;
 
-  /// No description provided for @confirmedSubtitle.
+  /// No description provided for @photoNextBooking.
   ///
   /// In ar, this message translates to:
-  /// **'وصلك إشعار بالتفاصيل، وهنفكرك قبل الميعاد بـ{lead}.'**
-  String confirmedSubtitle(String lead);
+  /// **'حجزك الجاي'**
+  String get photoNextBooking;
+
+  /// No description provided for @photoTicket.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكرة'**
+  String get photoTicket;
+
+  /// No description provided for @photoTicketReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكرة جاهزة للدخول'**
+  String get photoTicketReady;
+
+  /// No description provided for @photoRefundUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسترداد متاح لحد {when}'**
+  String photoRefundUntil(String when);
+
+  /// No description provided for @photoEntryFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول متاح من {time}'**
+  String photoEntryFrom(String time);
+
+  /// No description provided for @photoDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get photoDone;
 
   /// No description provided for @confirmedReceiptRow.
   ///

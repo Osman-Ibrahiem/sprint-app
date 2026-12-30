@@ -7,6 +7,7 @@ export 'app_navigation/nav_destination.dart';
 export 'day_strip/day_strip.dart';
 export 'day_strip/day_strip_day.dart';
 export 'option_group.dart';
+export 'photo_page/photo_page.dart';
 export 'place/place_look.dart';
 export 'place/place_material.dart';
 export 'place/place_photo.dart';
