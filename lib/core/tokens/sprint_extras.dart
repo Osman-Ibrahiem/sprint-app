@@ -228,10 +228,10 @@ abstract final class SprintExtras {
   /// colour is dark enough under them.
   static const double bookingCardHeight = 118;
   static const double bookingCardRing = 7;
-  static const double bookingCardWords = 0.82;
+  static const double bookingCardWords = 0.86;
   static const List<double> bookingScrim = [0.9, 0.72, 0.08];
   static const List<double> bookingScrimOver = [0.9, 0.82, 0.5];
-  static const List<double> bookingScrimStops = [0, 0.72, 1];
+  static const List<double> bookingScrimStops = [0, 0.76, 1];
 
   /// The dashes of the cut over a photo.
   static const double photoCutAlpha = 0.75;
