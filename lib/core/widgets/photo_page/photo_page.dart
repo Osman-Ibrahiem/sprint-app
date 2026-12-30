@@ -10,6 +10,7 @@ import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/app_navigation/app_navigation.dart';
+import 'package:sprint/core/widgets/app_navigation/nav_destination.dart';
 import 'package:sprint/core/widgets/place/place_look.dart';
 import 'package:sprint/core/widgets/place/place_photo.dart';
 import 'package:sprint/core/window/window_size.dart';
