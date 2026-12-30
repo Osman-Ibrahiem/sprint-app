@@ -250,8 +250,8 @@ class _Photo extends StatelessWidget {
       padding: EdgeInsetsDirectional.only(
         start: SprintSpacing.space4,
         end: large ? SprintSpacing.space4 : 0,
-        top: SprintSpacing.space3,
-        bottom: SprintSpacing.space3,
+        top: SprintSpacing.space2,
+        bottom: SprintSpacing.space2,
       ),
       child: Column(
         key: BookingCard.wordsKey,
