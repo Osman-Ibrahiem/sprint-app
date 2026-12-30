@@ -46,7 +46,7 @@ void main() {
         edge(await state(selected: false, onChanged: noop)),
         c.controlBorder,
       );
-      expect(edge(await state(selected: true, onChanged: noop)), c.primary);
+      expect(edge(await state(selected: true, onChanged: noop)), c.selected);
       expect(edge(await state(selected: false, onChanged: null)), c.line);
       expect(
         edge(await state(selected: false, onChanged: noop, error: true)),
@@ -71,7 +71,7 @@ void main() {
         final d =
             container(tester, SprintCheckbox.markKey).decoration!
                 as BoxDecoration;
-        expect(d.color, c.primary);
+        expect(d.color, c.selected);
         expect(find.byType(Icon), findsOneWidget);
         await pumpWidgetUnderAndSettle(
           tester,

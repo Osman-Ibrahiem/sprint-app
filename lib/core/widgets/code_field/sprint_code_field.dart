@@ -203,7 +203,7 @@ class _CodeBox extends StatelessWidget {
       ),
       PinItemStateType.focused => (
         colors.surface,
-        colors.primary,
+        colors.focusRing,
         SprintExtras.focusRingWidth,
         colors.ink,
       ),

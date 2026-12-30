@@ -9,8 +9,8 @@ import 'package:sprint/core/tokens/sprint_text.g.dart';
 /// Builds light and dark [ThemeData] from the colour tokens (FR-009, FR-011).
 ///
 /// `pageTransitionsTheme` is deliberately not set: page, sheet and back
-/// gesture timing stay the platform's (FR-018). `volt` appears only as a fill
-/// with `on-volt` text (FR-012).
+/// gesture timing stay the platform's (FR-018). `primary` fills the one main
+/// action; as text it is `primary-ink`.
 abstract final class SprintTheme {
   static ThemeData get light => _build(SprintColors.light, Brightness.light);
   static ThemeData get dark => _build(SprintColors.dark, Brightness.dark);
@@ -28,8 +28,8 @@ abstract final class SprintTheme {
       onPrimary: c.onPrimary,
       primaryContainer: c.primarySoft,
       onPrimaryContainer: c.onPrimarySoft,
-      secondary: c.volt,
-      onSecondary: c.onVolt,
+      secondary: c.selected,
+      onSecondary: c.onSelected,
       error: c.danger,
       onError: c.onDanger,
       errorContainer: c.dangerSoft,
@@ -131,7 +131,7 @@ abstract final class SprintTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: c.primary,
+          foregroundColor: c.primaryInk,
           minimumSize: const Size(
             SprintSize.controlHeight,
             SprintSize.controlHeight,
@@ -185,16 +185,16 @@ abstract final class SprintTheme {
       materialTapTargetSize: MaterialTapTargetSize.padded,
       cupertinoOverrideTheme: NoDefaultCupertinoThemeData(
         brightness: brightness,
-        primaryColor: c.primary,
+        primaryColor: c.primaryInk,
         primaryContrastingColor: c.onPrimary,
         scaffoldBackgroundColor: c.bg,
         barBackgroundColor: c.surface,
         textTheme: CupertinoTextThemeData(
-          primaryColor: c.primary,
+          primaryColor: c.primaryInk,
           textStyle: SprintText.body.copyWith(color: c.ink),
           navTitleTextStyle: SprintText.headline.copyWith(color: c.ink),
           navLargeTitleTextStyle: SprintText.titleLg.copyWith(color: c.ink),
-          actionTextStyle: SprintText.button.copyWith(color: c.primary),
+          actionTextStyle: SprintText.button.copyWith(color: c.primaryInk),
         ),
       ),
     );

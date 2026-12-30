@@ -77,7 +77,7 @@ class SprintButton extends StatelessWidget {
         colors.onPrimarySoft,
         null,
       ),
-      SprintButtonVariant.ghost => (null, colors.primary, null),
+      SprintButtonVariant.ghost => (null, colors.primaryInk, null),
       SprintButtonVariant.danger => (colors.danger, colors.onDanger, null),
     };
 

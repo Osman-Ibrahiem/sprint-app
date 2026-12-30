@@ -44,7 +44,7 @@ class SprintSheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceRaised,
         borderRadius: const BorderRadius.vertical(top: SprintRadius.xlRadius),
-        boxShadow: colors.shadowSheet,
+        boxShadow: colors.shadowNav,
       ),
       child: Material(
         type: MaterialType.transparency,

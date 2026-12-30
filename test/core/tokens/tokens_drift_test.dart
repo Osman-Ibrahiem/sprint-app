@@ -7,7 +7,7 @@ import '../../../tool/gen_tokens.dart';
 
 void main() {
   final json =
-      jsonDecode(File('docs/design-system/tokens.json').readAsStringSync())
+      jsonDecode(File('docs/design-system-v2/tokens.json').readAsStringSync())
           as Map<String, dynamic>;
 
   test('committed token files match tokens.json', () {

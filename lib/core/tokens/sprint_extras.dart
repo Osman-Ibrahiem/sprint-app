@@ -69,7 +69,7 @@ abstract final class SprintExtras {
   static const double logoMinSize = 16;
 
   /// SprintLogo README: a bare mark needs 3:1 contrast with its background
-  /// against `volt`; below it the primary tile is used.
+  /// of the `primary` mark on its background; below it the mark is white.
   static const double logoMarkContrastThreshold = 3;
 
   /// AppNavigation README: a badge count above 99 reads "99+".

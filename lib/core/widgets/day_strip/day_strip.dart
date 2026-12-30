@@ -405,16 +405,16 @@ class _DayItem extends StatelessWidget {
 
     final closed = day.isClosed;
     final nameColor = selected
-        ? colors.onPrimary
-        : closed
-        ? colors.inkDisabled
-        : isToday
-        ? colors.primary
+        ? colors.onSelected
+        : isToday && !closed
+        ? colors.ink
         : colors.inkMuted;
+    // A closed day is information: ink-muted, never ink-disabled (X5); the
+    // dashed circle is the cue.
     final numberColor = closed
-        ? colors.inkDisabled
+        ? colors.inkMuted
         : selected
-        ? colors.primary
+        ? colors.selected
         : colors.ink;
 
     // The circle grows with the number so it stays a circle at 200%.
@@ -422,8 +422,8 @@ class _DayItem extends StatelessWidget {
     final diameter = DayStrip.circleDiameter(MediaQuery.textScalerOf(context));
 
     final ringColor = isToday && !closed
-        ? colors.primary
-        : colors.controlBorder;
+        ? colors.ink
+        : colors.dayRing;
     final ringWidth = isToday && !closed
         ? SprintExtras.selectedBorderWidth
         : SprintStroke.hairline;
@@ -442,7 +442,7 @@ class _DayItem extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: colors.surface,
+            color: selected ? colors.onSelected : colors.surface,
             border: closed
                 ? null
                 : Border.all(color: ringColor, width: ringWidth),
@@ -463,9 +463,9 @@ class _DayItem extends StatelessWidget {
       liveRegion: true,
       focusNode: focusNode,
       onTap: onTap,
-      restingColor: selected ? colors.primary : null,
-      pressedColor: selected ? colors.primaryPressed : colors.surfaceSunken,
-      hoverColor: selected ? colors.primaryHover : colors.surfaceSunken,
+      restingColor: selected ? colors.selected : null,
+      pressedColor: selected ? colors.selectedPressed : colors.surfaceSunken,
+      hoverColor: selected ? colors.selectedHover : colors.surfaceSunken,
       borderRadius: SprintRadius.fullBorder,
       builder: (context, _) => Container(
         key: DayStrip.itemKey(day.date),

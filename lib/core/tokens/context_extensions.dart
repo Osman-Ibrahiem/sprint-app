@@ -28,14 +28,19 @@ class SprintTextStyles {
   TextStyle get display => _c(SprintText.display);
   TextStyle get titleLg => _c(SprintText.titleLg);
   TextStyle get title => _c(SprintText.title);
+  TextStyle get pageTitle => _c(SprintText.pageTitle);
+  TextStyle get dialogTitle => _c(SprintText.dialogTitle);
   TextStyle get headline => _c(SprintText.headline);
   TextStyle get button => _c(SprintText.button);
   TextStyle get numberLg => _c(SprintText.numberLg);
+  TextStyle get price => _c(SprintText.price);
   TextStyle get number => _c(SprintText.number);
   TextStyle get body => _c(SprintText.body);
   TextStyle get bodyStrong => _c(SprintText.bodyStrong);
   TextStyle get label => _c(SprintText.label);
   TextStyle get caption => _c(SprintText.caption);
   TextStyle get micro => _c(SprintText.micro);
+  TextStyle get tabLabel => _c(SprintText.tabLabel);
+  TextStyle get dayName => _c(SprintText.dayName);
   TextStyle get code => _c(SprintText.code);
 }

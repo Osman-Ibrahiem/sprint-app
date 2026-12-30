@@ -124,7 +124,7 @@ class _TabItem extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final traits = AdaptiveTraits.of(context);
-    final color = selected ? colors.primary : colors.inkMuted;
+    final color = selected ? colors.primaryInk : colors.inkMuted;
 
     return AdaptivePressable(
       label: SprintTabBar.spokenLabel(destination, l10n),
@@ -272,7 +272,7 @@ class NavigationBadge extends StatelessWidget {
     final text = count > cap ? '$cap+' : '$count';
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.danger,
+        color: colors.badge,
         borderRadius: SprintRadius.fullBorder,
       ),
       child: Padding(
@@ -282,7 +282,7 @@ class NavigationBadge extends StatelessWidget {
         child: Text(
           text,
           key: textKey,
-          style: context.text.micro.copyWith(color: colors.onDanger),
+          style: context.text.micro.copyWith(color: colors.onBadge),
         ),
       ),
     );

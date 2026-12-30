@@ -239,7 +239,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
       ),
       SprintTextFieldState.focused => (
         colors.surface,
-        colors.primary,
+        colors.focusRing,
         SprintExtras.focusRingWidth,
       ),
       // Resting and filled share the container; filled differs by its value
@@ -476,7 +476,7 @@ class _SprintTextFieldState extends State<SprintTextField> {
             onPressed: widget.onCancel,
             child: Text(
               widget.cancelLabel!,
-              style: context.text.label.copyWith(color: context.colors.primary),
+              style: context.text.label.copyWith(color: context.colors.primaryInk),
             ),
           ),
       ],

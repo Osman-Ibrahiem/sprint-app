@@ -287,7 +287,7 @@ class _QueueRow extends ConsumerWidget {
           decoration: BoxDecoration(
             color: selected || hovered ? colors.surfaceSunken : colors.surface,
             borderRadius: SprintRadius.lgBorder,
-            border: Border.all(color: selected ? colors.primary : colors.line),
+            border: Border.all(color: selected ? colors.selected : colors.line),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -73,7 +73,7 @@ void main() {
     expect(semantics.label, contains('الإيميل مش صح'));
   });
 
-  testWidgets('focus draws a 2px primary border', (tester) async {
+  testWidgets('focus draws a 2px focus-ring border', (tester) async {
     await pump(
       tester,
       const SprintTextField(label: 'الاسم', placeholder: 'اسمك'),
@@ -81,7 +81,7 @@ void main() {
     await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();
     final border = fieldDecoration(tester).border! as Border;
-    expect(border.top.color, colors.primary);
+    expect(border.top.color, colors.focusRing);
     expect(border.top.width, SprintExtras.focusRingWidth);
   });
 
@@ -288,12 +288,15 @@ void main() {
         final editable = tester.widget<EditableText>(find.byType(EditableText));
         expect(editable.style.color, colors.ink);
 
-        // Focused: 2px primary.
+        // Focused: 2px focus-ring.
         await tester.tap(find.byType(TextField));
         await tester.pump();
         expect(
           (fieldDecoration(tester).border! as Border).top,
-          BorderSide(color: colors.primary, width: SprintExtras.focusRingWidth),
+          BorderSide(
+            color: colors.focusRing,
+            width: SprintExtras.focusRingWidth,
+          ),
         );
 
         // Error: danger-soft, except on search (decision U2).

@@ -95,14 +95,14 @@ void main() {
     return (box.decoration as BoxDecoration).color;
   }
 
-  testWidgets('tab bar active styling: Fill icon and primary label', (
+  testWidgets('tab bar active styling: Fill icon and primary-ink label', (
     tester,
   ) async {
     await pumpNav(tester, destinations(), form: NavigationForm.tabBar);
     expect(find.byIcon(Icons.home), findsOneWidget);
     expect(find.byIcon(Icons.home_outlined), findsNothing);
     final label = tester.widget<Text>(find.text('الرئيسية'));
-    expect(label.style!.color, colors.primary);
+    expect(label.style!.color, colors.primaryInk);
   });
 
   testWidgets('Apple tab bar is translucent and has no pill', (tester) async {
@@ -178,7 +178,7 @@ void main() {
     );
   });
 
-  testWidgets('badges: danger on-danger, hidden at 0, 99+ above 99, spoken', (
+  testWidgets('badges: badge on-badge, hidden at 0, 99+ above 99, spoken', (
     tester,
   ) async {
     await pumpNav(
@@ -201,7 +201,7 @@ void main() {
           .ancestor(of: find.text('3'), matching: find.byType(DecoratedBox))
           .first,
     );
-    expect((badgeBox.decoration as BoxDecoration).color, colors.danger);
+    expect((badgeBox.decoration as BoxDecoration).color, colors.badge);
 
     final handle = tester.ensureSemantics();
     expect(find.bySemanticsLabel('حجوزاتي، 3 غير مقروء'), findsOneWidget);

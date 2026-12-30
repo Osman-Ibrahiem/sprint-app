@@ -80,8 +80,8 @@ class SlotChip extends StatelessWidget {
     final pressed = s == AdaptivePressState.pressed;
     return switch (state) {
       SlotState.available => pressed ? c.primarySoftHover : c.surfaceSunken,
-      SlotState.selected => pressed ? c.primaryPressed : c.primaryHover,
-      SlotState.fewLeft => pressed ? c.voltPressed : c.voltHover,
+      SlotState.selected => pressed ? c.selectedPressed : c.selectedHover,
+      SlotState.fewLeft => pressed ? c.primarySoftPressed : c.primarySoftHover,
       SlotState.inRange => pressed ? c.primarySoftPressed : c.primarySoftHover,
       _ => resting,
     };
@@ -107,14 +107,14 @@ class SlotChip extends StatelessWidget {
         remaining == null ? null : l10n.slotAvailablePlaces(remaining!),
       ),
       SlotState.selected => (
-        colors.primary,
-        colors.onPrimary,
+        colors.selected,
+        colors.onSelected,
         null,
         l10n.slotSelected,
       ),
       SlotState.fewLeft => (
-        colors.volt,
-        colors.onVolt,
+        colors.surfaceSunken,
+        colors.warning,
         null,
         l10n.slotFewLeft(remaining ?? 0),
       ),

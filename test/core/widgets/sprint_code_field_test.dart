@@ -124,7 +124,7 @@ void main() {
 
     node.requestFocus();
     await tester.pumpAndSettle();
-    expect((box(tester, 0).border! as Border).top.color, colors.primary);
+    expect((box(tester, 0).border! as Border).top.color, colors.focusRing);
 
     await pumpWidgetUnderAndSettle(
       tester,

@@ -60,7 +60,7 @@ class BookingRow extends StatelessWidget {
         vertical: SprintSpacing.space1,
       ),
       decoration: BoxDecoration(
-        color: isToday ? colors.volt : colors.surfaceSunken,
+        color: isToday ? colors.selected : colors.surfaceSunken,
         borderRadius: SprintRadius.smBorder,
       ),
       child: Row(
@@ -70,7 +70,7 @@ class BookingRow extends StatelessWidget {
             child: Text(
               dateLabel,
               style: text.label.copyWith(
-                color: isToday ? colors.onVolt : colors.ink,
+                color: isToday ? colors.onSelected : colors.ink,
               ),
             ),
           ),
@@ -78,7 +78,7 @@ class BookingRow extends StatelessWidget {
           SprintIcon(
             PhosphorIconsRegular.clock,
             size: SprintSize.iconSm,
-            color: isToday ? colors.onVolt : colors.ink,
+            color: isToday ? colors.onSelected : colors.ink,
           ),
         ],
       ),
@@ -113,7 +113,7 @@ class BookingRow extends StatelessWidget {
                   style: text.code.copyWith(color: colors.inkMuted),
                 ),
               ),
-              Text(action, style: text.label.copyWith(color: colors.primary)),
+              Text(action, style: text.label.copyWith(color: colors.primaryInk)),
             ],
           ),
         ],
@@ -148,7 +148,7 @@ class BookingRow extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: SprintRadius.lgBorder,
                       border: Border.all(
-                        color: colors.primary,
+                        color: colors.selected,
                         width: SprintExtras.selectedBorderWidth,
                       ),
                     ),

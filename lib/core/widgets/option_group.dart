@@ -67,7 +67,7 @@ class OptionGroup<T> extends StatelessWidget {
                           SprintIcon(
                             Icons.check,
                             size: SprintSize.iconMd,
-                            color: colors.primary,
+                            color: colors.ink,
                           ),
                         ],
                       ],

@@ -171,8 +171,8 @@ class _BookingTicketState extends State<BookingTicket> {
     final format = SprintFormat(Localizations.localeOf(context).languageCode);
     final past = widget.state == BookingTicketState.past;
     final dateLine = format.dateTimeLine(widget.start!, widget.end!);
-    final bandBg = past ? colors.surfaceSunken : colors.volt;
-    final bandFg = past ? colors.inkMuted : colors.onVolt;
+    final bandBg = past ? colors.surfaceSunken : colors.selected;
+    final bandFg = past ? colors.inkMuted : colors.onSelected;
     final spokenCode = widget.code.split('').join(' ');
     final spoken = l10n.ticketSpoken(
       widget.facilityName,

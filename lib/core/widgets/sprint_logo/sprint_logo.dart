@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
@@ -10,8 +12,8 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 enum LogoVariant { mark, tilePrimary, tileInk, lockupAr, lockupEn }
 
 /// Draws the Sprint mark and its lockups. The SVGs carry fixed colours in both
-/// themes; only the bare mark switches to the primary tile when `volt` would
-/// not have enough contrast with the surface behind it.
+/// themes; only the bare mark turns white when `primary` would not have enough
+/// contrast with the surface behind it (on the `primary` splash, for example).
 class SprintLogo extends StatelessWidget {
   const SprintLogo({
     required this.variant,
@@ -28,10 +30,13 @@ class SprintLogo extends StatelessWidget {
   /// The surface the logo sits on, used for the bare-mark contrast rule.
   final Color? backgroundColor;
 
-  static const markAsset = 'docs/design-system/logo/sprint-mark.svg';
+  static const markAsset = 'docs/design-system-v2/logo/svg/sprint-mark-clay.svg';
+  static const markWhiteAsset =
+      'docs/design-system-v2/logo/svg/sprint-mark-white.svg';
   static const tilePrimaryAsset =
-      'docs/design-system/logo/sprint-tile-primary.svg';
-  static const tileInkAsset = 'docs/design-system/logo/sprint-tile-ink.svg';
+      'docs/design-system-v2/logo/svg/sprint-tile.svg';
+  static const tileInkAsset =
+      'docs/design-system-v2/logo/svg/sprint-tile-dark.svg';
 
   static const markKey = ValueKey<String>('logo-mark');
 
@@ -42,10 +47,10 @@ class SprintLogo extends StatelessWidget {
   }) {
     switch (variant) {
       case LogoVariant.mark:
-        return _contrastWithVolt(backgroundLuminance) >=
+        return _contrastWithMark(backgroundLuminance) >=
                 SprintExtras.logoMarkContrastThreshold
             ? markAsset
-            : tilePrimaryAsset;
+            : markWhiteAsset;
       case LogoVariant.tilePrimary:
       case LogoVariant.lockupAr:
       case LogoVariant.lockupEn:
@@ -55,14 +60,10 @@ class SprintLogo extends StatelessWidget {
     }
   }
 
-  static double _contrastWithVolt(double backgroundLuminance) {
-    final volt = SprintColors.light.volt.computeLuminance();
-    final lighter = backgroundLuminance > volt
-        ? backgroundLuminance
-        : volt;
-    final darker = backgroundLuminance > volt
-        ? volt
-        : backgroundLuminance;
+  static double _contrastWithMark(double backgroundLuminance) {
+    final mark = SprintColors.light.primary.computeLuminance();
+    final lighter = math.max(backgroundLuminance, mark);
+    final darker = math.min(backgroundLuminance, mark);
     return (lighter + 0.05) / (darker + 0.05);
   }
 

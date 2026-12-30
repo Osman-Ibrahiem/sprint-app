@@ -56,12 +56,15 @@ void main() {
     expect(find.text('5 أماكن'), findsOneWidget);
 
     await pump(tester, state: SlotState.selected);
-    expect(background(tester), colors.primary);
+    expect(background(tester), colors.selected);
     expect(find.text('مختار'), findsOneWidget);
 
     await pump(tester, state: SlotState.fewLeft, remaining: 2);
-    expect(background(tester), colors.volt);
-    expect(find.text('فاضل مكانين'), findsOneWidget);
+    expect(background(tester), colors.surfaceSunken);
+    expect(
+      tester.widget<Text>(find.text('فاضل مكانين')).style!.color,
+      colors.warning,
+    );
 
     await pump(tester, state: SlotState.full, remaining: 0);
     expect(background(tester), colors.surfaceSunken);
@@ -224,7 +227,7 @@ void main() {
     expect(box.duration, SprintMotion.durationFast);
   });
 
-  testWidgets('the word is always present, so volt is never the only signal', (
+  testWidgets('the word is always present, so colour is never the only signal', (
     tester,
   ) async {
     await pump(tester, state: SlotState.fewLeft, remaining: 2);
@@ -259,8 +262,8 @@ void main() {
             as BoxDecoration;
     final expected = {
       SlotState.available: (colors.surfaceSunken, colors.primarySoftHover),
-      SlotState.selected: (colors.primaryHover, colors.primaryPressed),
-      SlotState.fewLeft: (colors.voltHover, colors.voltPressed),
+      SlotState.selected: (colors.selectedHover, colors.selectedPressed),
+      SlotState.fewLeft: (colors.primarySoftHover, colors.primarySoftPressed),
       SlotState.inRange: (colors.primarySoftHover, colors.primarySoftPressed),
     };
     for (final MapEntry(key: st, value: (hover, pressed)) in expected.entries) {

@@ -34,7 +34,7 @@ class SprintRadioMark extends StatelessWidget {
         : error
         ? colors.danger
         : selected
-        ? colors.primary
+        ? colors.selected
         : colors.controlBorder;
     return Container(
       width: SprintExtras.choiceMarkSize,
@@ -52,7 +52,7 @@ class SprintRadioMark extends StatelessWidget {
   }
 }
 
-/// The 22 mark of a checkbox: `radius-sm` square; selected is a `primary`
+/// The 22 mark of a checkbox: `radius-mark` square; selected is a `selected`
 /// fill with a check (a shape cue), unselected a `control-border` edge,
 /// disabled `line`, error `danger`.
 class SprintCheckboxMark extends StatelessWidget {
@@ -75,16 +75,16 @@ class SprintCheckboxMark extends StatelessWidget {
         : error
         ? colors.danger
         : selected
-        ? colors.primary
+        ? colors.selected
         : colors.controlBorder;
-    final fill = selected ? (enabled ? colors.primary : colors.line) : null;
+    final fill = selected ? (enabled ? colors.selected : colors.line) : null;
     return Container(
       width: SprintExtras.choiceMarkSize,
       height: SprintExtras.choiceMarkSize,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: SprintRadius.smBorder,
+        borderRadius: SprintRadius.markBorder,
         border: Border.all(
           color: edge,
           width: selected
@@ -96,7 +96,7 @@ class SprintCheckboxMark extends StatelessWidget {
           ? SprintIcon(
               PhosphorIconsBold.check,
               size: SprintSize.iconSm,
-              color: colors.onPrimary,
+              color: colors.onSelected,
             )
           : null,
     );

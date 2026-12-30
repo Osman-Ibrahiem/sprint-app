@@ -66,7 +66,7 @@ void main() {
     );
   });
 
-  testWidgets('offer tag is volt and the old price is struck through',
+  testWidgets('offer tag is success on success-soft and the old price is struck through',
       (tester) async {
     await pumpWidgetUnderAndSettle(
       tester,
@@ -78,7 +78,7 @@ void main() {
     final pill = tester.widget<Container>(
       find.ancestor(of: find.text('خصم 20%'), matching: find.byType(Container)).first,
     );
-    expect((pill.decoration! as BoxDecoration).color, light.volt);
+    expect((pill.decoration! as BoxDecoration).color, light.successSoft);
     final old = tester.widget<Text>(find.byKey(FacilityCard.oldPriceKey));
     expect(old.style!.decoration, TextDecoration.lineThrough);
     expect(old.style!.color, light.inkMuted);

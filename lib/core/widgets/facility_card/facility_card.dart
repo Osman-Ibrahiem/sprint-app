@@ -354,7 +354,7 @@ class _TagPill extends StatelessWidget {
     final (fg, bg) = switch (tag.kind) {
       FacilityTagKind.trainer ||
       FacilityTagKind.free => (colors.onPrimarySoft, colors.primarySoft),
-      FacilityTagKind.offer => (colors.onVolt, colors.volt),
+      FacilityTagKind.offer => (colors.success, colors.successSoft),
       FacilityTagKind.sport => (colors.inkMuted, colors.surfaceSunken),
     };
     return Container(

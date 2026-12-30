@@ -120,8 +120,8 @@ void main() {
       final colors = dark ? SprintColors.dark : SprintColors.light;
       final theme = dark ? 'dark' : 'light';
 
-      testWidgets('selected: primary tail, surface circle, primary number, '
-          'on-primary name ($theme)', (tester) async {
+      testWidgets('selected: selected tail, on-selected circle, selected number, '
+          'on-selected name ($theme)', (tester) async {
         await pumpWidgetUnderAndSettle(
           tester,
           DayStrip(
@@ -133,21 +133,21 @@ void main() {
           size: const Size(800, 900),
           dark: dark,
         );
-        expect(tail(tester, sun), colors.primary);
-        expect(circle(tester, sun).color, colors.surface);
+        expect(tail(tester, sun), colors.selected);
+        expect(circle(tester, sun).color, colors.onSelected);
         expect(
           tester.widget<Text>(find.text('15')).style!.color,
-          colors.primary,
+          colors.selected,
         );
         expect(
           tester.widget<Text>(find.byKey(DayStrip.nameKey(sun))).style!.color,
-          colors.onPrimary,
+          colors.onSelected,
         );
         // An unselected day has no tail.
         expect(tail(tester, DateTime(2026, 11, 16)), isNull);
       });
 
-      testWidgets('today: a primary ring and the name in primary ($theme)', (
+      testWidgets('today: an ink ring and the name in ink ($theme)', (
         tester,
       ) async {
         await pumpWidgetUnderAndSettle(
@@ -162,19 +162,19 @@ void main() {
           dark: dark,
         );
         final ring = circle(tester, sat).border! as Border;
-        expect(ring.top.color, colors.primary);
+        expect(ring.top.color, colors.ink);
         expect(
           tester.widget<Text>(find.byKey(DayStrip.nameKey(sat))).style!.color,
-          colors.primary,
+          colors.ink,
         );
-        // Other days: a control-border edge.
+        // Other days: a day-ring edge.
         expect(
           (circle(tester, DateTime(2026, 11, 16)).border! as Border).top.color,
-          colors.controlBorder,
+          colors.dayRing,
         );
       });
 
-      testWidgets('closed: dashed circle, disabled text, no dot ($theme)', (
+      testWidgets('closed: dashed circle, ink-muted text (X5), no dot ($theme)', (
         tester,
       ) async {
         final closed = DateTime(2026, 11, 20);
@@ -202,14 +202,14 @@ void main() {
         expect(circle(tester, closed).color, colors.surface);
         expect(
           tester.widget<Text>(find.text('20')).style!.color,
-          colors.inkDisabled,
+          colors.inkMuted,
         );
         expect(
           tester
               .widget<Text>(find.byKey(DayStrip.nameKey(closed)))
               .style!
               .color,
-          colors.inkDisabled,
+          colors.inkMuted,
         );
       });
     }
@@ -529,10 +529,10 @@ void main() {
                       .decoration
                   as BoxDecoration)
               .color;
-      expect(tailOf(sun), colors.primary);
+      expect(tailOf(sun), colors.selected);
       tester.view.physicalSize = const Size(358, 800);
       await tester.pumpAndSettle();
-      expect(tailOf(sun), colors.primary);
+      expect(tailOf(sun), colors.selected);
       final strip = tester.getRect(find.byType(DayStrip));
       final today = tester.getRect(
         find.byKey(DayStrip.slotKey(DateTime(2026, 11, 14))),

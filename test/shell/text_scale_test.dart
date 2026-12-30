@@ -48,6 +48,9 @@ void main() {
       SprintText.display,
       SprintText.titleLg,
       SprintText.title,
+      SprintText.pageTitle,
+      SprintText.dialogTitle,
+      SprintText.price,
       SprintText.headline,
       SprintText.button,
       SprintText.numberLg,
@@ -62,6 +65,9 @@ void main() {
       expect(s.fontSize, greaterThanOrEqualTo(12));
       expect(s.height, isNotNull);
     }
+    // The two exceptions of the constitution (V).
+    expect(SprintText.tabLabel.fontSize, 11);
+    expect(SprintText.dayName.fontSize, 10);
   });
 
   test('every type token has generic fallback fonts, so a failed font load '

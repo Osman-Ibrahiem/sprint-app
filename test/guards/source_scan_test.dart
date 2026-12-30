@@ -45,10 +45,10 @@ final _rules = <_Rule>[
   ),
   _Rule('string literal in Text(', RegExp(r'\bText\(\s*(const\s+)?[\x27"]')),
   _Rule(
-    'volt used as text, icon, line or foreground',
+    'primary used as text or icon (it is primary-ink there)',
     RegExp(
-      r'(TextStyle|style:|Icon\(|Border|BorderSide|foregroundColor|iconColor|'
-      r'copyWith\(\s*color)[^\n;]*\.volt\b',
+      r'(TextStyle|style:|Icon\(|foregroundColor|iconColor|copyWith\(\s*color)'
+      r'[^\n;]*\.primary\b',
     ),
   ),
 ];

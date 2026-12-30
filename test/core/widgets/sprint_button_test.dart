@@ -347,7 +347,7 @@ void main() {
     expect(find.byKey(const ValueKey('focus-ring-visible')), findsOneWidget);
   });
 
-  testWidgets('no variant fills with volt', (tester) async {
+  testWidgets('no variant fills with selected, the colour of a choice', (tester) async {
     for (final variant in SprintButtonVariant.values) {
       await pump(
         tester,
@@ -358,7 +358,7 @@ void main() {
       );
       expect(
         (surface.decoration as BoxDecoration).color,
-        isNot(colors.volt),
+        isNot(colors.selected),
         reason: variant.name,
       );
     }

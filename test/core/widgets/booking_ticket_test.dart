@@ -34,17 +34,17 @@ BookingTicket ticket({
 void main() {
   final light = SprintColors.light;
 
-  testWidgets('upcoming band is volt with on-volt text', (tester) async {
+  testWidgets('upcoming band is selected with on-selected text', (tester) async {
     await pumpWidgetUnderAndSettle(tester, ticket());
     final band = tester.widget<Container>(find.byKey(BookingTicket.bandKey));
-    expect(band.color, light.volt);
+    expect(band.color, light.selected);
     final text = tester.widget<Text>(
       find.descendant(
         of: find.byKey(BookingTicket.bandKey),
         matching: find.byType(Text),
       ),
     );
-    expect(text.style!.color, light.onVolt);
+    expect(text.style!.color, light.onSelected);
     expect(text.data, contains('·'));
   });
 

@@ -188,7 +188,8 @@ void main() {
     expect(SprintBoldText.step(FontWeight.w400), FontWeight.w500);
     expect(SprintBoldText.step(FontWeight.w500), FontWeight.w600);
     expect(SprintBoldText.step(FontWeight.w600), FontWeight.w700);
-    expect(SprintBoldText.step(FontWeight.w700), FontWeight.w700);
+    expect(SprintBoldText.step(FontWeight.w700), FontWeight.w800);
+    expect(SprintBoldText.step(FontWeight.w800), FontWeight.w800);
 
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(boldText: true);
@@ -207,8 +208,8 @@ void main() {
     );
     expect(SprintBoldText.of(ctx), isTrue);
     expect(ctx.text.body.fontWeight, FontWeight.w500);
-    expect(ctx.text.label.fontWeight, FontWeight.w700);
-    expect(ctx.text.display.fontWeight, FontWeight.w700);
+    expect(ctx.text.label.fontWeight, FontWeight.w800);
+    expect(ctx.text.display.fontWeight, FontWeight.w800);
     // Flutter's own bold is off below, so a Text does not jump to bold.
     expect(MediaQuery.boldTextOf(ctx), isFalse);
   });

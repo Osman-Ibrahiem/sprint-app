@@ -253,7 +253,7 @@ class _Card extends ConsumerWidget {
         decoration: BoxDecoration(
           borderRadius: SprintRadius.lgBorder,
           border: Border.all(
-            color: colors.primary,
+            color: colors.selected,
             width: SprintExtras.focusRingWidth,
           ),
         ),

@@ -87,9 +87,10 @@ flutter:
   # The logo SVGs are drawn straight from the design-system source; no copy
   # (research R7).
   assets:
-    - docs/design-system/logo/sprint-mark.svg
-    - docs/design-system/logo/sprint-tile-ink.svg
-    - docs/design-system/logo/sprint-tile-primary.svg
+    - docs/design-system-v2/logo/svg/sprint-mark-clay.svg
+    - docs/design-system-v2/logo/svg/sprint-mark-white.svg
+    - docs/design-system-v2/logo/svg/sprint-tile.svg
+    - docs/design-system-v2/logo/svg/sprint-tile-dark.svg
     - assets/demo/
 
   fonts:
@@ -103,4 +104,6 @@ flutter:
           weight: 600
         - asset: assets/fonts/Cairo-Bold.ttf
           weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800
 

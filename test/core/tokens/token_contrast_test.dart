@@ -40,9 +40,18 @@ void main() {
       // C1: a bordered control may sit on any ground.
       ('control-border on $g', c.controlBorder, ground, control),
     ],
-    ('primary on surface', c.primary, c.surface, text),
-    ('primary on bg', c.primary, c.bg, text),
-    ('primary on surface-raised', c.primary, c.surfaceRaised, text),
+    // Orange as text or an icon is primary-ink; primary itself is a fill.
+    ('primary-ink on surface', c.primaryInk, c.surface, text),
+    ('primary-ink on bg', c.primaryInk, c.bg, text),
+    ('primary-ink on surface-raised', c.primaryInk, c.surfaceRaised, text),
+    // What is chosen, and the grounds of tracks and selected rows.
+    ('on-selected on selected', c.onSelected, c.selected, text),
+    ('on-selected on selected-hover', c.onSelected, c.selectedHover, text),
+    ('on-selected on selected-pressed', c.onSelected, c.selectedPressed, text),
+    ('ink-muted on surface-track', c.inkMuted, c.surfaceTrack, text),
+    ('ink on segment-on', c.ink, c.segmentOn, text),
+    ('ink-muted on row-selected', c.inkMuted, c.rowSelected, text),
+    ('on-badge on badge', c.onBadge, c.badge, text),
     // Fills and their labels, every state (U1 hover and pressed).
     ('on-primary on primary', c.onPrimary, c.primary, text),
     ('on-primary on primary-hover', c.onPrimary, c.primaryHover, text),
@@ -63,9 +72,6 @@ void main() {
     ('on-danger on danger', c.onDanger, c.danger, text),
     ('on-danger on danger-hover', c.onDanger, c.dangerHover, text),
     ('on-danger on danger-pressed', c.onDanger, c.dangerPressed, text),
-    ('on-volt on volt', c.onVolt, c.volt, text),
-    ('on-volt on volt-hover', c.onVolt, c.voltHover, text),
-    ('on-volt on volt-pressed', c.onVolt, c.voltPressed, text),
     // Status colours as text on their soft grounds and on surface (C2).
     ('success on surface', c.success, c.surface, text),
     ('success on success-soft', c.success, c.successSoft, text),
@@ -98,15 +104,15 @@ void main() {
     });
   }
 
-  test('the measured values of decisions C1 and C2', () {
+  test('the measured values of control-border (C1) and success (C2)', () {
     final l = SprintColors.light;
     final d = SprintColors.dark;
-    expect(ratio(l.controlBorder, l.bg), closeTo(3.27, 0.01));
-    expect(ratio(l.controlBorder, l.surface), closeTo(3.51, 0.01));
-    expect(ratio(l.controlBorder, l.surfaceSunken), closeTo(3.08, 0.01));
-    expect(ratio(d.controlBorder, d.surfaceRaised), closeTo(3.16, 0.01));
-    expect(ratio(l.success, l.successSoft), closeTo(4.72, 0.01));
-    expect(ratio(l.success, l.surface), closeTo(5.28, 0.01));
+    expect(ratio(l.controlBorder, l.bg), closeTo(3.28, 0.01));
+    expect(ratio(l.controlBorder, l.surface), closeTo(3.49, 0.01));
+    expect(ratio(l.controlBorder, l.surfaceSunken), closeTo(3.16, 0.01));
+    expect(ratio(d.controlBorder, d.surfaceRaised), closeTo(3.35, 0.01));
+    expect(ratio(l.success, l.successSoft), closeTo(5.59, 0.01));
+    expect(ratio(l.success, l.surface), closeTo(6.5, 0.01));
   });
 
   test('hover and pressed fills differ from their resting fill (U1)', () {
@@ -171,7 +177,6 @@ void main() {
       final series = [c.chart1, c.chart2, c.chart3, c.chart4, c.chart5];
       for (final s in series) {
         expect(ratio(s, c.surface), greaterThanOrEqualTo(3.0));
-        expect(s, isNot(c.volt));
       }
       expect(c.chartGrid, c.line);
       const matrices = {
@@ -256,12 +261,5 @@ void main() {
         expect(ratio(c.inkMuted, g), greaterThanOrEqualTo(4.5));
       }
     }
-  });
-
-  test('volt hover and pressed steps are visible and ordered (X3)', () {
-    final c = SprintColors.light;
-    expect(ratio(c.voltHover, c.volt), greaterThanOrEqualTo(1.15));
-    expect(ratio(c.voltPressed, c.volt), greaterThanOrEqualTo(1.35));
-    expect(ratio(c.voltPressed, c.voltHover), greaterThanOrEqualTo(1.1));
   });
 }

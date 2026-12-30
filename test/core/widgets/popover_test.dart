@@ -85,7 +85,7 @@ void main() {
 
   for (final dark in [false, true]) {
     final colors = dark ? SprintColors.dark : SprintColors.light;
-    testWidgets('radio: 22, selected a 6 primary ring, the others a 2 '
+    testWidgets('radio: 22, selected a 6 selected ring, the others a 2 '
         'control-border ring (${dark ? 'dark' : 'light'})', (tester) async {
       await open(tester, dark: dark);
       for (var i = 0; i < 2; i++) {
@@ -94,7 +94,7 @@ void main() {
           const Size.square(SprintExtras.popoverRadioSize),
         );
       }
-      expect(ring(tester, 0).color, colors.primary);
+      expect(ring(tester, 0).color, colors.selected);
       expect(ring(tester, 0).width, SprintExtras.popoverRadioSelectedRing);
       expect(ring(tester, 1).color, colors.controlBorder);
       expect(ring(tester, 1).width, SprintExtras.popoverRadioRing);

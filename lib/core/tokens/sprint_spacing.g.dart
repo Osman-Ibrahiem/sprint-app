@@ -1,5 +1,5 @@
 // GENERATED CODE - DO NOT EDIT.
-// Source: docs/design-system/tokens.json (run `dart run tool/gen_tokens.dart`).
+// Source: docs/design-system-v2/tokens.json (run `dart run tool/gen_tokens.dart`).
 // dart format off
 abstract final class SprintSpacing {
   static const double space1 = 4.0;

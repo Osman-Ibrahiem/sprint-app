@@ -1,5 +1,5 @@
-// Generates lib/core/tokens/*.g.dart and docs/design-system/tokens.css from
-// docs/design-system/tokens.json.
+// Generates lib/core/tokens/*.g.dart and docs/design-system-v2/tokens.css from
+// docs/design-system-v2/tokens.json.
 //
 // Run: dart run tool/gen_tokens.dart
 // Contract: specs/001-foundation/contracts/tokens.md
@@ -8,12 +8,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-const tokensPath = 'docs/design-system/tokens.json';
+const tokensPath = 'docs/design-system-v2/tokens.json';
 const outDir = 'lib/core/tokens';
-const cssPath = 'docs/design-system/tokens.css';
+const cssPath = 'docs/design-system-v2/tokens.css';
 
 const _header = '''// GENERATED CODE - DO NOT EDIT.
-// Source: docs/design-system/tokens.json (run `dart run tool/gen_tokens.dart`).
+// Source: docs/design-system-v2/tokens.json (run `dart run tool/gen_tokens.dart`).
 // dart format off
 ''';
 
@@ -413,6 +413,15 @@ String generateCss(Map<String, dynamic> json) {
   final families =
       (json['type'] as Map<String, dynamic>)['families'] as Map<String, dynamic>;
   families.forEach((k, v) => b.writeln('  --font-$k: $v;'));
+  for (final g in ((json['type'] as Map<String, dynamic>)['groups'] as List)
+      .cast<Map<String, dynamic>>()) {
+    for (final t in (g['styles'] as List).cast<Map<String, dynamic>>()) {
+      b.writeln(
+        '  --type-${t['name']}: ${t['fontWeight']} ${t['fontSize']}/'
+        '${t['lineHeight']} var(--font-${g['family']});',
+      );
+    }
+  }
   for (final t in _tokens(json, 'motion')) {
     b.writeln('  --${t['name']}: ${t['value']};');
   }
