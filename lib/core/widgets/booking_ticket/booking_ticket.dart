@@ -177,7 +177,7 @@ class _BookingTicketState extends State<BookingTicket> {
   Widget _ticket(BuildContext context, {required bool wide}) {
     final l10n = AppLocalizations.of(context);
     final format = SprintFormat.of(context);
-    final info = _info(context, l10n, format);
+    final info = _info(context, l10n, format, wide: wide);
     final entry = _showQr ? _entry(context, l10n, wide: wide) : null;
 
     return Semantics(
@@ -207,12 +207,13 @@ class _BookingTicketState extends State<BookingTicket> {
     );
   }
 
-  /// The place, and the booking's facts two by two.
+  /// The place, and the booking's facts in a small grid.
   Widget _info(
     BuildContext context,
     AppLocalizations l10n,
-    SprintFormat format,
-  ) {
+    SprintFormat format, {
+    required bool wide,
+  }) {
     final colors = context.colors;
     final footer = widget.footer;
     final today = widget.state == BookingTicketState.today;
@@ -252,6 +253,7 @@ class _BookingTicketState extends State<BookingTicket> {
           const SizedBox(height: SprintSpacing.space2),
           _Facts(
             muted: _over,
+            columns: wide ? 3 : 2,
             facts: [
               (
                 l10n.bookingRowDate,
@@ -262,24 +264,10 @@ class _BookingTicketState extends State<BookingTicket> {
                 (l10n.bookingRowTrainer, widget.trainerName!),
               (widget.priceLabel ?? l10n.ticketPaid, widget.paid),
             ],
+            // With a QR the code is under it.
+            code: _showQr ? null : (l10n.ticketCodeLabel, widget.code),
           ),
-          if (!_showQr) ...[
-            const SizedBox(height: SprintSpacing.space2),
-            Text(
-              l10n.ticketCodeLabel,
-              style: context.text.micro.copyWith(color: colors.inkMuted),
-            ),
-            LtrIsolate(
-              child: Text(
-                widget.code,
-                key: BookingTicket.codeKey,
-                style: context.text.code.copyWith(
-                  color: _over ? colors.inkMuted : null,
-                ),
-              ),
-            ),
-          ],
-          if (!_over) ...[
+          if (_showQr) ...[
             const SizedBox(height: SprintSpacing.space3),
             _cancelLine(context, l10n, format),
           ],
@@ -416,59 +404,76 @@ class _BookingTicketState extends State<BookingTicket> {
   }
 }
 
-/// Labels over values, two in a row, and one in a row when large text would
+/// Labels over values in [columns], and one in a row when large text would
 /// break a time or a price.
 class _Facts extends StatelessWidget {
-  const _Facts({required this.facts, required this.muted});
+  const _Facts({
+    required this.facts,
+    required this.columns,
+    required this.muted,
+    this.code,
+  });
 
   final List<(String, String)> facts;
+
+  /// The booking's code, last and left to right.
+  final (String, String)? code;
+  final int columns;
   final bool muted;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final single =
+    final large =
         MediaQuery.textScalerOf(context).scale(1) >
         SprintExtras.navLabelMaxTextScale;
+    final valueStyle = context.text.bodyStrong.copyWith(
+      color: muted ? colors.inkMuted : null,
+    );
 
-    Widget fact((String, String) fact) => Column(
+    Widget fact(String label, Widget value) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          fact.$1,
+          label,
           style: context.text.micro.copyWith(color: colors.inkMuted),
         ),
-        Text(
-          fact.$2,
-          style: context.text.bodyStrong.copyWith(
-            color: muted ? colors.inkMuted : null,
-          ),
-        ),
+        value,
       ],
     );
+
+    final cells = [
+      for (final (label, value) in facts)
+        fact(label, Text(value, style: valueStyle)),
+      if (code case (final label, final value))
+        fact(
+          label,
+          LtrIsolate(
+            child: Text(value, key: BookingTicket.codeKey, style: valueStyle),
+          ),
+        ),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       spacing: SprintSpacing.space2,
       children: [
-        if (single)
-          for (final f in facts) fact(f)
+        if (large)
+          ...cells
         else
-          for (var i = 0; i < facts.length; i += 2)
+          for (var row = 0; row < cells.length; row += columns)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: SprintSpacing.space3,
               children: [
-                // The day is longer than the time.
-                Expanded(flex: 5, child: fact(facts[i])),
-                Expanded(
-                  flex: 4,
-                  child: i + 1 < facts.length
-                      ? fact(facts[i + 1])
-                      : const SizedBox.shrink(),
-                ),
+                for (var i = row; i < row + columns; i++)
+                  Expanded(
+                    // The day, first in its row, is longer than the time.
+                    flex: i == row ? 5 : 4,
+                    child: i < cells.length ? cells[i] : const SizedBox.shrink(),
+                  ),
               ],
             ),
       ],

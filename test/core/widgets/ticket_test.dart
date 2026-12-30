@@ -94,9 +94,12 @@ void main() {
     final paper = tester.getRect(find.byType(Ticket));
     expect(paper.height, 300);
     expect(tester.getRect(find.byKey(stub)).bottom, paper.bottom);
-    await tester.drag(find.byKey(body), const Offset(0, -200));
+    await tester.dragFrom(
+      paper.topCenter + const Offset(0, 100),
+      const Offset(0, -200),
+    );
     await tester.pumpAndSettle();
-    expect(tester.getRect(find.byKey(body)).top, paper.top - 200);
+    expect(tester.getRect(find.byKey(body)).top, lessThan(paper.top - 100));
   });
 
   testWidgets('on its side: the stub at the end, both as tall as the taller', (

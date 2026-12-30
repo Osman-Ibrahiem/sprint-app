@@ -90,6 +90,10 @@ void main() {
       expect(find.byKey(BookingTicket.qrKey), findsNothing);
       expect(find.byType(StatusBadge), findsOneWidget);
       expect(find.text('SPR-4821'), findsOneWidget);
+      expect(
+        tester.getRect(find.text('SPR-4821')).right,
+        closeTo(tester.getRect(find.text('كود الحجز')).right, 0.5),
+      );
       expect(find.text('الإلغاء مش متاح'), findsNothing);
     }
   });
@@ -108,6 +112,8 @@ void main() {
     expect(paper(tester).stub, isNull);
     expect(find.byKey(BookingTicket.qrKey), findsNothing);
     expect(find.text('في انتظار الدفع'), findsOneWidget);
+    // It can still be cancelled, from the screen's own button.
+    expect(find.text('الإلغاء مش متاح'), findsNothing);
   });
 
   testWidgets('the QR is dark on white in both themes', (tester) async {
