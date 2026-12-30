@@ -350,10 +350,11 @@ class _Words extends StatelessWidget {
                 if (card.price.oldAmount != null) ...[
                   TextSpan(
                     text: card.price.oldAmount,
-                    // Without its own colour the line comes out black on web.
+                    // Cairo's own line is too thin to see over a photo.
                     style: style.copyWith(
                       decoration: TextDecoration.lineThrough,
                       decorationColor: style.color,
+                      decorationThickness: SprintExtras.photoStrikeThickness,
                     ),
                   ),
                   const TextSpan(text: '  '),

@@ -119,6 +119,9 @@ abstract final class SprintExtras {
   static const double photoScrimSide = 0.86;
   static const double photoHoverVeil = 0.08;
 
+  /// The line through an old price on a photo, times the font's own.
+  static const double photoStrikeThickness = 2.5;
+
   /// The whole card shrinks a little while it is pressed.
   static const double facilityPressedScale = 0.98;
 
