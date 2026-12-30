@@ -20,7 +20,7 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await tester.drag(scroller, const Offset(0, -120));
+    await tester.drag(scroller, const Offset(0, -80));
     await tester.pumpAndSettle();
 
     double offset() =>

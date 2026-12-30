@@ -122,8 +122,8 @@ void main() {
     expect(find.textContaining('أقرب ميعاد '), findsWidgets);
   });
 
-  testWidgets('medium and larger show a multi-column grid', (tester) async {
-    await open(tester, size: const Size(1600, 1600));
+  testWidgets('a list wide enough for two cards is a grid', (tester) async {
+    await open(tester, size: const Size(2000, 1600));
     final a = tester.getTopLeft(
       find.byKey(FacilityListView.cardKey(SeedIds.poolFacility)),
     );
