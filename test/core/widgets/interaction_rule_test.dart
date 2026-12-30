@@ -21,6 +21,16 @@ void main() {
     return (c.decoration as BoxDecoration?)?.color;
   }
 
+  /// A facility card is its photo: hover lays a light veil over it.
+  Color? veil(WidgetTester tester, Finder within) => tester
+      .widget<ColoredBox>(
+        find.descendant(
+          of: within,
+          matching: find.byKey(FacilityCard.veilKey),
+        ),
+      )
+      .color;
+
   Color? fill(WidgetTester tester, Finder within) =>
       (tester
                   .widget<DecoratedBox>(
@@ -98,9 +108,7 @@ void main() {
       kind: FacilityKind.paid,
       name: 'حمام السباحة',
       owningUnit: 'كلية التربية الرياضية',
-      unitCount: 6,
-      tags: const [],
-      availability: AvailabilityLevel.plenty,
+      place: PlaceLook.pool,
       price: const FacilityPrice(amount: '120 ج.م'),
       onTap: () {},
     ),
@@ -162,7 +170,11 @@ void main() {
       );
       // The last pressable of the family (an unselected one where it matters).
       final target = find.byType(AdaptivePressable).last;
-      final read = name == 'booking row' ? ownFill : fill;
+      final read = switch (name) {
+        'booking row' => ownFill,
+        'facility card' => veil,
+        _ => fill,
+      };
       final resting = read(tester, target);
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);

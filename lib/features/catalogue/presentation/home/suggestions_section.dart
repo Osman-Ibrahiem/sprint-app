@@ -5,7 +5,6 @@ import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
-import 'package:sprint/core/widgets/facility_card/facility_card.dart';
 import 'package:sprint/features/catalogue/domain/home_content.dart';
 import 'package:sprint/features/catalogue/presentation/widgets/facility_card_mapper.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
@@ -34,8 +33,6 @@ class SuggestionsSection extends ConsumerWidget {
         const SizedBox(height: SprintSpacing.space3),
         for (final s in suggestions) ...[
           Builder(builder: (context) {
-            final inputs = facilityCardInputs(
-                summary: s.facility, session: session, l10n: l10n);
             final id = s.facility.facility.id;
             final reason = switch (s.reason) {
               BookedTypeBefore(:final type) =>
@@ -45,15 +42,10 @@ class SuggestionsSection extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                FacilityCard(
-                  kind: inputs.kind,
-                  name: inputs.name,
-                  owningUnit: inputs.owningUnit,
-                  unitCount: inputs.unitCount,
-                  tags: inputs.tags,
-                  availability: inputs.availability,
-                  availableCount: inputs.availableCount,
-                  price: inputs.price,
+                facilityCardOf(
+                  summary: s.facility,
+                  session: session,
+                  l10n: l10n,
                   onTap: () => context.go(AppPaths.facilityDetails(id)),
                 ),
                 Padding(

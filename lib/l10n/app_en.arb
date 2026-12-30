@@ -220,10 +220,6 @@
   "statusOpen": "Open",
   "statusInProgress": "In progress",
   "statusResolved": "Resolved",
-  "facilityPhotoPlaceholder": "Facility photo",
-  "facilityTrainerTag": "With trainer",
-  "facilityFreeTag": "Free",
-  "facilityUnitCount": "{count, plural, =1{1 unit} other{{count} units}}",
   "facilityAvailabilityPlenty": "Available today",
   "facilityAvailabilityFew": "Few places left",
   "facilityAvailabilityNone": "No slots today",
@@ -326,13 +322,6 @@
     "placeholders": {
       "status": {
         "type": "String"
-      }
-    }
-  },
-  "@facilityUnitCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -561,19 +550,7 @@
   "catalogueFacilityNotFoundBody": "The link may be wrong, or the facility isn't published.",
   "catalogueBackToFacilities": "Back to facilities",
   "cataloguePanePrompt": "Pick a facility to see its details",
-  "cataloguePriceRange": "EGP {min}–{max}",
-  "@cataloguePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "catalogueTagFree": "Free",
-  "catalogueTagTrainer": "With a trainer",
   "catalogueHomeTitle": "Discover facilities",
   "catalogueHomeTypesTitle": "Facility types",
   "catalogueHomeFeaturedTitle": "Featured facilities",
@@ -1869,5 +1846,22 @@
       }
     }
   },
-  "ticketTime": "Time"
+  "ticketTime": "Time",
+  "facilityNearest": "Next at {time}",
+  "@facilityNearest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityPriceFrom": "From {price}",
+  "@facilityPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityVacant": "Open"
 }

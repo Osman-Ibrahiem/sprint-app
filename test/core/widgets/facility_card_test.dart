@@ -3,175 +3,293 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
+import 'package:sprint/core/widgets/facility_card/facility_mosaic.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
+import 'package:sprint/core/widgets/place/place_photo.dart';
 
 import '../../helpers/widget_harness.dart';
 
+const _next = FacilityNext(time: '2:00 م', spots: '39 مكان');
+
 FacilityCard card({
   FacilityKind kind = FacilityKind.paid,
-  FacilityCardLayout layout = FacilityCardLayout.vertical,
+  FacilityCardForm form = const FacilityCardForm.wide(),
   String name = 'حمام السباحة',
-  List<FacilityTag> tags = const [],
-  AvailabilityLevel availability = AvailabilityLevel.plenty,
-  FacilityPrice price = const FacilityPrice(
-    amount: '120 ج.م',
-    audienceLabel: 'سعر الطلاب والعاملين',
-  ),
-  ImageProvider? photo,
-  Object? heroTag,
+  FacilityNext? next = _next,
+  FacilityPrice price = const FacilityPrice(amount: '120 ج.م'),
   VoidCallback? onTap,
-}) =>
-    FacilityCard(
-      kind: kind,
-      layout: layout,
-      name: name,
-      owningUnit: 'كلية التربية الرياضية',
-      unitCount: 6,
-      tags: tags,
-      availability: availability,
-      price: price,
-      photo: photo,
-      heroTag: heroTag,
-      onTap: onTap ?? () {},
-    );
+}) => FacilityCard(
+  kind: kind,
+  place: PlaceLook.pool,
+  form: form,
+  name: name,
+  owningUnit: 'كلية التربية الرياضية',
+  next: next,
+  price: price,
+  onTap: onTap ?? () {},
+);
+
+/// WCAG contrast of [text] on [scrim] at [alpha] over a white photo, the
+/// worst one there can be.
+double contrastOnWhite(Color text, Color scrim, double alpha) {
+  final ground = Color.alphaBlend(
+    scrim.withValues(alpha: alpha),
+    const Color.from(alpha: 1, red: 1, green: 1, blue: 1),
+  );
+  final a = text.computeLuminance();
+  final b = ground.computeLuminance();
+  return ((a > b ? a : b) + 0.05) / ((a > b ? b : a) + 0.05);
+}
 
 void main() {
-  final light = SprintColors.light;
-
-  testWidgets('placeholder when no photo, with the Arabic words',
-      (tester) async {
+  testWidgets('the photo is the whole card', (tester) async {
     await pumpWidgetUnderAndSettle(tester, card());
-    expect(find.byKey(FacilityCard.placeholderKey), findsOneWidget);
-    expect(find.text('صورة المنشأة'), findsOneWidget);
-    expect(find.text('متاح النهارده'), findsOneWidget);
-    expect(find.text('سعر الطلاب والعاملين'), findsOneWidget);
+    expect(
+      tester.getRect(find.byType(PlacePhoto)),
+      tester.getRect(find.byType(FacilityCard)),
+    );
+    expect(
+      tester.getSize(find.byType(FacilityCard)).height,
+      SprintExtras.facilityWideHeight,
+    );
   });
 
-  testWidgets('horizontal layout puts a 112-wide photo first', (tester) async {
+  testWidgets('the wide form: name, owner, what is left, the hour, the price', (
+    tester,
+  ) async {
+    await pumpWidgetUnderAndSettle(tester, card());
+    expect(find.text('حمام السباحة'), findsOneWidget);
+    expect(find.text('كلية التربية الرياضية'), findsOneWidget);
+    expect(find.text('39 مكان'), findsOneWidget);
+    expect(find.text('أقرب ميعاد 2:00 م'), findsOneWidget);
+    expect(find.text('120 ج.م'), findsOneWidget);
+    // Arabic: the name starts on the right, the places stand on the left.
+    expect(
+      tester.getCenter(find.text('حمام السباحة')).dx,
+      greaterThan(tester.getCenter(find.text('39 مكان')).dx),
+    );
+  });
+
+  testWidgets('a small tile has the hour alone, a roomy one says what it is', (
+    tester,
+  ) async {
     await pumpWidgetUnderAndSettle(
       tester,
-      card(layout: FacilityCardLayout.horizontal),
+      card(form: const FacilityCardForm.tile()),
     );
-    final placeholder = tester.getRect(find.byKey(FacilityCard.placeholderKey));
-    final whole = tester.getRect(find.byType(FacilityCard));
-    expect(placeholder.width, SprintExtras.facilityPhotoWidth);
-    // RTL: the start side is the right edge.
-    expect(placeholder.right, closeTo(whole.right, 1));
+    expect(find.text('2:00 م'), findsOneWidget);
+    expect(find.text('كلية التربية الرياضية'), findsNothing);
+    await pumpWidgetUnderAndSettle(
+      tester,
+      card(form: const FacilityCardForm.tile(roomy: true)),
+    );
+    expect(find.text('أقرب ميعاد 2:00 م'), findsOneWidget);
   });
 
-  testWidgets('more than three tags trips the debug assert', (tester) async {
-    const tag = FacilityTag(label: 'x', kind: FacilityTagKind.sport);
+  testWidgets('the last places take their own colour, and their words', (
+    tester,
+  ) async {
+    await pumpWidgetUnderAndSettle(
+      tester,
+      card(next: const FacilityNext(time: '2:00 م', spots: 'فاضل 4', few: true)),
+    );
     expect(
-      () => card(tags: const [tag, tag, tag, tag]),
-      throwsAssertionError,
+      tester.widget<Text>(find.text('فاضل 4')).style!.color,
+      SprintColors.light.onPhotoFew,
     );
   });
 
-  testWidgets('offer tag is success on success-soft and the old price is struck through',
-      (tester) async {
+  testWidgets('a day with nothing left says so and has no count', (
+    tester,
+  ) async {
+    await pumpWidgetUnderAndSettle(tester, card(next: null));
+    expect(find.text('مفيش مواعيد النهارده'), findsOneWidget);
+    expect(find.byKey(FacilityCard.spotsKey), findsNothing);
+  });
+
+  testWidgets('an offer strikes the old price beside the new one', (
+    tester,
+  ) async {
     await pumpWidgetUnderAndSettle(
       tester,
       card(
-        tags: const [FacilityTag(label: 'خصم 20%', kind: FacilityTagKind.offer)],
         price: const FacilityPrice(amount: '96 ج.م', oldAmount: '120 ج.م'),
       ),
     );
-    final pill = tester.widget<Container>(
-      find.ancestor(of: find.text('خصم 20%'), matching: find.byType(Container)).first,
-    );
-    expect((pill.decoration! as BoxDecoration).color, light.successSoft);
-    final old = tester.widget<Text>(find.byKey(FacilityCard.oldPriceKey));
-    expect(old.style!.decoration, TextDecoration.lineThrough);
-    expect(old.style!.color, light.inkMuted);
+    final line = tester.widget<Text>(find.byKey(FacilityCard.oldPriceKey));
+    final spans = (line.textSpan! as TextSpan).children!.cast<TextSpan>();
+    expect(spans.first.text, '120 ج.م');
+    expect(spans.first.style!.decoration, TextDecoration.lineThrough);
+    expect(spans.last.text, '96 ج.م');
+    expect(spans.last.style, isNull);
   });
 
-  testWidgets('availability levels each carry an icon and a word',
-      (tester) async {
-    for (final (level, word) in [
-      (AvailabilityLevel.plenty, 'متاح النهارده'),
-      (AvailabilityLevel.few, 'أماكن قليلة'),
-      (AvailabilityLevel.none, 'مفيش مواعيد النهارده'),
-    ]) {
-      await pumpWidgetUnderAndSettle(tester, card(availability: level));
-      expect(find.text(word), findsOneWidget);
-    }
-  });
-
-  testWidgets('guest sees both prices; free shows مجاني and no price',
-      (tester) async {
+  testWidgets('free says مجاني and shows no price', (tester) async {
     await pumpWidgetUnderAndSettle(
       tester,
-      card(
-        price: const FacilityPrice(
-          amount: '120 ج.م',
-          audienceLabel: 'سعر الطلاب والعاملين',
-          externalAmount: '200 ج.م',
-        ),
-      ),
+      card(kind: FacilityKind.free, price: const FacilityPrice()),
     );
-    expect(find.text('120 ج.م'), findsOneWidget);
-    expect(find.textContaining('200 ج.م'), findsOneWidget);
-    await pumpWidgetUnderAndSettle(tester, card(kind: FacilityKind.free));
     expect(find.text('مجاني'), findsOneWidget);
     expect(find.textContaining('ج.م'), findsNothing);
   });
 
-  testWidgets('one pressable target, no button inside, fires onTap',
-      (tester) async {
+  testWidgets('one pressable target that shrinks a little while pressed', (
+    tester,
+  ) async {
     var taps = 0;
     await pumpWidgetUnderAndSettle(tester, card(onTap: () => taps++));
-    expect(find.byType(ElevatedButton), findsNothing);
-    expect(find.byType(TextButton), findsNothing);
-    await tester.tap(find.byType(FacilityCard));
+    double scale() =>
+        tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale;
+    expect(scale(), 1);
+    final press = await tester.startGesture(
+      tester.getCenter(find.byType(FacilityCard)),
+    );
+    await tester.pumpAndSettle();
+    expect(scale(), SprintExtras.facilityPressedScale);
+    await press.up();
+    await tester.pumpAndSettle();
+    expect(scale(), 1);
     expect(taps, 1);
   });
 
-  testWidgets('shadow-card in Light, none in Dark', (tester) async {
-    BoxDecoration shadowDecoration() => tester
-        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-        .map((d) => d.decoration)
-        .whereType<BoxDecoration>()
-        .firstWhere((d) => d.boxShadow != null && d.borderRadius != null);
-    await pumpWidgetUnderAndSettle(tester, card());
-    expect(shadowDecoration().boxShadow, isNotEmpty);
-    await pumpWidgetUnderAndSettle(tester, card(), dark: true);
-    expect(shadowDecoration().boxShadow, isEmpty);
-  });
-
-  testWidgets('a long Arabic name wraps without overflow at 200%',
-      (tester) async {
-    await pumpWidgetUnderAndSettle(
-      tester,
-      card(name: 'صالة اللياقة البدنية المتعددة الأغراض بكلية التربية الرياضية'),
-      textScale: 2,
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('heroTag wraps the photo', (tester) async {
-    await pumpWidgetUnderAndSettle(tester, card(heroTag: 'f-pool'));
-    expect(find.byType(Hero), findsOneWidget);
+  testWidgets('a long name grows the card, in every form and at 300%', (
+    tester,
+  ) async {
+    const name = 'صالة اللياقة البدنية المتعددة الأغراض بكلية التربية الرياضية';
+    for (final form in const [
+      FacilityCardForm.wide(),
+      FacilityCardForm.tile(),
+      FacilityCardForm.tile(
+        minHeight: SprintExtras.facilityLeadHeight,
+        isLead: true,
+      ),
+    ]) {
+      for (final scale in [1.0, 2.0, 3.0]) {
+        await pumpWidgetUnderAndSettle(
+          tester,
+          SizedBox(
+            width: form.isTile ? 206 : 358,
+            child: card(form: form, name: name),
+          ),
+          textScale: scale,
+        );
+        expect(tester.takeException(), isNull);
+        final whole = tester.getRect(find.byType(FacilityCard));
+        final words = tester.getRect(find.text(name));
+        expect(whole.top, lessThan(words.top));
+        expect(whole.bottom, greaterThan(words.bottom));
+      }
+    }
   });
 
   testWidgets('spoken as one sentence', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpWidgetUnderAndSettle(tester, card());
-    final label = tester.getSemantics(find.byType(FacilityCard)).label;
-    expect(label, contains('حمام السباحة'));
-    expect(label, contains('كلية التربية الرياضية'));
-    expect(label, contains('متاح النهارده'));
-    expect(label, contains('120 ج.م'));
+    expect(
+      tester.getSemantics(find.byType(FacilityCard)).label,
+      'منشأة حمام السباحة، كلية التربية الرياضية، 39 مكان، '
+      'أقرب ميعاد 2:00 م، 120 ج.م',
+    );
     handle.dispose();
   });
 
-  testWidgets('loading form has the same width and is silent to readers',
-      (tester) async {
+  testWidgets('the loading form has the same size and is silent to readers', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await pumpWidgetUnderAndSettle(tester, card());
-    final width = tester.getSize(find.byType(FacilityCard)).width;
+    final size = tester.getSize(find.byType(FacilityCard));
     await pumpWidgetUnder(tester, const FacilityCard.loading());
-    expect(tester.getSize(find.byType(FacilityCard)).width, width);
+    expect(tester.getSize(find.byType(FacilityCard)), size);
     expect(find.byKey(FacilityCard.loadingKey), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('.+')), findsNothing);
     handle.dispose();
+  });
+
+  test('white and the "few" colour read over a white photo of every place', () {
+    for (final colors in [SprintColors.light, SprintColors.dark]) {
+      for (final place in PlaceLook.values) {
+        final scrim = place.color(colors);
+        expect(
+          contrastOnWhite(colors.onPhotoLight, scrim, SprintExtras.photoScrim),
+          greaterThanOrEqualTo(4.5),
+          reason: place.name,
+        );
+        expect(
+          contrastOnWhite(colors.onPhotoFew, scrim, SprintExtras.photoScrimFew),
+          greaterThanOrEqualTo(4.5),
+          reason: place.name,
+        );
+      }
+    }
+  });
+
+  group('the mosaic', () {
+    Future<List<Rect>> mosaic(
+      WidgetTester tester, {
+      required double width,
+      int count = 5,
+      double textScale = 1,
+    }) async {
+      await pumpWidgetUnderAndSettle(
+        tester,
+        SizedBox(
+          width: width,
+          child: FacilityMosaic(
+            count: count,
+            builder: (_, index, form) => card(name: 'مكان $index', form: form),
+          ),
+        ),
+        size: Size(width, 2000),
+        textScale: textScale,
+      );
+      expect(tester.takeException(), isNull);
+      return [
+        for (var i = 0; i < count; i++)
+          tester.getRect(
+            find.ancestor(
+              of: find.text('مكان $i'),
+              matching: find.byType(FacilityCard),
+            ),
+          ),
+      ];
+    }
+
+    testWidgets('phone: a big one with two beside it, then a pair', (
+      tester,
+    ) async {
+      final r = await mosaic(tester, width: 358);
+      expect(r[0].right, 358);
+      expect(r[0].height, SprintExtras.facilityLeadHeight);
+      expect(r[1].top, r[0].top);
+      expect(r[2].bottom, moreOrLessEquals(r[0].bottom));
+      expect(r[1].width, lessThan(r[0].width));
+      expect(r[3].top, r[4].top);
+      expect(r[4].width, greaterThan(r[3].width));
+    });
+
+    testWidgets('web: the big one beside two rows of two', (tester) async {
+      final r = await mosaic(tester, width: 1240);
+      expect(r[1].top, r[0].top);
+      expect(r[2].top, r[0].top);
+      expect(r[3].bottom, moreOrLessEquals(r[0].bottom));
+      expect(r[4].bottom, moreOrLessEquals(r[0].bottom));
+    });
+
+    testWidgets('large text: one under the other, full width', (tester) async {
+      final r = await mosaic(tester, width: 358, textScale: 2);
+      for (final rect in r) {
+        expect(rect.width, 358);
+      }
+    });
+
+    testWidgets('any number of facilities fits', (tester) async {
+      for (final width in [328.0, 700.0, 1240.0]) {
+        for (final count in [1, 2, 3, 4, 6]) {
+          final r = await mosaic(tester, width: width, count: count);
+          expect(r, hasLength(count));
+        }
+      }
+    });
   });
 }

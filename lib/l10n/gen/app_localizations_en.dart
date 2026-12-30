@@ -526,26 +526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusResolved => 'Resolved';
 
   @override
-  String get facilityPhotoPlaceholder => 'Facility photo';
-
-  @override
-  String get facilityTrainerTag => 'With trainer';
-
-  @override
-  String get facilityFreeTag => 'Free';
-
-  @override
-  String facilityUnitCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count units',
-      one: '1 unit',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilityAvailabilityPlenty => 'Available today';
 
   @override
@@ -1068,15 +1048,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cataloguePanePrompt => 'Pick a facility to see its details';
 
   @override
-  String cataloguePriceRange(String min, String max) {
-    return 'EGP $min–$max';
-  }
-
-  @override
   String get catalogueTagFree => 'Free';
-
-  @override
-  String get catalogueTagTrainer => 'With a trainer';
 
   @override
   String get catalogueHomeTitle => 'Discover facilities';
@@ -3053,4 +3025,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketTime => 'Time';
+
+  @override
+  String facilityNearest(String time) {
+    return 'Next at $time';
+  }
+
+  @override
+  String facilityPriceFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get facilityVacant => 'Open';
 }

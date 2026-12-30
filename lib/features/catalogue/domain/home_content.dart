@@ -2,9 +2,9 @@ import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/catalogue/domain/facility.dart';
 import 'package:sprint/features/catalogue/domain/facility_summary.dart';
 
-/// How many facilities the featured list shows (R4). A presentation choice,
-/// not a setting.
-const int homeFeaturedLimit = 6;
+/// How many facilities the home shows (R4): the five tiles of its mosaic, and
+/// the rest are one tap away. A presentation choice, not a setting.
+const int homeFeaturedLimit = 5;
 
 /// Why a facility is suggested on the signed-in home (FR-004, R4).
 sealed class SuggestionReason {

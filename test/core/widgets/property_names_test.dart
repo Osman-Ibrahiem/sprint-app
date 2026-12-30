@@ -37,9 +37,10 @@ void main() {
     'SprintLogo': {'variant': (w) => w.variant, 'size': (w) => w.size},
     'FacilityCard': {
       'kind': (w) => w.kind,
-      'layout': (w) => w.layout,
+      'form': (w) => w.form,
+      'place': (w) => w.place,
       'name': (w) => w.name,
-      'tags': (w) => w.tags,
+      'next': (w) => w.next,
       'price': (w) => w.price,
       'onTap': (w) => w.onTap,
     },

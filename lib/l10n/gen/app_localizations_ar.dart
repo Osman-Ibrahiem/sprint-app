@@ -528,27 +528,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusResolved => 'اتحل';
 
   @override
-  String get facilityPhotoPlaceholder => 'صورة المنشأة';
-
-  @override
-  String get facilityTrainerTag => 'بمدرب';
-
-  @override
-  String get facilityFreeTag => 'مجاني';
-
-  @override
-  String facilityUnitCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count وحدات',
-      two: 'وحدتين',
-      one: 'وحدة واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilityAvailabilityPlenty => 'متاح النهارده';
 
   @override
@@ -1061,15 +1040,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cataloguePanePrompt => 'اختيار منشأة لعرض تفاصيلها';
 
   @override
-  String cataloguePriceRange(String min, String max) {
-    return '$min–$max ج.م';
-  }
-
-  @override
   String get catalogueTagFree => 'مجاني';
-
-  @override
-  String get catalogueTagTrainer => 'بمدرب';
 
   @override
   String get catalogueHomeTitle => 'اكتشاف المنشآت';
@@ -3027,4 +2998,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ticketTime => 'الساعة';
+
+  @override
+  String facilityNearest(String time) {
+    return 'أقرب ميعاد $time';
+  }
+
+  @override
+  String facilityPriceFrom(String price) {
+    return 'من $price';
+  }
+
+  @override
+  String get facilityVacant => 'فاضي';
 }

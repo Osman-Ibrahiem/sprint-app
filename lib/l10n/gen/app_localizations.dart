@@ -1004,30 +1004,6 @@ abstract class AppLocalizations {
   /// **'اتحل'**
   String get statusResolved;
 
-  /// No description provided for @facilityPhotoPlaceholder.
-  ///
-  /// In ar, this message translates to:
-  /// **'صورة المنشأة'**
-  String get facilityPhotoPlaceholder;
-
-  /// No description provided for @facilityTrainerTag.
-  ///
-  /// In ar, this message translates to:
-  /// **'بمدرب'**
-  String get facilityTrainerTag;
-
-  /// No description provided for @facilityFreeTag.
-  ///
-  /// In ar, this message translates to:
-  /// **'مجاني'**
-  String get facilityFreeTag;
-
-  /// No description provided for @facilityUnitCount.
-  ///
-  /// In ar, this message translates to:
-  /// **'{count, plural, =1{وحدة واحدة} =2{وحدتين} other{{count} وحدات}}'**
-  String facilityUnitCount(int count);
-
   /// No description provided for @facilityAvailabilityPlenty.
   ///
   /// In ar, this message translates to:
@@ -1920,23 +1896,11 @@ abstract class AppLocalizations {
   /// **'اختيار منشأة لعرض تفاصيلها'**
   String get cataloguePanePrompt;
 
-  /// No description provided for @cataloguePriceRange.
-  ///
-  /// In ar, this message translates to:
-  /// **'{min}–{max} ج.م'**
-  String cataloguePriceRange(String min, String max);
-
   /// No description provided for @catalogueTagFree.
   ///
   /// In ar, this message translates to:
   /// **'مجاني'**
   String get catalogueTagFree;
-
-  /// No description provided for @catalogueTagTrainer.
-  ///
-  /// In ar, this message translates to:
-  /// **'بمدرب'**
-  String get catalogueTagTrainer;
 
   /// No description provided for @catalogueHomeTitle.
   ///
@@ -5075,6 +5039,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الساعة'**
   String get ticketTime;
+
+  /// No description provided for @facilityNearest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب ميعاد {time}'**
+  String facilityNearest(String time);
+
+  /// No description provided for @facilityPriceFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {price}'**
+  String facilityPriceFrom(String price);
+
+  /// No description provided for @facilityVacant.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضي'**
+  String get facilityVacant;
 }
 
 class _AppLocalizationsDelegate

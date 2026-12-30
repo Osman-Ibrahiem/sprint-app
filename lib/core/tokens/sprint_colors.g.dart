@@ -54,6 +54,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     required this.headerSurface,
     required this.onPhotoLight,
     required this.onPhotoDark,
+    required this.onPhotoFew,
     required this.placePool,
     required this.placeTennis,
     required this.placeGym,
@@ -129,6 +130,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
   final Color headerSurface;
   final Color onPhotoLight;
   final Color onPhotoDark;
+  final Color onPhotoFew;
   final Color placePool;
   final Color placeTennis;
   final Color placeGym;
@@ -204,6 +206,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     headerSurface: Color(0xEDFBFCFC),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
+    onPhotoFew: Color(0xFFFFC2AB),
     placePool: Color(0xFF00303C),
     placeTennis: Color(0xFF461808),
     placeGym: Color(0xFF08090B),
@@ -288,6 +291,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     headerSurface: Color(0xED141B1D),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
+    onPhotoFew: Color(0xFFFFC2AB),
     placePool: Color(0xFF00303C),
     placeTennis: Color(0xFF461808),
     placeGym: Color(0xFF08090B),
@@ -370,6 +374,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     headerSurface: Color(0xEDFBFCFC),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
+    onPhotoFew: Color(0xFFFFC2AB),
     placePool: Color(0xFF00303C),
     placeTennis: Color(0xFF461808),
     placeGym: Color(0xFF08090B),
@@ -454,6 +459,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     headerSurface: Color(0xED141B1D),
     onPhotoLight: Color(0xFFFFFFFF),
     onPhotoDark: Color(0xFF00252C),
+    onPhotoFew: Color(0xFFFFC2AB),
     placePool: Color(0xFF00303C),
     placeTennis: Color(0xFF461808),
     placeGym: Color(0xFF08090B),
@@ -537,6 +543,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
     Color? headerSurface,
     Color? onPhotoLight,
     Color? onPhotoDark,
+    Color? onPhotoFew,
     Color? placePool,
     Color? placeTennis,
     Color? placeGym,
@@ -612,6 +619,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       headerSurface: headerSurface ?? this.headerSurface,
       onPhotoLight: onPhotoLight ?? this.onPhotoLight,
       onPhotoDark: onPhotoDark ?? this.onPhotoDark,
+      onPhotoFew: onPhotoFew ?? this.onPhotoFew,
       placePool: placePool ?? this.placePool,
       placeTennis: placeTennis ?? this.placeTennis,
       placeGym: placeGym ?? this.placeGym,
@@ -692,6 +700,7 @@ class SprintColors extends ThemeExtension<SprintColors> {
       headerSurface: Color.lerp(headerSurface, other.headerSurface, t)!,
       onPhotoLight: Color.lerp(onPhotoLight, other.onPhotoLight, t)!,
       onPhotoDark: Color.lerp(onPhotoDark, other.onPhotoDark, t)!,
+      onPhotoFew: Color.lerp(onPhotoFew, other.onPhotoFew, t)!,
       placePool: Color.lerp(placePool, other.placePool, t)!,
       placeTennis: Color.lerp(placeTennis, other.placeTennis, t)!,
       placeGym: Color.lerp(placeGym, other.placeGym, t)!,

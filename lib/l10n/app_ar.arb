@@ -224,10 +224,6 @@
   "statusOpen": "مفتوح",
   "statusInProgress": "جاري",
   "statusResolved": "اتحل",
-  "facilityPhotoPlaceholder": "صورة المنشأة",
-  "facilityTrainerTag": "بمدرب",
-  "facilityFreeTag": "مجاني",
-  "facilityUnitCount": "{count, plural, =1{وحدة واحدة} =2{وحدتين} other{{count} وحدات}}",
   "facilityAvailabilityPlenty": "متاح النهارده",
   "facilityAvailabilityFew": "أماكن قليلة",
   "facilityAvailabilityNone": "مفيش مواعيد النهارده",
@@ -330,13 +326,6 @@
     "placeholders": {
       "status": {
         "type": "String"
-      }
-    }
-  },
-  "@facilityUnitCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
       }
     }
   },
@@ -565,19 +554,7 @@
   "catalogueFacilityNotFoundBody": "الرابط ممكن يكون غلط أو المنشأة مش منشورة.",
   "catalogueBackToFacilities": "الرجوع للمنشآت",
   "cataloguePanePrompt": "اختيار منشأة لعرض تفاصيلها",
-  "cataloguePriceRange": "{min}–{max} ج.م",
-  "@cataloguePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "catalogueTagFree": "مجاني",
-  "catalogueTagTrainer": "بمدرب",
   "catalogueHomeTitle": "اكتشاف المنشآت",
   "catalogueHomeTypesTitle": "أنواع المنشآت",
   "catalogueHomeFeaturedTitle": "منشآت مميزة",
@@ -1873,5 +1850,22 @@
       }
     }
   },
-  "ticketTime": "الساعة"
+  "ticketTime": "الساعة",
+  "facilityNearest": "أقرب ميعاد {time}",
+  "@facilityNearest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityPriceFrom": "من {price}",
+  "@facilityPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityVacant": "فاضي"
 }

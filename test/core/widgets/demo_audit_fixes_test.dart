@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
-import 'package:sprint/core/adaptive/adaptive_pressable.dart';
-import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/widgets/booking_row/booking_row.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip.dart';
 import 'package:sprint/core/widgets/day_strip/day_strip_day.dart';
-import 'package:sprint/core/widgets/facility_card/facility_card.dart';
 import 'package:sprint/core/widgets/settings_row/settings_row.dart';
 import 'package:sprint/core/widgets/sprint_text_field/sprint_text_field.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
@@ -55,39 +52,6 @@ void main() {
     );
     await tester.pump();
     expect(controller.text, 'سباحة');
-  });
-
-  testWidgets('facility card: the shadow sits behind the surface fill', (
-    tester,
-  ) async {
-    await pumpWidgetUnder(
-      tester,
-      FacilityCard(
-        kind: FacilityKind.paid,
-        name: 'حمام السباحة',
-        owningUnit: 'كلية التربية الرياضية',
-        unitCount: 6,
-        tags: const [],
-        availability: AvailabilityLevel.plenty,
-        price: const FacilityPrice(amount: '120 ج.م'),
-        onTap: () {},
-      ),
-    );
-    final shadowed = tester
-        .widgetList<DecoratedBox>(
-          find.descendant(
-            of: find.byType(FacilityCard),
-            matching: find.byType(DecoratedBox),
-          ),
-        )
-        .map((d) => d.decoration)
-        .whereType<BoxDecoration>()
-        .where((d) => d.boxShadow?.isNotEmpty ?? false)
-        .toList();
-    expect(shadowed, hasLength(1));
-    // A shadow without its own fill paints over whatever is under it.
-    expect(shadowed.single.color, SprintColors.light.surface);
-    expect(find.byKey(AdaptivePressable.surfaceKey), findsOneWidget);
   });
 
   testWidgets('booking row: the date stays on one line when it fits beside '

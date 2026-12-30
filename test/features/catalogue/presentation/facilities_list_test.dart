@@ -100,10 +100,26 @@ void main() {
     expect(find.byKey(FacilityListView.emptyKey), findsNothing);
   });
 
-  testWidgets('free and trainer tags appear as words', (tester) async {
+  testWidgets('a card says what is left in the nearest hour, and free in '
+      'words', (tester) async {
     await open(tester, size: const Size(400, 2400));
-    expect(find.text(ar.catalogueTagFree), findsWidgets);
-    expect(find.text(ar.catalogueTagTrainer), findsWidgets);
+    // The free hall.
+    expect(
+      find.descendant(
+        of: find.byKey(FacilityListView.cardKey(SeedIds.hallFacility)),
+        matching: find.text(ar.facilityFree),
+      ),
+      findsOneWidget,
+    );
+    // A pitch is booked whole, so it has no number.
+    expect(
+      find.descendant(
+        of: find.byKey(FacilityListView.cardKey(SeedIds.futsalFacility)),
+        matching: find.text(ar.facilityVacant),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('أقرب ميعاد '), findsWidgets);
   });
 
   testWidgets('medium and larger show a multi-column grid', (tester) async {

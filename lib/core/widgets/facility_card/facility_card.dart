@@ -1,372 +1,440 @@
 import 'package:flutter/material.dart';
-import 'package:sprint/core/tokens/sprint_stroke.g.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
+import 'package:sprint/core/adaptive/adaptive_traits.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
-import 'package:sprint/core/tokens/sprint_colors.g.dart';
+import 'package:sprint/core/tokens/reduced_motion.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
+import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
-import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card_data.dart';
+import 'package:sprint/core/widgets/place/place_look.dart';
+import 'package:sprint/core/widgets/place/place_photo.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
-import 'package:sprint/core/l10n/sprint_icon.dart';
 
 export 'package:sprint/core/widgets/facility_card/facility_card_data.dart';
 
-/// A facility in the catalogue: photo, name, owner, tags, availability and the
-/// one price that applies. The whole card is one pressable target
-/// (FacilityCard README, FR-035 – FR-040, FR-064).
+/// A facility in the catalogue. The photo of the place is the card: its name,
+/// the nearest hour, what is left in it and the one price that applies stand
+/// on the photo itself, over the place's own dark colour. The whole card is
+/// one pressable target (FacilityCard README, FR-CAT-01, FR-CAT-03).
 class FacilityCard extends StatelessWidget {
-  // ignore: prefer_const_constructors_in_immutables
-  FacilityCard({
+  const FacilityCard({
     required this.kind,
+    required this.place,
     required this.name,
     required this.owningUnit,
-    required this.unitCount,
-    required this.tags,
-    required this.availability,
     required this.price,
     required this.onTap,
-    this.layout = FacilityCardLayout.vertical,
-    this.availableCount,
-    this.photo,
-    this.heroTag,
+    this.next,
+    this.form = const FacilityCardForm.wide(),
     super.key,
-  }) : assert(tags.length <= 3, 'A facility card shows at most three tags'),
-       isLoading = false;
+  }) : isLoading = false;
 
   const FacilityCard.loading({
-    this.layout = FacilityCardLayout.vertical,
+    this.form = const FacilityCardForm.wide(),
     super.key,
   }) : kind = FacilityKind.paid,
+       place = PlaceLook.pool,
        name = '',
        owningUnit = '',
-       unitCount = 0,
-       tags = const [],
-       availability = AvailabilityLevel.none,
-       availableCount = null,
        price = const FacilityPrice(),
-       photo = null,
-       heroTag = null,
+       next = null,
        onTap = null,
        isLoading = true;
 
   final FacilityKind kind;
-  final FacilityCardLayout layout;
+  final PlaceLook place;
   final String name;
+
+  /// Shown on the wide form, spoken on both.
   final String owningUnit;
-  final int unitCount;
-  final List<FacilityTag> tags;
-  final AvailabilityLevel availability;
-  final int? availableCount;
+
+  /// Null when nothing is left today.
+  final FacilityNext? next;
   final FacilityPrice price;
-  final ImageProvider? photo;
-  final Object? heroTag;
+  final FacilityCardForm form;
   final VoidCallback? onTap;
   final bool isLoading;
 
   static const photoKey = ValueKey<String>('facility-card-photo');
-  static const placeholderKey = ValueKey<String>('facility-card-placeholder');
+  static const spotsKey = ValueKey<String>('facility-card-spots');
   static const oldPriceKey = ValueKey<String>('facility-card-old-price');
+  static const veilKey = ValueKey<String>('facility-card-veil');
   static const loadingKey = ValueKey<String>('facility-card-loading');
+
+  BorderRadius get _radius =>
+      form.isTile && !form.roomy ? SprintRadius.mdBorder : SprintRadius.lgBorder;
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading) {
+      return ExcludeSemantics(
+        child: ConstrainedBox(
+          key: loadingKey,
+          constraints: BoxConstraints(minHeight: form.minHeight),
+          child: Skeleton(height: form.minHeight, borderRadius: _radius),
+        ),
+      );
+    }
+
     final colors = context.colors;
     final l10n = AppLocalizations.of(context);
-    final horizontal = layout == FacilityCardLayout.horizontal;
-
-    if (isLoading) return _buildLoading(colors, horizontal);
-
-    final availabilityWord = switch (availability) {
-      AvailabilityLevel.plenty => l10n.facilityAvailabilityPlenty,
-      AvailabilityLevel.few => l10n.facilityAvailabilityFew,
-      AvailabilityLevel.none => l10n.facilityAvailabilityNone,
-    };
-    final priceWords = _priceSentence(l10n);
+    final priceWords = kind == FacilityKind.free
+        ? l10n.facilityFree
+        : price.amount;
+    final next = this.next;
     final spoken = l10n.facilitySpoken(
       name,
       owningUnit,
-      availabilityWord,
-      priceWords,
+      next == null
+          ? l10n.facilityAvailabilityNone
+          : [
+              next.spots,
+              l10n.facilityNearest(next.time),
+            ].join(l10n.catalogueListSeparator),
+      priceWords ?? '',
     );
-
-    final details = Padding(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(name, style: context.text.headline),
-          const SizedBox(height: SprintSpacing.space1),
-          Text(
-            '$owningUnit · ${l10n.facilityUnitCount(unitCount)}',
-            style: context.text.caption.copyWith(color: colors.inkMuted),
-          ),
-          if (tags.isNotEmpty) ...[
-            const SizedBox(height: SprintSpacing.space2),
-            Wrap(
-              spacing: SprintSpacing.space1,
-              runSpacing: SprintSpacing.space1,
-              children: [for (final tag in tags) _TagPill(tag: tag)],
-            ),
-          ],
-          const SizedBox(height: SprintSpacing.space2),
-          _availabilityRow(context, availabilityWord),
-          const SizedBox(height: SprintSpacing.space3),
-          Divider(
-            height: SprintStroke.hairline,
-            thickness: SprintStroke.hairline,
-            color: colors.line,
-          ),
-          const SizedBox(height: SprintSpacing.space3),
-          _priceBlock(context, l10n),
-        ],
-      ),
-    );
-
-    final photoWidget = _photo(context, l10n, horizontal);
+    final ripple =
+        AdaptiveTraits.of(context).pressFeedback == PressFeedback.ripple;
+    // Text this big covers most of the photo, and Increase Contrast wants more
+    // than the gradients give: the place's colour covers all of it.
+    final large =
+        MediaQuery.textScalerOf(context).scale(1) >
+        SprintExtras.navLabelMaxTextScale;
+    final covered = large || MediaQuery.highContrastOf(context);
+    final placeColor = place.color(colors);
 
     return AdaptivePressable(
       label: spoken,
       onTap: onTap,
-      borderRadius: SprintRadius.lgBorder,
-      restingColor: colors.surface,
-      hoverColor: colors.surfaceSunken,
-      shadow: colors.shadowCard,
-      builder: (context, state) => ClipRRect(
-        borderRadius: SprintRadius.lgBorder,
-        child: ExcludeSemantics(
-          child: horizontal
-              ? IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        width: SprintExtras.facilityPhotoWidth,
-                        child: photoWidget,
-                      ),
-                      Expanded(child: details),
-                    ],
+      borderRadius: _radius,
+      expand: true,
+      // The card shrinks and lightens itself. A pressed colour here only keeps
+      // it from fading, and tints the ripple.
+      pressedColor: ripple ? colors.onPhotoLight : Colors.transparent,
+      builder: (context, state) => AnimatedScale(
+        scale: state == AdaptivePressState.pressed
+            ? SprintExtras.facilityPressedScale
+            : 1,
+        duration: ReducedMotion.skip(context, SprintMotion.durationPress),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: form.minHeight),
+          child: ClipRRect(
+            borderRadius: _radius,
+            child: Stack(
+              fit: StackFit.passthrough,
+              children: [
+                Positioned.fill(
+                  child: PlacePhoto(
+                    key: photoKey,
+                    place: place,
+                    close: !form.roomy,
                   ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AspectRatio(
-                      aspectRatio: SprintExtras.facilityPhotoAspect,
-                      child: photoWidget,
-                    ),
-                    details,
-                  ],
                 ),
-        ),
-      ),
-    );
-  }
-
-  String _priceSentence(AppLocalizations l10n) {
-    if (kind == FacilityKind.free) return l10n.facilityFree;
-    final parts = <String>[
-      if (price.audienceLabel != null) price.audienceLabel!,
-      if (price.amount != null) price.amount!,
-      if (price.externalAmount != null)
-        '${l10n.facilityPriceExternalLabel} ${price.externalAmount}',
-    ];
-    return parts.join('، ');
-  }
-
-  Widget _photo(BuildContext context, AppLocalizations l10n, bool horizontal) {
-    final colors = context.colors;
-    Widget content;
-    if (photo == null) {
-      content = Container(
-        key: placeholderKey,
-        color: colors.surfaceSunken,
-        alignment: AlignmentDirectional.center,
-        padding: const EdgeInsetsDirectional.all(SprintSpacing.space2),
-        child: Text(
-          l10n.facilityPhotoPlaceholder,
-          textAlign: TextAlign.center,
-          style: context.text.caption.copyWith(color: colors.inkMuted),
-        ),
-      );
-    } else {
-      content = Image(
-        key: photoKey,
-        image: photo!,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stack) =>
-            ColoredBox(color: colors.surfaceSunken),
-      );
-    }
-    if (heroTag != null) content = Hero(tag: heroTag!, child: content);
-    return content;
-  }
-
-  Widget _availabilityRow(BuildContext context, String word) {
-    final colors = context.colors;
-    final (color, icon) = switch (availability) {
-      AvailabilityLevel.plenty => (
-        colors.success,
-        PhosphorIconsRegular.checkCircle,
-      ),
-      AvailabilityLevel.few => (colors.warning, PhosphorIconsRegular.clock),
-      AvailabilityLevel.none => (colors.inkMuted, PhosphorIconsRegular.xCircle),
-    };
-    return Row(
-      children: [
-        SprintIcon(icon, size: SprintSize.iconSm, color: color),
-        const SizedBox(width: SprintSpacing.space1),
-        Flexible(
-          child: Text(word, style: context.text.caption.copyWith(color: color)),
-        ),
-      ],
-    );
-  }
-
-  Widget _priceBlock(BuildContext context, AppLocalizations l10n) {
-    final colors = context.colors;
-    if (kind == FacilityKind.free) {
-      return Text(
-        l10n.facilityFree,
-        style: context.text.number.copyWith(color: colors.success),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (price.offerLabel != null)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              bottom: SprintSpacing.space1,
-            ),
-            child: Text(
-              price.offerLabel!,
-              style: context.text.micro.copyWith(color: colors.inkMuted),
+                if (covered)
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: placeColor.withValues(
+                        alpha: SprintExtras.photoScrimFew,
+                      ),
+                    ),
+                  )
+                else if (!form.isTile)
+                  Positioned.fill(child: _SideScrim(color: placeColor)),
+                Positioned.fill(
+                  child: ColoredBox(
+                    key: veilKey,
+                    color: colors.onPhotoLight.withValues(
+                      alpha: state == AdaptivePressState.hovered
+                          ? SprintExtras.photoHoverVeil
+                          : 0,
+                    ),
+                  ),
+                ),
+                _Words(
+                  card: this,
+                  priceWords: priceWords,
+                  placeColor: placeColor,
+                  large: large,
+                ),
+              ],
             ),
           ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            if (price.amount != null)
-              Flexible(child: Text(price.amount!, style: context.text.number)),
-            if (price.oldAmount != null) ...[
-              const SizedBox(width: SprintSpacing.space2),
-              Text(
-                price.oldAmount!,
-                key: oldPriceKey,
-                style: context.text.caption.copyWith(
-                  color: colors.inkMuted,
-                  decoration: TextDecoration.lineThrough,
-                ),
-              ),
-            ],
-          ],
-        ),
-        if (price.audienceLabel != null)
-          Text(
-            price.audienceLabel!,
-            style: context.text.caption.copyWith(color: colors.inkMuted),
-          ),
-        if (price.externalAmount != null)
-          Text(
-            '${l10n.facilityPriceExternalLabel}: ${price.externalAmount}',
-            style: context.text.caption.copyWith(color: colors.inkMuted),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildLoading(SprintColors colors, bool horizontal) {
-    const line = Skeleton(
-      height: SprintSpacing.space4,
-      borderRadius: SprintRadius.smBorder,
-    );
-    final body = Padding(
-      padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: const [
-          line,
-          SizedBox(height: SprintSpacing.space2),
-          line,
-          SizedBox(height: SprintSpacing.space2),
-          line,
-          SizedBox(height: SprintSpacing.space3),
-          line,
-        ],
-      ),
-    );
-    return ExcludeSemantics(
-      child: DecoratedBox(
-        key: loadingKey,
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: SprintRadius.lgBorder,
-          boxShadow: colors.shadowCard,
-        ),
-        child: ClipRRect(
-          borderRadius: SprintRadius.lgBorder,
-          child: horizontal
-              ? IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(
-                        width: SprintExtras.facilityPhotoWidth,
-                        child: Skeleton(borderRadius: BorderRadius.zero),
-                      ),
-                      Expanded(child: body),
-                    ],
-                  ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AspectRatio(
-                      aspectRatio: SprintExtras.facilityPhotoAspect,
-                      child: const Skeleton(borderRadius: BorderRadius.zero),
-                    ),
-                    body,
-                  ],
-                ),
         ),
       ),
     );
   }
 }
 
-class _TagPill extends StatelessWidget {
-  const _TagPill({required this.tag});
+/// Dark where the name starts, clear where the photo has its subject.
+class _SideScrim extends StatelessWidget {
+  const _SideScrim({required this.color});
 
-  final FacilityTag tag;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: AlignmentDirectional.centerStart,
+        end: AlignmentDirectional.centerEnd,
+        colors: [
+          color.withValues(alpha: SprintExtras.photoScrimSide),
+          color.withValues(alpha: SprintExtras.photoScrim),
+          color.withValues(alpha: 0),
+        ],
+        // The name takes three fifths of the width at most.
+        stops: const [0, 0.62, 0.95],
+      ),
+    ),
+  );
+}
+
+/// The name and what is left at the top of the wide form, or at the foot and
+/// the top of a tile; the hour and the price at the foot of both.
+class _Words extends StatelessWidget {
+  const _Words({
+    required this.card,
+    required this.priceWords,
+    required this.placeColor,
+    required this.large,
+  });
+
+  final FacilityCard card;
+  final String? priceWords;
+  final Color placeColor;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context) {
+    final form = card.form;
+    final text = context.text;
+    final onPhoto = context.colors.onPhotoLight;
+    final roomy = form.roomy;
+    final tile = form.isTile;
+
+    final name = Text(
+      card.name,
+      style: switch (form) {
+        _ when tile && form.isLead => roomy ? text.title : text.button,
+        _ when tile => roomy ? text.headline : text.label,
+        _ => roomy ? text.pageTitle : text.headline,
+      }.copyWith(color: onPhoto),
+    );
+    final spots = card.next == null
+        ? null
+        : _Spots(next: card.next!, placeColor: placeColor, roomy: roomy);
+
+    final side = tile
+        ? (roomy ? SprintSpacing.space5 : SprintSpacing.space3)
+        : (roomy ? SprintSpacing.space5 : SprintSpacing.space4);
+    final corner = switch (form) {
+      _ when tile => roomy ? SprintSpacing.space3 : SprintSpacing.space2,
+      _ => roomy ? SprintSpacing.space4 : SprintSpacing.space3,
+    };
+
+    final foot = CustomPaint(
+      painter: _FootScrim(color: placeColor, fade: form.minHeight / 3),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: side,
+          end: side,
+          bottom: roomy ? SprintSpacing.space4 : SprintSpacing.space3,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [if (tile) name, _hourAndPrice(context)],
+        ),
+      ),
+    );
+
+    final Widget head;
+    if (tile) {
+      head = Padding(
+        padding: EdgeInsetsDirectional.only(start: corner, top: corner),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          heightFactor: 1,
+          child: spots,
+        ),
+      );
+    } else {
+      final names = Padding(
+        padding: const EdgeInsetsDirectional.only(top: SprintSpacing.space1),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            name,
+            Text(
+              card.owningUnit,
+              style: (roomy ? text.body : text.caption).copyWith(
+                color: onPhoto,
+              ),
+            ),
+          ],
+        ),
+      );
+      head = Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: side,
+          end: corner,
+          top: corner,
+        ),
+        child: large
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                spacing: SprintSpacing.space2,
+                children: [names, ?spots],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: SprintSpacing.space2,
+                children: [
+                  Expanded(flex: 3, child: names),
+                  Expanded(
+                    flex: 2,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      heightFactor: 1,
+                      child: spots,
+                    ),
+                  ),
+                ],
+              ),
+      );
+    }
+
+    // Painted from the foot up, so its scrim never dims the words above it.
+    return Column(
+      verticalDirection: VerticalDirection.up,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        foot,
+        const SizedBox(height: SprintSpacing.space3),
+        head,
+      ],
+    );
+  }
+
+  Widget _hourAndPrice(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final form = card.form;
+    final style = switch (form) {
+      _ when form.isTile && !form.roomy => context.text.micro,
+      _ when form.roomy && !form.isTile => context.text.bodyStrong,
+      _ => context.text.label,
+    }.copyWith(color: context.colors.onPhotoLight);
+    final next = card.next;
+    final hour = next == null
+        ? l10n.facilityAvailabilityNone
+        // A small tile has room for the hour alone.
+        : form.isTile && !form.roomy
+        ? next.time
+        : l10n.facilityNearest(next.time);
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      spacing: SprintSpacing.space2,
+      children: [
+        Text(hour, style: style),
+        if (priceWords != null)
+          Text.rich(
+            TextSpan(
+              children: [
+                if (card.price.oldAmount != null) ...[
+                  TextSpan(
+                    text: card.price.oldAmount,
+                    style: const TextStyle(
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+                  const TextSpan(text: '  '),
+                ],
+                TextSpan(text: priceWords),
+              ],
+            ),
+            key: card.price.oldAmount == null ? null : FacilityCard.oldPriceKey,
+            style: style,
+          ),
+      ],
+    );
+  }
+}
+
+/// What is left in the nearest hour, on the place's own colour.
+class _Spots extends StatelessWidget {
+  const _Spots({
+    required this.next,
+    required this.placeColor,
+    required this.roomy,
+  });
+
+  final FacilityNext next;
+  final Color placeColor;
+  final bool roomy;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final (fg, bg) = switch (tag.kind) {
-      FacilityTagKind.trainer ||
-      FacilityTagKind.free => (colors.onPrimarySoft, colors.primarySoft),
-      FacilityTagKind.offer => (colors.success, colors.successSoft),
-      FacilityTagKind.sport => (colors.inkMuted, colors.surfaceSunken),
-    };
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: SprintSpacing.space2,
-        vertical: SprintSpacing.space1,
-      ),
+    return DecoratedBox(
+      key: FacilityCard.spotsKey,
       decoration: BoxDecoration(
-        color: bg,
+        color: placeColor.withValues(
+          alpha: next.few
+              ? SprintExtras.photoScrimFew
+              : SprintExtras.photoScrim,
+        ),
         borderRadius: SprintRadius.fullBorder,
       ),
-      child: Text(tag.label, style: context.text.micro.copyWith(color: fg)),
+      child: Padding(
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: roomy ? SprintSpacing.space3 : SprintSpacing.space2,
+          vertical: roomy ? SprintSpacing.space1 : SprintSpacing.space1 / 2,
+        ),
+        child: Text(
+          next.spots,
+          style: context.text.micro.copyWith(
+            color: next.few ? colors.onPhotoFew : colors.onPhotoLight,
+          ),
+        ),
+      ),
     );
   }
+}
+
+/// The place's colour behind the words at the foot, however many lines they
+/// take, then a fade above them.
+class _FootScrim extends CustomPainter {
+  const _FootScrim({required this.color, required this.fade});
+
+  final Color color;
+  final double fade;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTRB(0, -fade, size.width, size.height);
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [
+            color.withValues(alpha: SprintExtras.photoScrimFoot),
+            color.withValues(alpha: SprintExtras.photoScrimFew),
+            color.withValues(alpha: 0),
+          ],
+          stops: [0, size.height / rect.height, 1],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FootScrim old) => old.color != color || old.fade != fade;
 }

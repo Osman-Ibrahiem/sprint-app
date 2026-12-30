@@ -48,6 +48,7 @@
   --header-surface: rgba(251, 252, 252, 0.93);
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
+  --on-photo-few: #ffc2ab;
   --place-pool: #00303c;
   --place-tennis: #461808;
   --place-gym: #08090b;
@@ -123,6 +124,7 @@
   --header-surface: rgba(20, 27, 29, 0.93);
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
+  --on-photo-few: #ffc2ab;
   --place-pool: #00303c;
   --place-tennis: #461808;
   --place-gym: #08090b;
@@ -198,6 +200,7 @@
   --header-surface: rgba(20, 27, 29, 0.93);
   --on-photo-light: #ffffff;
   --on-photo-dark: #00252c;
+  --on-photo-few: #ffc2ab;
   --place-pool: #00303c;
   --place-tennis: #461808;
   --place-gym: #08090b;

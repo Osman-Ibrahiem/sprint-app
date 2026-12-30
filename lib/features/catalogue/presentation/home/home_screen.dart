@@ -9,10 +9,9 @@ import 'package:sprint/core/providers/session_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/facility_card/facility_card.dart';
+import 'package:sprint/core/widgets/facility_card/facility_mosaic.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
-import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/catalogue/domain/facility.dart';
-import 'package:sprint/features/catalogue/domain/facility_summary.dart';
 import 'package:sprint/features/catalogue/domain/home_content.dart';
 import 'package:sprint/features/catalogue/presentation/home/suggestions_section.dart';
 import 'package:sprint/features/catalogue/presentation/search/search_field.dart';
@@ -80,10 +79,6 @@ class _Loaded extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final cards = [
-      for (final summary in content.featured)
-        _facilityCard(context, ref, summary),
-    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,7 +105,20 @@ class _Loaded extends ConsumerWidget {
         ],
         _SectionTitle(text: l10n.catalogueHomeFeaturedTitle),
         const SizedBox(height: SprintSpacing.space3),
-        _CardGrid(children: cards),
+        FacilityMosaic(
+          count: content.featured.length,
+          builder: (context, index, form) {
+            final summary = content.featured[index];
+            return facilityCardOf(
+              summary: summary,
+              session: session,
+              l10n: l10n,
+              form: form,
+              onTap: () =>
+                  context.go(AppPaths.facilityDetails(summary.facility.id)),
+            );
+          },
+        ),
         const SizedBox(height: SprintSpacing.space4),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -126,30 +134,6 @@ class _Loaded extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _facilityCard(
-    BuildContext context,
-    WidgetRef ref,
-    FacilitySummary summary,
-  ) {
-    final l10n = AppLocalizations.of(context);
-    final inputs = facilityCardInputs(
-      summary: summary,
-      session: session,
-      l10n: l10n,
-    );
-    return FacilityCard(
-      kind: inputs.kind,
-      name: inputs.name,
-      owningUnit: inputs.owningUnit,
-      unitCount: inputs.unitCount,
-      tags: inputs.tags,
-      availability: inputs.availability,
-      availableCount: inputs.availableCount,
-      price: inputs.price,
-      onTap: () => context.go(AppPaths.facilityDetails(summary.facility.id)),
     );
   }
 }
@@ -200,47 +184,14 @@ class _TypeChips extends StatelessWidget {
   }
 }
 
-/// One column on compact, up to three on larger windows (FR-030, SC-005).
-class _CardGrid extends StatelessWidget {
-  const _CardGrid({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final columns = switch (WindowSize.of(context)) {
-      WindowSize.compact => 1,
-      WindowSize.medium => 2,
-      WindowSize.expanded || WindowSize.large => 3,
-    };
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const spacing = SprintSpacing.space4;
-        final width =
-            (constraints.maxWidth - spacing * (columns - 1)) / columns;
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: [
-            for (final child in children) SizedBox(width: width, child: child),
-          ],
-        );
-      },
-    );
-  }
-}
-
 class _Loading extends StatelessWidget {
   const _Loading();
 
   @override
   Widget build(BuildContext context) {
-    return _CardGrid(
-      children: const [
-        FacilityCard.loading(),
-        FacilityCard.loading(),
-        FacilityCard.loading(),
-      ],
+    return FacilityMosaic(
+      count: homeFeaturedLimit,
+      builder: (context, index, form) => FacilityCard.loading(form: form),
     );
   }
 }

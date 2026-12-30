@@ -92,9 +92,37 @@ abstract final class SprintExtras {
   static const double ticketTearStep = 16;
   static const double ticketTearRadius = 5;
 
-  /// FacilityCard README § الشكل: photo on the start side, 112 wide in the
-  /// horizontal layout. The vertical layout uses a 16:9 photo.
-  static const double facilityPhotoWidth = 112;
+  /// FacilityCard README § المقاسات: the least height of each form. It grows
+  /// with its text.
+  static const double facilityWideHeight = 126;
+  static const double facilityWideHeightTablet = 296;
+  static const double facilityWideHeightWeb = 338;
+
+  /// The home's mosaic: the lead tile, the two beside it, and the row under.
+  static const double facilityLeadHeight = 276;
+  static const double facilityTileHeight = 134;
+  static const double facilityPairHeight = 146;
+  static const double facilityLeadHeightWide = 436;
+  static const double facilityTileHeightWide = 212;
+  static const double facilityPairHeightWide = 230;
+
+  /// Window-independent: they follow the width the cards are given.
+  static const double facilityGridMinWidth = 600;
+  static const double facilityGridWebWidth = 960;
+
+  /// How much of the place's dark colour covers its photo under white text.
+  /// White keeps 4.5:1 from 0.72 up even on a white photo, and the "few left"
+  /// colour from 0.82.
+  static const double photoScrim = 0.72;
+  static const double photoScrimFew = 0.82;
+  static const double photoScrimFoot = 0.95;
+  static const double photoScrimSide = 0.86;
+  static const double photoHoverVeil = 0.08;
+
+  /// The whole card shrinks a little while it is pressed.
+  static const double facilityPressedScale = 0.98;
+
+  /// The details page's photo.
   static const double facilityPhotoAspect = 16 / 9;
 
   /// BookingTicket README § الشكل: a quiet margin of 12 around the QR.

@@ -41,7 +41,60 @@ class FacilityListView extends ConsumerStatefulWidget {
   ConsumerState<FacilityListView> createState() => _FacilityListViewState();
 }
 
-const _minColumnWidth = 300.0;
+/// The cards of one row, side by side. When the last row would be short the
+/// first card takes the extra width instead, so no row has a hole.
+class _Grid {
+  _Grid({required this.count, required this.width, required bool large})
+    : columns = large || width < SprintExtras.facilityGridMinWidth
+          ? 1
+          : width < SprintExtras.facilityGridWebWidth
+          ? 2
+          : 3;
+
+  final int count;
+
+  /// The width the cards share, without the page's margins.
+  final double width;
+  final int columns;
+
+  static const gap = SprintSpacing.space3;
+
+  FacilityCardForm get form => switch (columns) {
+    1 => const FacilityCardForm.wide(),
+    2 => const FacilityCardForm.wide(
+      minHeight: SprintExtras.facilityWideHeightTablet,
+      roomy: true,
+    ),
+    _ => const FacilityCardForm.wide(
+      minHeight: SprintExtras.facilityWideHeightWeb,
+      roomy: true,
+    ),
+  };
+
+  /// How many cards the first row holds.
+  int get _first => count % columns == 0 ? columns : count % columns;
+
+  int get rows => count == 0 ? 0 : 1 + (count - _first) ~/ columns;
+
+  Widget row(int row, Widget Function(int index) card) {
+    final from = row == 0 ? 0 : _first + (row - 1) * columns;
+    final length = row == 0 ? _first : columns;
+    if (length == 1) return card(from);
+    final column = (width - gap * (columns - 1)) / columns;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: gap,
+        children: [
+          // The first card fills what the others leave.
+          Expanded(child: card(from)),
+          for (var i = 1; i < length; i++)
+            SizedBox(width: column, child: card(from + i)),
+        ],
+      ),
+    );
+  }
+}
 
 class _FacilityListViewState extends ConsumerState<FacilityListView> {
   late final ScrollController _controller;
@@ -72,7 +125,9 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
     final summaries = ref.watch(searchedSummariesProvider);
     final session = ref.watch(currentSessionProvider);
     final size = WindowSize.of(context);
-    final horizontal = size.isCompact;
+    final large =
+        MediaQuery.textScalerOf(context).scale(1) >
+        SprintExtras.navLabelMaxTextScale;
     final showSelection = !size.isCompact;
 
     // The title starts under the clock, as on the other root screens.
@@ -80,11 +135,13 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
       bottom: false,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // Columns follow the list's own width, so a narrow pane never squeezes
-          // a card (FR-030).
-          final columns = horizontal
-              ? 1
-              : (constraints.maxWidth / _minColumnWidth).floor().clamp(1, 3);
+          // The grid follows the list's own width, so a narrow pane never
+          // squeezes a card (FR-030).
+          _Grid gridOf(int count) => _Grid(
+            count: count,
+            width: constraints.maxWidth - SprintSpacing.space4 * 2,
+            large: large,
+          );
           return NotificationListener<ScrollEndNotification>(
             onNotification: (_) {
               _offsetStore.save(_controller.offset);
@@ -128,35 +185,15 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
                         end: SprintSpacing.space4,
                         bottom: SprintSpacing.space8,
                       ),
-                      sliver: SliverList.separated(
-                        itemCount: (value.length / columns).ceil(),
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: SprintSpacing.space4),
-                        itemBuilder: (context, row) => IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (var c = 0; c < columns; c++) ...[
-                                if (c > 0)
-                                  const SizedBox(width: SprintSpacing.space4),
-                                Expanded(
-                                  child: row * columns + c < value.length
-                                      ? _Card(
-                                          summary: value[row * columns + c],
-                                          session: session,
-                                          horizontal: horizontal,
-                                          selected:
-                                              showSelection &&
-                                              value[row * columns + c]
-                                                      .facility
-                                                      .id ==
-                                                  widget.selectedId,
-                                        )
-                                      : const SizedBox.shrink(),
-                                ),
-                              ],
-                            ],
-                          ),
+                      sliver: _rows(
+                        gridOf(value.length),
+                        (index, form) => _Card(
+                          summary: value[index],
+                          session: session,
+                          form: form,
+                          selected:
+                              showSelection &&
+                              value[index].facility.id == widget.selectedId,
                         ),
                       ),
                     ),
@@ -175,15 +212,9 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
                       padding: const EdgeInsetsDirectional.all(
                         SprintSpacing.space4,
                       ),
-                      sliver: SliverList.separated(
-                        itemCount: 3,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: SprintSpacing.space4),
-                        itemBuilder: (_, _) => FacilityCard.loading(
-                          layout: horizontal
-                              ? FacilityCardLayout.horizontal
-                              : FacilityCardLayout.vertical,
-                        ),
+                      sliver: _rows(
+                        gridOf(_skeletonCards),
+                        (_, form) => FacilityCard.loading(form: form),
                       ),
                     ),
                   ],
@@ -197,42 +228,42 @@ class _FacilityListViewState extends ConsumerState<FacilityListView> {
   }
 }
 
+const _skeletonCards = 5;
+
+Widget _rows(
+  _Grid grid,
+  Widget Function(int index, FacilityCardForm form) card,
+) => SliverList.separated(
+  itemCount: grid.rows,
+  separatorBuilder: (_, _) => const SizedBox(height: _Grid.gap),
+  itemBuilder: (context, row) =>
+      grid.row(row, (index) => card(index, grid.form)),
+);
+
 class _Card extends ConsumerWidget {
   const _Card({
     required this.summary,
     required this.session,
-    required this.horizontal,
+    required this.form,
     required this.selected,
   });
 
   final FacilitySummary summary;
   final Session session;
-  final bool horizontal;
+  final FacilityCardForm form;
   final bool selected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
-    final inputs = facilityCardInputs(
+    final id = summary.facility.id;
+    final card = facilityCardOf(
+      key: FacilityListView.cardKey(id),
       summary: summary,
       session: session,
       l10n: l10n,
-    );
-    final id = summary.facility.id;
-    final card = FacilityCard(
-      key: FacilityListView.cardKey(id),
-      layout: horizontal
-          ? FacilityCardLayout.horizontal
-          : FacilityCardLayout.vertical,
-      kind: inputs.kind,
-      name: inputs.name,
-      owningUnit: inputs.owningUnit,
-      unitCount: inputs.unitCount,
-      tags: inputs.tags,
-      availability: inputs.availability,
-      availableCount: inputs.availableCount,
-      price: inputs.price,
+      form: form,
       onTap: () {
         final q = ref.read(searchQueryProvider).trim();
         if (q.isNotEmpty) ref.read(recentSearchesProvider.notifier).add(q);
