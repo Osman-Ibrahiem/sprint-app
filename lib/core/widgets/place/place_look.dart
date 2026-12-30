@@ -39,7 +39,7 @@ enum PlaceLook {
           ? (at: const Alignment(-0.12, -0.24), zoom: 2)
           : (at: const Alignment(0.24, -0.12), zoom: 2),
     PlaceLook.hall => (at: Alignment.center, zoom: 1.5),
-    PlaceLook.pitch => (at: Alignment.center, zoom: 1.6),
+    PlaceLook.pitch => (at: Alignment.center, zoom: 1.85),
   };
 
   /// White text keeps 4.5:1 on every pixel of it.
