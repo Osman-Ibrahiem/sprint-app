@@ -117,8 +117,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell> {
     final Widget content = size == WindowSize.large
         ? Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: SprintSize.contentMax,
+              constraints: BoxConstraints(
+                maxWidth: AppPaths.fillsWindow(_pathOf(context))
+                    ? double.infinity
+                    : SprintSize.contentMax,
               ),
               child: SizedBox.expand(key: shellContentKey, child: body),
             ),

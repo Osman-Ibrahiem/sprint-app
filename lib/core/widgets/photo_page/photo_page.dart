@@ -82,7 +82,10 @@ class PhotoPage extends StatelessWidget {
             PlaceBackdrop(place: place),
             LayoutBuilder(
               builder: (context, box) {
-                final margin = marginFor(box.maxWidth);
+                // Over the ticket everything lines up with the top bar.
+                final margin = overTicket
+                    ? SprintSpacing.space4
+                    : marginFor(box.maxWidth);
                 final header = _Header(
                   title: title,
                   subtitle: subtitle,
@@ -200,6 +203,7 @@ class _Header extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: SprintSpacing.space1,
             children: [
               Semantics(
                 header: true,

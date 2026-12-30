@@ -23,6 +23,7 @@ void main() {
     WidgetTester tester, {
     PlaceLook place = PlaceLook.pool,
     String title = 'حجزك الجاي',
+    String subtitle = 'الدخول متاح من 4:45 م',
     Size size = const Size(400, 800),
     Locale locale = const Locale('ar'),
     double textScale = 1,
@@ -44,7 +45,7 @@ void main() {
             child: PhotoPage(
               place: place,
               title: title,
-              subtitle: 'الدخول متاح من 4:45 م',
+              subtitle: subtitle,
               panel: panel,
               onBack: onBack,
               child: SizedBox(key: foot, height: footHeight),
@@ -93,7 +94,10 @@ void main() {
         tester.getRect(find.byKey(PhotoPage.subtitleKey)).bottom,
       ),
     );
-    await tester.drag(find.byKey(foot), const Offset(0, -2000));
+    await tester.drag(
+      find.byKey(PhotoPage.titleKey),
+      const Offset(0, -2000),
+    );
     await tester.pumpAndSettle();
     expect(tester.getRect(find.byKey(foot)).bottom, 800 - 24);
   });
@@ -150,8 +154,9 @@ void main() {
           size: size,
           panel: panel,
           platform: platform,
-          // Blank, as wide as a name: the photo under it is measured.
-          title: '\u00a0' * 24,
+          // Blank: the photo under them is measured.
+          title: '\u00a0',
+          subtitle: '\u00a0',
         );
         await tester.runAsync(
           () => precacheImage(
@@ -160,7 +165,15 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final box = tester.getRect(find.byKey(PhotoPage.titleKey));
+        final title = tester.getRect(find.byKey(PhotoPage.titleKey));
+        final line = tester.getRect(find.byKey(PhotoPage.subtitleKey));
+        // As wide as the longest line, the refund's.
+        final box = Rect.fromLTRB(
+          title.right - 230,
+          title.top,
+          title.right,
+          line.bottom,
+        );
         final boundary = tester.renderObject<RenderRepaintBoundary>(
           find.byKey(shot),
         );

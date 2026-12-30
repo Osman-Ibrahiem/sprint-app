@@ -209,7 +209,8 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
                     constraints: const BoxConstraints(
                       maxWidth: SprintExtras.ticketWidth,
                     ),
-                    child: Padding(
+                    child: Container(
+                      width: double.infinity,
                       padding: const EdgeInsetsDirectional.only(
                         top: SprintSpacing.space4,
                       ),

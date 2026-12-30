@@ -31,6 +31,9 @@ abstract final class SprintExtras {
   /// three-quarter ring, so the busy state stays visible without motion.
   static const double reducedMotionLoaderProgress = 0.75;
 
+  /// The least width of a button, for a word like "تم".
+  static const double buttonMinWidth = 72;
+
   /// A busy button with no icon shows its loader in the start padding, this
   /// far from the label and from the edge.
   static const double buttonLoaderGap = 3;

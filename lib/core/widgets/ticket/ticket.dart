@@ -229,12 +229,22 @@ class _RenderTicket extends RenderBox
     stub.layout(BoxConstraints.tightFor(width: stubWidth), parentUsesSize: true);
     // Both take the taller one's height, so the stub can centre its content.
     final height = math.max(body.size.height, stub.size.height);
+    // Not a fixed height: a fixed one cuts the side off from the ticket, and
+    // it would overflow when its content grows instead of making both taller.
     body.layout(
-      BoxConstraints.tightFor(width: bodyWidth, height: height),
+      BoxConstraints(
+        minWidth: bodyWidth,
+        maxWidth: bodyWidth,
+        minHeight: height,
+      ),
       parentUsesSize: true,
     );
     stub.layout(
-      BoxConstraints.tightFor(width: stubWidth, height: height),
+      BoxConstraints(
+        minWidth: stubWidth,
+        maxWidth: stubWidth,
+        minHeight: height,
+      ),
       parentUsesSize: true,
     );
     final rtl = _look.textDirection == TextDirection.rtl;

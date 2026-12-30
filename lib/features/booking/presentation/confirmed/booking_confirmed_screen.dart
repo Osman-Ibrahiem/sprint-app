@@ -185,7 +185,8 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
                     constraints: const BoxConstraints(
                       maxWidth: SprintExtras.ticketWidth,
                     ),
-                    child: Padding(
+                    child: Container(
+                      width: double.infinity,
                       padding: const EdgeInsetsDirectional.only(
                         top: SprintSpacing.space4,
                       ),

@@ -68,6 +68,12 @@ void main() {
     expect(content.width, 1100);
   }, variant: desktops);
 
+  test('only the confirmation fills a wider window', () {
+    expect(AppPaths.fillsWindow('/bookings/bk-09/confirmed'), isTrue);
+    expect(AppPaths.fillsWindow('/bookings/bk-09'), isFalse);
+    expect(AppPaths.fillsWindow(AppPaths.home), isFalse);
+  });
+
   testWidgets('large content is centred and capped at content-max, and the '
       'logo lines up with it', (tester) async {
     await pumpSprintApp(tester, size: const Size(1920, 900));

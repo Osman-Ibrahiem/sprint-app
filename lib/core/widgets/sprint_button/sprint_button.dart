@@ -168,7 +168,11 @@ class SprintButton extends StatelessWidget {
       expand: expand,
       builder: (context, state) => ConstrainedBox(
         key: visualKey,
-        constraints: BoxConstraints(minHeight: height),
+        constraints: BoxConstraints(
+          minHeight: height,
+          // A pill with the shortest word, not a circle.
+          minWidth: SprintExtras.buttonMinWidth,
+        ),
         child: Padding(
           padding: EdgeInsetsDirectional.symmetric(
             horizontal: sidePadding,

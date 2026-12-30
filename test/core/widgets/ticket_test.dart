@@ -132,6 +132,37 @@ void main() {
     }
   });
 
+  testWidgets('on its side it grows with a side that grows later', (
+    tester,
+  ) async {
+    final tall = ValueNotifier<double>(150);
+    addTearDown(tall.dispose);
+    await pumpWidgetUnderAndSettle(
+      tester,
+      SizedBox(
+        width: 700,
+        child: Ticket(
+          axis: Axis.horizontal,
+          // Only the side itself is rebuilt, as when a line is added to it.
+          body: ValueListenableBuilder<double>(
+            valueListenable: tall,
+            builder: (_, height, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [SizedBox(height: height)],
+            ),
+          ),
+          stub: part(stub, 200),
+        ),
+      ),
+      size: const Size(800, 800),
+    );
+    expect(tester.getSize(find.byType(Ticket)).height, 200);
+    tall.value = 320;
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(Ticket)).height, 320);
+  });
+
   testWidgets('a button on the stub can be pressed', (tester) async {
     var taps = 0;
     await pumpWidgetUnderAndSettle(

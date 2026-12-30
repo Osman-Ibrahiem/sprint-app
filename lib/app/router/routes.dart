@@ -158,6 +158,10 @@ abstract final class AppPaths {
       path.contains('/schedule/checkout/') ||
       RegExp(r'^/bookings/[^/]+/(confirmed|receipt)$').hasMatch(path);
 
+  /// A photo behind the whole window, wider than the pages' `content-max`.
+  static bool fillsWindow(String path) =>
+      RegExp(r'^/bookings/[^/]+/confirmed$').hasMatch(path);
+
   static String _withQuery(String path, Map<String, String>? query) =>
       query == null || query.isEmpty
       ? path
