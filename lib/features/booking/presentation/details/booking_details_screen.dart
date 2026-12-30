@@ -184,6 +184,9 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
             cancelUntil: live && d.cancelPreview.canCancel
                 ? CairoTime.toCairo(d.cancelPreview.cancelUntil)
                 : null,
+            footer: d.hasSucceededPayment
+                ? ReceiptLink(bookingId: b.id)
+                : null,
           ),
           const SizedBox(height: SprintSpacing.space3),
           _TierRow(tier: b.tierAtBooking),
@@ -202,10 +205,6 @@ class _BookingDetailsViewState extends ConsumerState<BookingDetailsView> {
                 color: context.colors.inkMuted,
               ),
             ),
-          ],
-          if (d.hasSucceededPayment) ...[
-            const SizedBox(height: SprintSpacing.space3),
-            ReceiptLink(bookingId: b.id),
           ],
           const SizedBox(height: SprintSpacing.space4),
           DetailsActions(details: d),

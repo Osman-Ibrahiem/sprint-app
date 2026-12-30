@@ -1075,12 +1075,6 @@ abstract class AppLocalizations {
     String price,
   );
 
-  /// No description provided for @ticketShowTrainer.
-  ///
-  /// In ar, this message translates to:
-  /// **'الكود بيتعرض للمدرب عند الدخول · السطوع العالي أوضح'**
-  String get ticketShowTrainer;
-
   /// No description provided for @ticketCodeLabel.
   ///
   /// In ar, this message translates to:
@@ -4028,7 +4022,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketQrLabel.
   ///
   /// In ar, this message translates to:
-  /// **'رمز الحضور، بيتعرض للمدرب عند الدخول'**
+  /// **'كود الدخول'**
   String get ticketQrLabel;
 
   /// Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)
@@ -5075,6 +5069,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يوم {day} {number}، لسه ما فتحش'**
   String dayLockedSpoken(String day, String number);
+
+  /// No description provided for @ticketTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة'**
+  String get ticketTime;
 }
 
 class _AppLocalizationsDelegate

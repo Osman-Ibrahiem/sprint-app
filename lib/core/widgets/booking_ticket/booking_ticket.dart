@@ -1,30 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:sprint/core/tokens/sprint_stroke.g.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:sprint/core/adaptive/adaptive_pressable.dart';
 import 'package:sprint/core/l10n/ltr_isolate.dart';
-import 'package:sprint/core/l10n/sprint_icon.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/reduced_motion.dart';
-import 'package:sprint/core/tokens/sprint_colors.g.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
 import 'package:sprint/core/tokens/sprint_motion.g.dart';
 import 'package:sprint/core/tokens/sprint_radius.g.dart';
-import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/qr_painter.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
 import 'package:sprint/core/widgets/status_badge/status_badge.dart';
+import 'package:sprint/core/widgets/ticket/ticket.dart';
 import 'package:sprint/l10n/gen/app_localizations.dart';
 
 enum BookingTicketState { upcoming, today, past }
 
-/// The booking pass: status, facility, time band, QR and code
-/// (BookingTicket README, FR-041 – FR-047, FR-064). Plain values only; the
-/// caller applies the cancellation cut-off setting and passes [cancelUntil].
+/// A booking as a cut ticket (BookingTicket README, FR-041 – FR-047, FR-064).
+///
+/// - Coming: the QR and the code, and the place, day and time on the other
+///   side of the cut. From `ticketWideMinWidth` on it turns on its side.
+/// - Waiting for payment: one whole sheet with its status, no QR yet.
+/// - Over (attended, missed, cancelled, expired): the stub is torn off, and
+///   the status says why.
+///
+/// Plain values only; the caller applies the cancellation cut-off setting and
+/// passes [cancelUntil].
 class BookingTicket extends StatefulWidget {
   const BookingTicket({
     required this.state,
@@ -40,6 +44,7 @@ class BookingTicket extends StatefulWidget {
     this.cancelUntil,
     this.onCodeCopied,
     this.priceLabel,
+    this.footer,
     super.key,
   }) : isLoading = false;
 
@@ -57,6 +62,7 @@ class BookingTicket extends StatefulWidget {
       cancelUntil = null,
       onCodeCopied = null,
       priceLabel = null,
+      footer = null,
       isLoading = true;
 
   final BookingTicketState state;
@@ -79,12 +85,13 @@ class BookingTicket extends StatefulWidget {
   /// Replaces "المدفوع" for a booking that cost nothing ("السعر" with
   /// "مجاني" as [paid]).
   final String? priceLabel;
+
+  /// Ends the ticket under a line: the receipt's `TicketLinkRow`.
+  final Widget? footer;
   final bool isLoading;
 
-  static const bandKey = ValueKey<String>('ticket-band');
   static const qrKey = ValueKey<String>('ticket-qr');
   static const qrUnavailableKey = ValueKey<String>('ticket-qr-unavailable');
-  static const dividerKey = ValueKey<String>('ticket-divider');
   static const codeKey = ValueKey<String>('ticket-code');
   static const copiedKey = ValueKey<String>('ticket-copied');
   static const loadingKey = ValueKey<String>('ticket-loading');
@@ -106,37 +113,48 @@ class _BookingTicketState extends State<BookingTicket> {
     if (mounted) setState(() => _copied = false);
   }
 
-  bool get _showQr =>
-      widget.state != BookingTicketState.past &&
-      widget.status != SprintStatus.cancelled;
+  /// Nothing opens the door with it any more.
+  bool get _over => switch (widget.status) {
+    SprintStatus.pendingPayment => false,
+    SprintStatus.confirmed => widget.state == BookingTicketState.past,
+    _ => true,
+  };
+
+  bool get _showQr => !_over && widget.status != SprintStatus.pendingPayment;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final width = MediaQuery.sizeOf(context).width;
-    final ticketWidth = SprintExtras.ticketWidth;
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final wide =
+          _showQr && box.maxWidth >= SprintExtras.ticketWideMinWidth;
+      return Align(
+        alignment: AlignmentDirectional.topCenter,
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: wide ? double.infinity : SprintExtras.ticketWidth,
+          ),
+          child: widget.isLoading ? _loading() : _ticket(context, wide: wide),
+        ),
+      );
+    },
+  );
 
-    final inner = widget.isLoading
-        ? _loading(colors)
-        : _content(context, colors);
-
-    final card = SizedBox(
-      width: width < ticketWidth ? null : ticketWidth,
-      child: inner,
-    );
-    return Align(alignment: AlignmentDirectional.topCenter, child: card);
-  }
-
-  Widget _loading(SprintColors colors) => ExcludeSemantics(
-    child: DecoratedBox(
+  Widget _loading() => const ExcludeSemantics(
+    child: Ticket(
       key: BookingTicket.loadingKey,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: SprintRadius.lgBorder,
-        boxShadow: colors.shadowCard,
+      body: Padding(
+        padding: EdgeInsetsDirectional.all(SprintSpacing.space5),
+        child: Center(
+          child: Skeleton(
+            width: SprintExtras.ticketQr,
+            height: SprintExtras.ticketQr,
+            borderRadius: SprintRadius.smBorder,
+          ),
+        ),
       ),
-      child: const Padding(
-        padding: EdgeInsetsDirectional.all(SprintSpacing.space4),
+      stub: Padding(
+        padding: EdgeInsetsDirectional.all(SprintSpacing.space5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -150,174 +168,186 @@ class _BookingTicketState extends State<BookingTicket> {
               height: SprintSpacing.space8,
               borderRadius: SprintRadius.smBorder,
             ),
-            SizedBox(height: SprintSpacing.space3),
-            Skeleton(
-              height: SprintExtras.ticketWidth / 2,
-              borderRadius: SprintRadius.smBorder,
-            ),
-            SizedBox(height: SprintSpacing.space3),
-            Skeleton(
-              height: SprintSpacing.space6,
-              borderRadius: SprintRadius.smBorder,
-            ),
           ],
         ),
       ),
     ),
   );
 
-  Widget _content(BuildContext context, SprintColors colors) {
+  Widget _ticket(BuildContext context, {required bool wide}) {
     final l10n = AppLocalizations.of(context);
-    final format = SprintFormat(Localizations.localeOf(context).languageCode);
-    final past = widget.state == BookingTicketState.past;
-    final dateLine = format.dateTimeLine(widget.start!, widget.end!);
-    final bandBg = past ? colors.surfaceSunken : colors.selected;
-    final bandFg = past ? colors.inkMuted : colors.onSelected;
-    final spokenCode = widget.code.split('').join(' ');
-    final spoken = l10n.ticketSpoken(
-      widget.facilityName,
-      dateLine,
-      widget.status.label(l10n),
-      spokenCode,
-    );
-    final reduced = ReducedMotion.of(context);
-
-    final body = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              StatusBadge(status: widget.status),
-              const SizedBox(height: SprintSpacing.space3),
-              Text(widget.facilityName, style: context.text.title),
-              Text(
-                widget.unitName,
-                style: context.text.body.copyWith(color: colors.inkMuted),
-              ),
-              if (widget.trainerName != null)
-                Text(
-                  widget.trainerName!,
-                  style: context.text.body.copyWith(color: colors.inkMuted),
-                ),
-            ],
-          ),
-        ),
-        Container(
-          key: BookingTicket.bandKey,
-          color: bandBg,
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: SprintSpacing.space4,
-            vertical: SprintSpacing.space3,
-          ),
-          child: Row(
-            children: [
-              SprintIcon(
-                PhosphorIconsRegular.clock,
-                size: SprintSize.iconMd,
-                color: bandFg,
-              ),
-              const SizedBox(width: SprintSpacing.space2),
-              Expanded(
-                child: Text(
-                  dateLine,
-                  style: context.text.headline.copyWith(color: bandFg),
-                ),
-              ),
-            ],
-          ),
-        ),
-        _Divider(
-          key: BookingTicket.dividerKey,
-          lineColor: colors.line,
-          notch: colors.bg,
-        ),
-        Padding(
-          padding: const EdgeInsetsDirectional.all(SprintSpacing.space4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              _qrOrStatus(context, colors, l10n),
-              const SizedBox(height: SprintSpacing.space3),
-              _codeRow(context, colors, l10n),
-              if (_showQr) ...[
-                Text(
-                  l10n.ticketShowTrainer,
-                  style: context.text.caption.copyWith(color: colors.inkMuted),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: SprintSpacing.space3),
-              ] else
-                const SizedBox(height: SprintSpacing.space3),
-              _row(context, widget.priceLabel ?? l10n.ticketPaid, widget.paid),
-              const SizedBox(height: SprintSpacing.space2),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  widget.cancelUntil == null
-                      ? l10n.ticketCancelUnavailable
-                      : l10n.ticketCancelUntil(
-                          '${format.date(widget.cancelUntil!)} ${format.time(widget.cancelUntil!)}',
-                        ),
-                  style: context.text.caption.copyWith(color: colors.inkMuted),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-
-    final decorated = DecoratedBox(
-      key: BookingTicket.cardKey,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: SprintRadius.lgBorder,
-        boxShadow: colors.shadowCard,
-      ),
-      child: ClipRRect(borderRadius: SprintRadius.lgBorder, child: body),
-    );
+    final format = SprintFormat.of(context);
+    final info = _info(context, l10n, format);
+    final entry = _showQr ? _entry(context, l10n, wide: wide) : null;
 
     return Semantics(
       container: true,
-      label: spoken,
-      child: _Reveal(reduced: reduced, child: decorated),
+      label: l10n.ticketSpoken(
+        widget.facilityName,
+        format.dateTimeLine(widget.start!, widget.end!),
+        widget.status.label(l10n),
+        widget.code.split('').join(' '),
+      ),
+      child: _Reveal(
+        reduced: ReducedMotion.of(context),
+        // The QR leads on a phone; on its side the ticket reads first and the
+        // QR is on the stub.
+        child: Ticket(
+          key: BookingTicket.cardKey,
+          axis: wide ? Axis.horizontal : Axis.vertical,
+          torn: _over,
+          body: entry == null || wide ? info : entry,
+          stub: entry == null
+              ? null
+              : wide
+              ? entry
+              : info,
+        ),
+      ),
     );
   }
 
-  Widget _row(BuildContext context, String label, String value) => Row(
-    children: [
-      Expanded(
+  /// The place, and the booking's facts two by two.
+  Widget _info(
+    BuildContext context,
+    AppLocalizations l10n,
+    SprintFormat format,
+  ) {
+    final colors = context.colors;
+    final footer = widget.footer;
+    final today = widget.state == BookingTicketState.today;
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        start: SprintSpacing.space6,
+        end: SprintSpacing.space6,
+        top: SprintSpacing.space5,
+        // The torn edge needs room above its holes.
+        bottom: _over
+            ? SprintSpacing.space6
+            : footer == null
+            ? SprintSpacing.space5
+            : SprintSpacing.space1,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // The badge drops under a long or large name instead of squeezing
+          // it. With a QR the ticket itself says that it is confirmed.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: SprintSpacing.space2,
+            runSpacing: SprintSpacing.space1,
+            children: [
+              Text(widget.facilityName, style: context.text.headline),
+              if (!_showQr) StatusBadge(status: widget.status),
+            ],
+          ),
+          Text(
+            widget.unitName,
+            style: context.text.caption.copyWith(color: colors.inkMuted),
+          ),
+          const SizedBox(height: SprintSpacing.space2),
+          _Facts(
+            muted: _over,
+            facts: [
+              (
+                l10n.bookingRowDate,
+                format.dayAndMonth(widget.start!, today: today),
+              ),
+              (l10n.ticketTime, format.timeRange(widget.start!, widget.end!)),
+              if (widget.trainerName != null)
+                (l10n.bookingRowTrainer, widget.trainerName!),
+              (widget.priceLabel ?? l10n.ticketPaid, widget.paid),
+            ],
+          ),
+          if (!_showQr) ...[
+            const SizedBox(height: SprintSpacing.space2),
+            Text(
+              l10n.ticketCodeLabel,
+              style: context.text.micro.copyWith(color: colors.inkMuted),
+            ),
+            LtrIsolate(
+              child: Text(
+                widget.code,
+                key: BookingTicket.codeKey,
+                style: context.text.code.copyWith(
+                  color: _over ? colors.inkMuted : null,
+                ),
+              ),
+            ),
+          ],
+          if (!_over) ...[
+            const SizedBox(height: SprintSpacing.space3),
+            _cancelLine(context, l10n, format),
+          ],
+          if (footer != null) ...[
+            const SizedBox(height: SprintSpacing.space3),
+            ColoredBox(
+              color: colors.line,
+              child: const SizedBox(height: SprintStroke.hairline),
+            ),
+            footer,
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _cancelLine(
+    BuildContext context,
+    AppLocalizations l10n,
+    SprintFormat format,
+  ) {
+    final until = widget.cancelUntil;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.surfaceSunken,
+        borderRadius: SprintRadius.smBorder,
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: SprintSpacing.space4,
+          vertical: SprintSpacing.space2,
+        ),
         child: Text(
-          label,
-          style: context.text.body.copyWith(color: context.colors.inkMuted),
+          until == null
+              ? l10n.ticketCancelUnavailable
+              : l10n.ticketCancelUntil(
+                  '${format.date(until)} ${format.time(until)}',
+                ),
+          style: context.text.caption,
         ),
       ),
-      const SizedBox(width: SprintSpacing.space2),
-      Flexible(
-        child: Text(
-          value,
-          textAlign: TextAlign.end,
-          style: context.text.bodyStrong,
-        ),
-      ),
-    ],
+    );
+  }
+
+  /// What opens the door: the QR and the code under it.
+  Widget _entry(
+    BuildContext context,
+    AppLocalizations l10n, {
+    required bool wide,
+  }) => Padding(
+    padding: const EdgeInsetsDirectional.symmetric(
+      vertical: SprintSpacing.space3,
+      horizontal: SprintSpacing.space4,
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _qr(context, l10n, wide ? SprintExtras.ticketQrWide : SprintExtras.ticketQr),
+        _code(context, l10n),
+      ],
+    ),
   );
 
-  Widget _qrOrStatus(
-    BuildContext context,
-    SprintColors colors,
-    AppLocalizations l10n,
-  ) {
+  Widget _qr(BuildContext context, AppLocalizations l10n, double modules) {
+    final colors = context.colors;
     final token = widget.qrToken ?? '';
-    if (!_showQr) {
-      // The status is in the header already: once is enough.
-      return const SizedBox(height: SprintSpacing.space2);
-    }
-    final side = SprintExtras.ticketWidth / 2 + SprintExtras.qrQuietMargin * 2;
+    final side = modules + SprintExtras.qrQuietMargin * 2;
     if (token.isEmpty || !SprintQrPainter.canEncode(token)) {
       return SizedBox(
         key: BookingTicket.qrUnavailableKey,
@@ -326,6 +356,7 @@ class _BookingTicketState extends State<BookingTicket> {
           child: Text(
             l10n.ticketQrUnavailable,
             style: context.text.body.copyWith(color: colors.inkMuted),
+            textAlign: TextAlign.center,
           ),
         ),
       );
@@ -333,70 +364,113 @@ class _BookingTicketState extends State<BookingTicket> {
     return Semantics(
       image: true,
       label: l10n.ticketQrLabel,
-      child: SizedBox(
-        key: BookingTicket.qrKey,
-        width: side,
-        height: side,
-        child: CustomPaint(
-          painter: SprintQrPainter(
-            token: token,
-            ink: colors.qrInk,
-            ground: colors.qrGround,
-            margin: SprintExtras.qrQuietMargin,
+      child: ClipRRect(
+        borderRadius: SprintRadius.smBorder,
+        child: SizedBox.square(
+          key: BookingTicket.qrKey,
+          dimension: side,
+          child: CustomPaint(
+            painter: SprintQrPainter(
+              token: token,
+              ink: colors.qrInk,
+              ground: colors.qrGround,
+              margin: SprintExtras.qrQuietMargin,
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _codeRow(
-    BuildContext context,
-    SprintColors colors,
-    AppLocalizations l10n,
-  ) {
-    return Column(
+  /// The code, copied on a tap; "اتنسخ" takes its place for a moment.
+  Widget _code(BuildContext context, AppLocalizations l10n) {
+    final colors = context.colors;
+    return AdaptivePressable(
+      label: _copied
+          ? l10n.ticketCopied
+          : '${l10n.ticketCodeLabel} ${widget.code.split('').join(' ')}',
+      liveRegion: true,
+      onTap: _copy,
+      borderRadius: SprintRadius.smBorder,
+      hoverColor: colors.surfaceSunken,
+      pressedColor: colors.primarySoftPressed,
+      builder: (context, _) => Padding(
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: SprintSpacing.space3,
+        ),
+        child: _copied
+            ? Text(
+                l10n.ticketCopied,
+                key: BookingTicket.copiedKey,
+                style: context.text.code.copyWith(color: colors.success),
+              )
+            : LtrIsolate(
+                child: Text(
+                  widget.code,
+                  key: BookingTicket.codeKey,
+                  style: context.text.code,
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+/// Labels over values, two in a row, and one in a row when large text would
+/// break a time or a price.
+class _Facts extends StatelessWidget {
+  const _Facts({required this.facts, required this.muted});
+
+  final List<(String, String)> facts;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final single =
+        MediaQuery.textScalerOf(context).scale(1) >
+        SprintExtras.navLabelMaxTextScale;
+
+    Widget fact((String, String) fact) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          l10n.ticketCodeLabel,
-          style: context.text.caption.copyWith(color: colors.inkMuted),
+          fact.$1,
+          style: context.text.micro.copyWith(color: colors.inkMuted),
         ),
-        AdaptivePressable(
-          label: '${l10n.ticketCodeLabel} ${widget.code.split('').join(' ')}',
-          onTap: _copy,
-          borderRadius: SprintRadius.smBorder,
-          hoverColor: colors.surfaceSunken,
-          builder: (context, s) => Padding(
-            padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: SprintSpacing.space3,
-              vertical: SprintSpacing.space2,
-            ),
-            child: LtrIsolate(
-              child: Text(
-                widget.code,
-                key: BookingTicket.codeKey,
-                style: context.text.code,
-              ),
-            ),
+        Text(
+          fact.$2,
+          style: context.text.bodyStrong.copyWith(
+            color: muted ? colors.inkMuted : null,
           ),
         ),
-        Semantics(
-          liveRegion: true,
-          label: _copied ? l10n.ticketCopied : '',
-          child: ExcludeSemantics(
-            child: SizedBox(
-              height: SprintSpacing.space5,
-              child: _copied
-                  ? Text(
-                      l10n.ticketCopied,
-                      key: BookingTicket.copiedKey,
-                      style: context.text.caption.copyWith(
-                        color: colors.success,
-                      ),
-                    )
-                  : null,
+      ],
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      spacing: SprintSpacing.space2,
+      children: [
+        if (single)
+          for (final f in facts) fact(f)
+        else
+          for (var i = 0; i < facts.length; i += 2)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: SprintSpacing.space3,
+              children: [
+                // The day is longer than the time.
+                Expanded(flex: 5, child: fact(facts[i])),
+                Expanded(
+                  flex: 4,
+                  child: i + 1 < facts.length
+                      ? fact(facts[i + 1])
+                      : const SizedBox.shrink(),
+                ),
+              ],
             ),
-          ),
-        ),
       ],
     );
   }
@@ -429,51 +503,4 @@ class _Reveal extends StatelessWidget {
       child: child,
     );
   }
-}
-
-class _Divider extends StatelessWidget {
-  const _Divider({required this.lineColor, required this.notch, super.key});
-
-  final Color lineColor;
-  final Color notch;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: SprintExtras.ticketNotchRadius * 2,
-    child: CustomPaint(
-      painter: _NotchPainter(line: lineColor, notch: notch),
-    ),
-  );
-}
-
-class _NotchPainter extends CustomPainter {
-  _NotchPainter({required this.line, required this.notch});
-
-  final Color line;
-  final Color notch;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const r = SprintExtras.ticketNotchRadius;
-    final fill = Paint()..color = notch;
-    canvas.drawCircle(Offset(0, size.height / 2), r, fill);
-    canvas.drawCircle(Offset(size.width, size.height / 2), r, fill);
-    final stroke = Paint()
-      ..color = line
-      ..strokeWidth = SprintStroke.hairline;
-    const dash = SprintSpacing.space2;
-    var x = r + SprintSpacing.space2;
-    while (x < size.width - r - SprintSpacing.space2) {
-      canvas.drawLine(
-        Offset(x, size.height / 2),
-        Offset(x + dash, size.height / 2),
-        stroke,
-      );
-      x += dash * 2;
-    }
-  }
-
-  @override
-  bool shouldRepaint(_NotchPainter old) =>
-      old.line != line || old.notch != notch;
 }

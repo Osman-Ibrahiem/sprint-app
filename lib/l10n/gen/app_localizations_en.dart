@@ -574,10 +574,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ticketShowTrainer =>
-      'The code is shown to the trainer at the entrance · high brightness is clearer';
-
-  @override
   String get ticketCodeLabel => 'Booking code';
 
   @override
@@ -2413,8 +2409,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ticketQrLabel =>
-      'Attendance code, shown to the trainer at the entrance';
+  String get ticketQrLabel => 'Entry code';
 
   @override
   String get splashTagline => 'Book without the crowd';
@@ -3055,4 +3050,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String dayLockedSpoken(String day, String number) {
     return '$day $number, not open yet';
   }
+
+  @override
+  String get ticketTime => 'Time';
 }

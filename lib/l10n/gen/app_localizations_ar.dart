@@ -577,10 +577,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ticketShowTrainer =>
-      'الكود بيتعرض للمدرب عند الدخول · السطوع العالي أوضح';
-
-  @override
   String get ticketCodeLabel => 'كود الحجز';
 
   @override
@@ -2397,7 +2393,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ticketQrLabel => 'رمز الحضور، بيتعرض للمدرب عند الدخول';
+  String get ticketQrLabel => 'كود الدخول';
 
   @override
   String get splashTagline => 'حجز من غير زحمة';
@@ -3028,4 +3024,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String dayLockedSpoken(String day, String number) {
     return 'يوم $day $number، لسه ما فتحش';
   }
+
+  @override
+  String get ticketTime => 'الساعة';
 }

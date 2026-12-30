@@ -71,8 +71,26 @@ abstract final class SprintExtras {
   /// StatusBadge README § الشكل: pill height 28.
   static const double statusBadgeHeight = 28;
 
-  /// BookingTicket README § الشكل: 340 wide on compact.
-  static const double ticketWidth = 340;
+  /// The widest an upright booking ticket gets, on any window.
+  static const double ticketWidth = 390;
+
+  /// From this width on the booking ticket turns on its side, with the QR on
+  /// a stub of [ticketStubWidth].
+  static const double ticketWideMinWidth = 600;
+  static const double ticketStubWidth = 236;
+
+  /// The QR itself, without its quiet margin: upright, and on the side stub.
+  static const double ticketQr = 172;
+  static const double ticketQrWide = 156;
+
+  /// The dashed line of the cut (BookingTicket README § الشكل).
+  static const double ticketCutWidth = 2;
+  static const double ticketCutInset = 20;
+  static const double ticketCutDash = 6;
+
+  /// The torn edge: a half hole of 5 every 16.
+  static const double ticketTearStep = 16;
+  static const double ticketTearRadius = 5;
 
   /// FacilityCard README § الشكل: photo on the start side, 112 wide in the
   /// horizontal layout. The vertical layout uses a 16:9 photo.
@@ -81,10 +99,6 @@ abstract final class SprintExtras {
 
   /// BookingTicket README § الشكل: a quiet margin of 12 around the QR.
   static const double qrQuietMargin = 12;
-
-  /// BookingTicket README § الشكل: the two half-circle notches on the dashed
-  /// divider; half the ticket width, a design judgement from the preview.
-  static const double ticketNotchRadius = 10;
 
   /// SprintLogo README: never drawn below 16.
   static const double logoMinSize = 16;

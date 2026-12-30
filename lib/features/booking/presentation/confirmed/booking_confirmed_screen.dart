@@ -10,19 +10,17 @@ import 'package:sprint/core/time/cairo_time.dart';
 import 'package:sprint/app/router/routes.dart';
 import 'package:sprint/app/shell/tab_reset.dart';
 import 'package:sprint/core/adaptive/adaptive_app_bar.dart';
-import 'package:sprint/core/adaptive/adaptive_pressable.dart';
-import 'package:sprint/core/l10n/directional_icon.dart';
 import 'package:sprint/core/l10n/sprint_format.dart';
 import 'package:sprint/core/motion/skeleton.dart';
 import 'package:sprint/core/time/clock_provider.dart';
 import 'package:sprint/core/tokens/context_extensions.dart';
 import 'package:sprint/core/tokens/sprint_extras.dart';
-import 'package:sprint/core/tokens/sprint_radius.g.dart';
 import 'package:sprint/core/tokens/sprint_size.g.dart';
 import 'package:sprint/core/tokens/sprint_spacing.g.dart';
 import 'package:sprint/core/widgets/booking_ticket/booking_ticket.dart';
 import 'package:sprint/core/widgets/sprint_button/sprint_button.dart';
 import 'package:sprint/core/widgets/status_badge/sprint_status.dart';
+import 'package:sprint/core/widgets/ticket/ticket_link_row.dart';
 import 'package:sprint/core/window/window_size.dart';
 import 'package:sprint/features/booking/domain/booking.dart';
 import 'package:sprint/features/booking/domain/schedule_selection.dart';
@@ -35,7 +33,7 @@ import 'package:sprint/l10n/gen/app_localizations.dart';
 
 /// The confirmation ticket of a paid or a free booking (US-12, BR-19, BR-28):
 /// the success moment, the reminder lead, the ticket with its QR and code, the
-/// cancellation line, a link to the receipt (paid only) and the way home. It
+/// cancellation line and a link to the receipt (paid only), and the way home. It
 /// is reached with `go`, so there is no way back to payment. A booking that is
 /// not confirmed (yet) is sent to its checkout.
 class BookingConfirmedScreen extends ConsumerStatefulWidget {
@@ -136,6 +134,14 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
       paid: free ? l10n.bookingFree : format.price(b.priceAtBooking),
       priceLabel: free ? l10n.bookingRowPrice : null,
       cancelUntil: now.isBefore(cancelUntil) ? cancelUntil : null,
+      footer: paid == null
+          ? null
+          : TicketLinkRow(
+              key: BookingConfirmedScreen.receiptKey,
+              icon: PhosphorIconsRegular.receipt,
+              label: l10n.confirmedReceiptRow,
+              onTap: () => context.push(AppPaths.bookingReceipt(id)),
+            ),
       onCodeCopied: () {
         SemanticsService.sendAnnouncement(
           View.of(context),
@@ -149,7 +155,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
         );
       },
     );
-    final receipt = paid == null ? null : _ReceiptRow(bookingId: id);
     final home = SprintButton(
       key: BookingConfirmedScreen.homeKey,
       label: l10n.backToHome,
@@ -170,8 +175,8 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
           child: LayoutBuilder(
             builder: (context, box) =>
                 box.maxWidth >= SprintExtras.confirmationTwoColumnsMinWidth
-                ? _wide(message, ticket, receipt, home)
-                : _narrow(context, message, ticket, receipt, home),
+                ? _wide(message, ticket, home)
+                : _narrow(context, message, ticket, home),
           ),
         ),
       ],
@@ -184,7 +189,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
     BuildContext context,
     Widget message,
     Widget ticket,
-    Widget? receipt,
     Widget home,
   ) {
     final compact = WindowSize.of(context).isCompact;
@@ -203,10 +207,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
                 message,
                 const SizedBox(height: SprintSpacing.space4),
                 ticket,
-                if (receipt != null) ...[
-                  const SizedBox(height: SprintSpacing.space4),
-                  receipt,
-                ],
                 if (!compact) ...[
                   const SizedBox(height: SprintSpacing.space4),
                   home,
@@ -238,7 +238,7 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
   }
 
   /// From expanded: the ticket beside the message and the buttons.
-  Widget _wide(Widget message, Widget ticket, Widget? receipt, Widget home) {
+  Widget _wide(Widget message, Widget ticket, Widget home) {
     return SingleChildScrollView(
       padding: const EdgeInsetsDirectional.all(SprintSpacing.space6),
       child: Center(
@@ -254,10 +254,6 @@ class _BookingConfirmedScreenState extends ConsumerState<BookingConfirmedScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   message,
-                  if (receipt != null) ...[
-                    const SizedBox(height: SprintSpacing.space4),
-                    receipt,
-                  ],
                   const SizedBox(height: SprintSpacing.space4),
                   home,
                 ],
@@ -339,49 +335,6 @@ class _Message extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
       ],
-    );
-  }
-}
-
-/// "إيصال الدفع": a row that opens the receipt (paid bookings only).
-class _ReceiptRow extends StatelessWidget {
-  const _ReceiptRow({required this.bookingId});
-
-  final String bookingId;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
-    return AdaptivePressable(
-      key: BookingConfirmedScreen.receiptKey,
-      label: l10n.confirmedReceiptRow,
-      onTap: () => context.push(AppPaths.bookingReceipt(bookingId)),
-      restingColor: colors.surface,
-      hoverColor: colors.surfaceSunken,
-      borderRadius: SprintRadius.lgBorder,
-      builder: (context, s) => Container(
-        constraints: const BoxConstraints(minHeight: SprintSize.controlHeight),
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: SprintSpacing.space4,
-          vertical: SprintSpacing.space3,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.confirmedReceiptRow,
-                style: context.text.bodyStrong,
-              ),
-            ),
-            DirectionalIcon(
-              PhosphorIconsRegular.caretRight,
-              size: SprintSize.iconMd,
-              color: colors.inkMuted,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -80,7 +80,6 @@ void main() {
     expect(find.byType(BookingTicket), findsOneWidget);
     expect(find.byKey(BookingTicket.qrKey), findsOneWidget);
     expect(find.text(paid.code), findsOneWidget);
-    expect(find.text(ar.statusConfirmed), findsWidgets);
     expect(find.text(ar.ticketPaid), findsOneWidget);
     expect(find.text('20 ج.م'), findsWidgets);
     expect(find.byKey(BookingConfirmedScreen.receiptKey), findsOneWidget);

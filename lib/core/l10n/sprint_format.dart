@@ -105,6 +105,14 @@ class SprintFormat {
     return '${dayName(start, short: true)} $day · ${timeRange(start, end)}';
   }
 
+  /// The day of a Cairo-local time on a ticket: "الأحد 8 نوفمبر", or
+  /// "النهارده 8 نوفمبر" when it is [today].
+  String dayAndMonth(DateTime day, {bool today = false}) {
+    final pattern = _lang == 'en' ? 'd MMM' : 'd MMMM';
+    final date = _western(DateFormat(pattern, _lang).format(day));
+    return '${today ? _l10n.dayToday : dayStripName(day)} $date';
+  }
+
   /// The week day's name in the current language. [short] gives the form the
   /// day strip and the ticket line use.
   String dayName(DateTime day, {bool short = false}) {

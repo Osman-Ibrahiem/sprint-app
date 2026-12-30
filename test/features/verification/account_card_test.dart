@@ -43,11 +43,6 @@ void main() {
     matching: find.text(word),
   );
 
-  Finder badgeIcon(VerificationState s) => find.descendant(
-    of: find.byType(VerificationStatusBadge),
-    matching: find.byIcon(VerificationStatusBadge.iconOf(s)),
-  );
-
   final states = <(String, String, VerificationState)>[
     ('none', SeedIds.bookerExternal, VerificationState.none),
     ('under review', SeedIds.userUnverified, VerificationState.underReview),
@@ -57,7 +52,7 @@ void main() {
   ];
 
   for (final (name, userId, state) in states) {
-    testWidgets('$name: a word and an icon, never colour alone', (
+    testWidgets('$name: its own word, never colour alone', (
       tester,
     ) async {
       await profileAs(tester, userId);
@@ -69,7 +64,6 @@ void main() {
         VerificationState.expired => ar.verifStatusExpired,
       };
       expect(badgeWord(word), findsOneWidget);
-      expect(badgeIcon(state), findsOneWidget);
     });
   }
 

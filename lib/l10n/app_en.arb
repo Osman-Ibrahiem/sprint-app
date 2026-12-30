@@ -231,7 +231,6 @@
   "facilityPriceExternalLabel": "Full price",
   "facilityFree": "Free",
   "facilitySpoken": "Facility {name}, {unit}, {availability}, {price}",
-  "ticketShowTrainer": "The code is shown to the trainer at the entrance · high brightness is clearer",
   "ticketCodeLabel": "Booking code",
   "ticketCopied": "Copied",
   "ticketPaid": "Paid",
@@ -1444,7 +1443,7 @@
       }
     }
   },
-  "ticketQrLabel": "Attendance code, shown to the trainer at the entrance",
+  "ticketQrLabel": "Entry code",
   "splashTagline": "Book without the crowd",
   "@splashTagline": {
     "description": "Splash screen tagline under the wordmark (proposed copy, not yet in copy-review)"
@@ -1869,5 +1868,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ticketTime": "Time"
 }
