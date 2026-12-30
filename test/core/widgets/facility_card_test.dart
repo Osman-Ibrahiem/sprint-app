@@ -23,7 +23,7 @@ FacilityCard card({
   place: PlaceLook.pool,
   form: form,
   name: name,
-  owningUnit: 'كلية التربية الرياضية',
+  owningUnit: 'كلية الهندسة',
   next: next,
   price: price,
   onTap: onTap ?? () {},
@@ -59,7 +59,7 @@ void main() {
   ) async {
     await pumpWidgetUnderAndSettle(tester, card());
     expect(find.text('حمام السباحة'), findsOneWidget);
-    expect(find.text('كلية التربية الرياضية'), findsOneWidget);
+    expect(find.text('كلية الهندسة'), findsOneWidget);
     expect(find.text('39 مكان'), findsOneWidget);
     expect(find.text('أقرب ميعاد 2:00 م'), findsOneWidget);
     expect(find.text('120 ج.م'), findsOneWidget);
@@ -78,7 +78,7 @@ void main() {
       card(form: const FacilityCardForm.tile()),
     );
     expect(find.text('2:00 م'), findsOneWidget);
-    expect(find.text('كلية التربية الرياضية'), findsNothing);
+    expect(find.text('كلية الهندسة'), findsNothing);
     await pumpWidgetUnderAndSettle(
       tester,
       card(form: const FacilityCardForm.tile(roomy: true)),
@@ -187,7 +187,7 @@ void main() {
     await pumpWidgetUnderAndSettle(tester, card());
     expect(
       tester.getSemantics(find.byType(FacilityCard)).label,
-      'منشأة حمام السباحة، كلية التربية الرياضية، 39 مكان، '
+      'منشأة حمام السباحة، كلية الهندسة، 39 مكان، '
       'أقرب ميعاد 2:00 م، 120 ج.م',
     );
     handle.dispose();
