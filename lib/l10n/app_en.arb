@@ -1358,7 +1358,7 @@
   "photoNextBooking": "Your next booking",
   "photoTicket": "Ticket",
   "photoTicketReady": "The ticket is ready for entry",
-  "photoRefundUntil": "Refund available until {when}",
+  "photoRefundUntil": "Refundable until {when}",
   "@photoRefundUntil": {
     "placeholders": {
       "when": {

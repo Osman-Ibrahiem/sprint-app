@@ -2309,7 +2309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String photoRefundUntil(String when) {
-    return 'Refund available until $when';
+    return 'Refundable until $when';
   }
 
   @override
